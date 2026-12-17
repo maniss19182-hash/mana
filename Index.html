@@ -1,0 +1,2511 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MANA Camera Rental — เช่ากล้องและเลนส์</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: IBM Plex Sans Thai & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ink: #0F172A;
+      --primary: #1D4ED8;
+      --accent: #2563EB;
+      --sky: #EFF6FF;
+      --surface: #FFFFFF;
+      --canvas: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --muted: #64748B;
+      --ok: #059669;
+      --warn: #D97706;
+      --danger: #B91C1C;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans Thai', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* บังคับซ่อนเลเยอร์ที่ปิดอยู่ เพื่อไม่ให้บังการกดปุ่มบนมือถือ */
+    .hidden, [hidden] {
+      display: none !important;
+      pointer-events: none !important;
+      visibility: hidden !important;
+    }
+
+    button, a, input, select, textarea, label {
+      touch-action: manipulation;
+    }
+
+    /* ป้องกัน iOS Safari ซูมอัตโนมัติและแก้ input ล้นกรอบ */
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="search"],
+    input[type="date"],
+    select,
+    textarea {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 48px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 16px !important;
+      line-height: 1.4;
+      color: var(--ink);
+      background-color: #F8FAFC;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    input[type="date"] {
+      height: 48px;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    input[type="date"]::-webkit-date-and-time-value {
+      text-align: left;
+      min-height: 1.4em;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      background-color: #FFFFFF;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .font-num {
+      font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    /* Date Field Card (ไม่ซ้อนกัน 100%) */
+    .date-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .date-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .date-field-card {
+      min-width: 0;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .date-field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .date-field-label-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .date-field-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--sky);
+      border: 1px solid #BFDBFE;
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Button System */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.3;
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+      user-select: none;
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none !important;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px -4px rgba(29, 78, 216, 0.42);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #1E40AF 0%, #1D4ED8 100%);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: #0F172A;
+      border-color: #CBD5E1;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: #F8FAFC;
+    }
+
+    .btn-soft {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border-color: #BFDBFE;
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: #DBEAFE;
+    }
+
+    .btn-danger-soft {
+      background: #FEF2F2;
+      color: #B91C1C;
+      border-color: #FECACA;
+    }
+    .btn-danger-soft:hover:not(:disabled) {
+      background: #FEE2E2;
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 8px 12px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    /* Quick Preset Pills */
+    .preset-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      min-height: 38px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #FFFFFF;
+      color: #334155;
+      border: 1px solid #CBD5E1;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .preset-pill.active {
+      background: #1D4ED8;
+      color: #FFFFFF;
+      border-color: #1D4ED8;
+      box-shadow: 0 4px 10px -2px rgba(29, 78, 216, 0.35);
+    }
+
+    /* Modal Backdrop & Bottom Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+      pointer-events: auto;
+    }
+    .modal-backdrop.is-hidden {
+      display: none !important;
+      pointer-events: none !important;
+      visibility: hidden !important;
+    }
+    .modal-panel {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      background: #FFFFFF;
+      border-radius: 24px 24px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 -10px 40px rgba(15, 23, 42, 0.2);
+      animation: sheetSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+      .modal-panel {
+        border-radius: 22px;
+        max-height: 88vh;
+      }
+    }
+    @keyframes sheetSlideUp {
+      from { transform: translateY(24px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .nav-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      height: 62px;
+      color: #64748B;
+      background: transparent;
+      border: 0;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .nav-item.active {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 3px;
+      border-radius: 0 0 99px 99px;
+      background: var(--primary);
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      min-height: 0;
+      padding: 0;
+    }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background-color: #CBD5E1;
+      border-radius: 999px;
+      transition: 0.2s ease;
+      cursor: pointer;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 22px;
+      width: 22px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #FFFFFF;
+      border-radius: 50%;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.2);
+      transition: 0.2s ease;
+    }
+    .switch input:checked + .slider {
+      background-color: #059669;
+    }
+    .switch input:checked + .slider::before {
+      transform: translateX(22px);
+    }
+
+    /* Skeleton Shimmer */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, #E2E8F0 25%, #F1F5F9 50%, #E2E8F0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.3s infinite linear;
+      border-radius: 12px;
+    }
+
+    /* Pulse dot */
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .pulse-dot {
+      animation: dotPulse 1.5s infinite ease-in-out;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      width: calc(100% - 28px);
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast-item {
+      pointer-events: auto;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: fadeDown 0.18s ease-out;
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-3xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <button type="button" data-action="nav-tab" data-tab="home" class="flex items-center gap-2.5 text-left min-w-0 bg-transparent border-0 p-0 cursor-pointer">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-700 to-blue-900 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+        </div>
+        <div class="min-w-0">
+          <div id="header-store-name" class="font-bold text-sm sm:text-base text-slate-900 leading-tight truncate">MANA Rental</div>
+          <div id="header-store-status" class="text-[11px] font-semibold text-emerald-700 inline-flex items-center gap-1 leading-tight">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>เปิดรับจอง
+          </div>
+        </div>
+      </button>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- GPS Status Mini Pill -->
+        <button type="button" id="header-gps-btn" data-action="nav-tab" data-tab="bookings" class="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200 cursor-pointer">
+          <span id="header-gps-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+          <span id="header-gps-text" class="hidden sm:inline">GPS ปิด</span>
+          <span id="header-gps-text-sm" class="sm:hidden">GPS</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button type="button" data-action="open-checkout" class="relative h-9 px-3 rounded-full bg-blue-50 text-blue-700 border border-blue-200 inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="hidden sm:inline">ตะกร้า</span>
+          <span id="header-cart-badge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-blue-700 text-white text-[10px] font-num font-bold inline-flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="max-w-3xl mx-auto px-3 sm:px-4 pt-4 pb-44 space-y-4">
+
+    <!-- Global Connection Warning Banner (shows only on real error) -->
+    <div id="fb-error-banner" class="hidden rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 text-xs text-amber-900 flex items-start gap-2.5">
+      <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <div class="min-w-0 flex-1">
+        <div class="font-bold">ไม่สามารถโหลดข้อมูลบางส่วนจากฐานข้อมูลได้</div>
+        <div id="fb-error-banner-text" class="mt-0.5 text-amber-800"></div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: HOME ==================== -->
+    <section id="tab-home" class="space-y-4">
+
+      <!-- Store Closed Banner -->
+      <div id="closed-banner" class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-4 text-rose-900 flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+        </div>
+        <div class="min-w-0">
+          <div class="font-bold text-sm">ปิดรับการจองชั่วคราว</div>
+          <div id="closed-banner-msg" class="text-xs mt-0.5 text-rose-800">ขณะนี้ทางร้านปิดรับคำสั่งจองใหม่ชั่วคราว สามารถเลือกดูอุปกรณ์และสอบถามแอดมินได้</div>
+        </div>
+      </div>
+
+      <!-- Announcements Area -->
+      <div id="announcements-area" class="space-y-2"></div>
+
+      <!-- Date Selection Card (ZERO OVERLAP DESIGN) -->
+      <div class="card p-4 space-y-3.5">
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 m-0">เลือกวันรับและวันคืนกล้อง</h1>
+          <p class="text-xs text-slate-500 mt-0.5 mb-0">เลือกวันที่ใช้งานเพื่อเช็กคิวว่างจริงของอุปกรณ์</p>
+        </div>
+
+        <!-- Stacked 1 col on mobile (<640px), 2 cols on >=640px -->
+        <div class="date-grid date-grid-2">
+          <div class="date-field-card">
+            <label for="home-pickup-date" class="date-field-label">
+              <span class="date-field-label-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                วันรับกล้อง
+              </span>
+              <span class="date-field-tag">เริ่มต้น</span>
+            </label>
+            <input type="date" id="home-pickup-date" />
+          </div>
+
+          <div class="date-field-card">
+            <label for="home-return-date" class="date-field-label">
+              <span class="date-field-label-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+                วันคืนกล้อง
+              </span>
+              <span class="date-field-tag">สิ้นสุด</span>
+            </label>
+            <input type="date" id="home-return-date" />
+          </div>
+        </div>
+
+        <!-- Thai Date Summary Bar -->
+        <div id="home-date-summary" class="rounded-xl bg-blue-50 border border-blue-200 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-blue-900 flex items-center justify-between gap-2 flex-wrap">
+          <span id="home-date-summary-text">กำลังคำนวณ...</span>
+          <span id="home-date-days-badge" class="px-2.5 py-0.5 rounded-full bg-blue-700 text-white text-[11px] font-bold font-num">1 วัน</span>
+        </div>
+
+        <!-- Quick Date Presets (Horizontal Scroll, No Wrapping Overlap) -->
+        <div class="flex flex-nowrap overflow-x-auto no-scrollbar gap-2 pb-0.5" id="home-date-presets">
+          <button type="button" class="preset-pill" data-action="date-preset" data-preset="today-1">วันนี้–พรุ่งนี้ (1 วัน)</button>
+          <button type="button" class="preset-pill" data-action="date-preset" data-preset="2">เช่า 2 วัน</button>
+          <button type="button" class="preset-pill" data-action="date-preset" data-preset="3">เช่า 3 วัน</button>
+          <button type="button" class="preset-pill" data-action="date-preset" data-preset="weekend">เสาร์–อาทิตย์</button>
+          <button type="button" class="preset-pill" data-action="date-preset" data-preset="7">เช่า 7 วัน</button>
+        </div>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="card p-3.5 space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input type="search" id="search-input" placeholder="ค้นหาชื่อกล้อง, เลนส์, ยี่ห้อ หรือเมาท์..." class="flex-1" />
+          <label class="inline-flex items-center justify-between sm:justify-start gap-2.5 px-3.5 min-h-[48px] rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer shrink-0">
+            <span>แสดงเฉพาะที่ว่าง</span>
+            <span class="switch">
+              <input type="checkbox" id="avail-only-toggle" />
+              <span class="slider"></span>
+            </span>
+          </label>
+        </div>
+
+        <div id="category-pills" class="flex flex-nowrap overflow-x-auto no-scrollbar gap-2 pb-0.5">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Equipment Grid -->
+      <div id="equipment-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <!-- Skeleton Loader initially -->
+        <div class="card p-3 space-y-2.5"><div class="skeleton h-40 w-full"></div><div class="skeleton h-4 w-3/4"></div><div class="skeleton h-4 w-1/2"></div><div class="skeleton h-11 w-full"></div></div>
+        <div class="card p-3 space-y-2.5"><div class="skeleton h-40 w-full"></div><div class="skeleton h-4 w-3/4"></div><div class="skeleton h-4 w-1/2"></div><div class="skeleton h-11 w-full"></div></div>
+        <div class="card p-3 space-y-2.5 hidden sm:block"><div class="skeleton h-40 w-full"></div><div class="skeleton h-4 w-3/4"></div><div class="skeleton h-4 w-1/2"></div><div class="skeleton h-11 w-full"></div></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PROMOTIONS ==================== -->
+    <section id="tab-promos" class="hidden space-y-4">
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 m-0">โปรโมชันและโค้ดส่วนลด</h2>
+        <p class="text-xs text-slate-500 mt-0.5">คัดลอกโค้ดหรือกดใช้เพื่อลดราคาในตะกร้าได้ทันที</p>
+      </div>
+      <div id="promos-list" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 3: BOOKINGS & AUTO GPS ==================== -->
+    <section id="tab-bookings" class="hidden space-y-4">
+      <!-- Auto GPS 10-Min Control Card -->
+      <div id="gps-control-card"></div>
+
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 m-0">รายการจองของฉัน</h2>
+          <p class="text-xs text-slate-500 mt-0.5">ตรวจสอบสถานะ รหัสจอง และติดต่อร้าน</p>
+        </div>
+        <button type="button" data-action="open-contact-modal" class="btn btn-soft btn-sm">
+          ติดต่อแอดมิน
+        </button>
+      </div>
+
+      <div id="my-bookings-list" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 4: REVIEWS ==================== -->
+    <section id="tab-reviews" class="hidden space-y-4">
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 m-0">รีวิวจากลูกค้า</h2>
+        <p class="text-xs text-slate-500 mt-0.5">ความคิดเห็นจริงจากผู้ใช้งานร้าน MANA Camera Rental</p>
+      </div>
+
+      <div id="reviews-summary-card"></div>
+
+      <!-- Review Form -->
+      <div id="review-form-container" class="card p-4"></div>
+
+      <!-- Reviews List -->
+      <div id="reviews-list" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 5: ACCOUNT ==================== -->
+    <section id="tab-account" class="hidden space-y-4">
+      <div id="account-container"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FLOATING CART BAR ==================== -->
+  <div id="floating-cart-bar" class="hidden fixed left-0 right-0 bottom-[74px] z-30 px-3 sm:px-4 pointer-events-none">
+    <div class="max-w-3xl mx-auto pointer-events-auto">
+      <button type="button" data-action="open-checkout" class="w-full min-h-[56px] px-4 py-2.5 rounded-2xl bg-slate-900 text-white shadow-xl flex items-center justify-between gap-3 border-0 cursor-pointer active:scale-[0.99] transition">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="floating-cart-count" class="w-8 h-8 rounded-xl bg-blue-600 font-num font-bold text-xs flex items-center justify-center shrink-0">0</span>
+          <div class="text-left min-w-0">
+            <div class="text-xs font-bold leading-tight">ดำเนินการจอง →</div>
+            <div id="floating-cart-sub" class="text-[11px] text-slate-300 leading-tight truncate"></div>
+          </div>
+        </div>
+        <div class="text-right shrink-0">
+          <div id="floating-cart-total" class="font-num font-bold text-sm text-white">฿0</div>
+          <div class="text-[10px] text-blue-300">ยอดประมาณการ</div>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== BOTTOM NAVIGATION ==================== -->
+  <nav class="bottom-nav">
+    <div class="max-w-3xl mx-auto grid grid-cols-5">
+      <button type="button" class="nav-item active" data-action="nav-tab" data-tab="home" id="nav-home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>หน้าแรก</span>
+      </button>
+      <button type="button" class="nav-item" data-action="nav-tab" data-tab="promos" id="nav-promos">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+        <span>โปรโมชัน</span>
+      </button>
+      <button type="button" class="nav-item" data-action="nav-tab" data-tab="bookings" id="nav-bookings">
+        <div class="relative inline-flex">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
+          <span id="nav-bookings-dot" class="hidden absolute -top-1 -right-1.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white"></span>
+        </div>
+        <span>การจอง</span>
+      </button>
+      <button type="button" class="nav-item" data-action="nav-tab" data-tab="reviews" id="nav-reviews">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>รีวิว</span>
+      </button>
+      <button type="button" class="nav-item" data-action="nav-tab" data-tab="account" id="nav-account">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+        <span>บัญชี</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL CONTAINER ==================== -->
+  <div id="modal-backdrop" class="modal-backdrop is-hidden" aria-hidden="true">
+    <div id="modal-panel" class="modal-panel" role="dialog" aria-modal="true">
+      <div id="modal-content" class="flex flex-col max-h-full overflow-hidden"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toast-wrap" class="toast-wrap"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      sendPasswordResetEmail,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // ==================== 1. FIREBASE CONFIG (EXACT USER VALUES) ====================
+    const firebaseConfig = {
+      apiKey: "AIzaSyBu54SwXKHfo16JLyM5Z2yJ342aSN6ZFO0",
+      authDomain: "mana-44405.firebaseapp.com",
+      projectId: "mana-44405",
+      storageBucket: "mana-44405.firebasestorage.app",
+      messagingSenderId: "438656073649",
+      appId: "1:438656073649:web:b50c20d0436cdda4694790",
+      measurementId: "G-MKYRKGRS03"
+    };
+
+    const GPS_INTERVAL_MS = 10 * 60 * 1000; // 600,000 ms (10 minutes)
+    const BLOCKING_STATUSES = ['pending', 'confirmed', 'picked_up', 'active'];
+    const LS_GPS_ENABLED = 'mana_gps_auto_enabled';
+    const LS_GPS_LAST_TS = 'mana_gps_last_ts';
+    const LS_GPS_HISTORY = 'mana_gps_history';
+
+    const THAI_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+    const PICKUP_TIMES = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00'];
+
+    const STATUS_MAP = {
+      pending: { label: 'รอยืนยัน', cls: 'bg-amber-50 text-amber-800 border-amber-200' },
+      confirmed: { label: 'ยืนยันคิวแล้ว', cls: 'bg-blue-50 text-blue-800 border-blue-200' },
+      picked_up: { label: 'รับกล้องแล้ว', cls: 'bg-indigo-50 text-indigo-800 border-indigo-200' },
+      active: { label: 'กำลังใช้งาน', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+      returned: { label: 'คืนเรียบร้อย', cls: 'bg-slate-100 text-slate-700 border-slate-200' },
+      cancelled: { label: 'ยกเลิก', cls: 'bg-rose-50 text-rose-700 border-rose-200' }
+    };
+
+    // ==================== 2. DATE HELPERS ====================
+    function toISODate(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDaysISO(isoStr, days) {
+      const dt = new Date(isoStr + 'T00:00:00');
+      dt.setDate(dt.getDate() + days);
+      return toISODate(dt);
+    }
+
+    function diffDays(startISO, endISO) {
+      const s = new Date(startISO + 'T00:00:00');
+      const e = new Date(endISO + 'T00:00:00');
+      return Math.max(1, Math.round((e - s) / 86400000));
+    }
+
+    function formatThaiDate(isoStr) {
+      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return '-';
+      const [y, m, d] = isoStr.split('-').map(Number);
+      return `${d} ${THAI_MONTHS[m - 1]} ${y + 543}`;
+    }
+
+    function formatTimeTH(ts) {
+      if (!ts) return '-';
+      const d = ts instanceof Date ? ts : new Date(ts);
+      if (isNaN(d.getTime())) return '-';
+      return d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' น.';
+    }
+
+    function toMillis(val) {
+      if (!val) return 0;
+      if (typeof val === 'number') return val;
+      if (val.toMillis) return val.toMillis();
+      if (val.seconds) return val.seconds * 1000;
+      const p = Date.parse(val);
+      return isNaN(p) ? 0 : p;
+    }
+
+    function formatTHB(n) {
+      return '฿' + Math.round(Number(n) || 0).toLocaleString('th-TH');
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function makeFallbackImg(title) {
+      const safe = escapeHtml((title || 'MANA').slice(0, 22));
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><rect width="400" height="260" fill="#EFF6FF"/><circle cx="200" cy="118" r="42" fill="#FFFFFF" stroke="#93C5FD" stroke-width="4"/><circle cx="200" cy="118" r="20" fill="#1D4ED8" opacity="0.18"/><text x="200" y="196" text-anchor="middle" fill="#1E3A8A" font-family="sans-serif" font-size="16" font-weight="700">${safe}</text></svg>`;
+      return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+    }
+
+    const TODAY = toISODate(new Date());
+
+    // ==================== 3. APPLICATION STATE ====================
+    let fbApp = null;
+    let auth = null;
+    let db = null;
+
+    const state = {
+      activeTab: 'home',
+      authMode: 'login', // 'login' | 'register' | 'reset'
+      user: null,
+      userProfile: null,
+
+      storeSettings: {
+        storeName: 'MANA Camera Rental',
+        bookingOpen: true,
+        closedMessage: '',
+        bufferDays: 0
+      },
+      announcements: [],
+      promotions: [],
+      contactChannels: [],
+      pickupLocations: [],
+      equipment: [],
+      bookings: [],
+      reviews: [],
+
+      loaded: {
+        equipment: false,
+        bookings: false,
+        promos: false,
+        reviews: false
+      },
+
+      // Rental Dates & Filters
+      pickupDate: TODAY,
+      returnDate: addDaysISO(TODAY, 1),
+      pickupTime: '10:00',
+      activePreset: 'today-1',
+      activeCategory: 'all',
+
+      // Cart & Checkout
+      cart: [], // [{ id, qty }]
+      appliedPromoCode: '',
+      checkoutPickupLocation: '',
+      checkoutCustomAddress: '',
+      checkoutGps: null,
+      checkoutNote: '',
+      reviewRating: 5,
+
+      // GPS Manager
+      gpsAutoEnabled: false,
+      gpsStatus: 'off', // 'off' | 'locating' | 'active' | 'error'
+      gpsNextUpdateAt: 0,
+      gpsLastData: null,
+      gpsLastError: '',
+      gpsHistory: [],
+      gpsTickTimer: null
+    };
+
+    // ==================== 4. TOAST & MODAL HELPERS ====================
+    function showToast(message, type = 'info') {
+      const wrap = document.getElementById('toast-wrap');
+      if (!wrap) return;
+      const el = document.createElement('div');
+      const bg = type === 'success' ? 'bg-emerald-600'
+        : type === 'error' ? 'bg-rose-600'
+        : type === 'warning' ? 'bg-amber-600'
+        : 'bg-slate-900';
+      el.className = `toast-item ${bg}`;
+      el.textContent = message;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.2s ease';
+        setTimeout(() => el.remove(), 220);
+      }, 3200);
+    }
+
+    function openModal(htmlContent) {
+      const bd = document.getElementById('modal-backdrop');
+      const ct = document.getElementById('modal-content');
+      if (!bd || !ct) return;
+      ct.innerHTML = htmlContent;
+      bd.classList.remove('is-hidden');
+      bd.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const bd = document.getElementById('modal-backdrop');
+      if (!bd) return;
+      bd.classList.add('is-hidden');
+      bd.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    function copyText(text, successMsg = 'คัดลอกเรียบร้อยแล้ว') {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg, 'success')).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      } catch {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch {
+        showToast('คัดลอกไม่สำเร็จ กรุณาเลือกข้อความและคัดลอกเอง', 'error');
+      }
+      ta.remove();
+    }
+
+    function showFbBanner(context, err) {
+      const banner = document.getElementById('fb-error-banner');
+      const text = document.getElementById('fb-error-banner-text');
+      if (!banner || !text) return;
+      const code = err?.code || '';
+      const msg = code === 'permission-denied'
+        ? `ไม่มีสิทธิ์อ่านข้อมูล (${context}) กรุณาตรวจสอบ Firestore Rules ในโปรเจกต์ mana-44405`
+        : `${context}: ${err?.message || 'เกิดข้อผิดพลาดในการเชื่อมต่อเครือข่าย'}`;
+      text.textContent = msg;
+      banner.classList.remove('hidden');
+    }
+
+    function translateAuthError(err) {
+      const code = err?.code || '';
+      const map = {
+        'auth/email-already-in-use': 'อีเมลนี้ถูกสมัครใช้งานแล้ว กรุณาเข้าสู่ระบบหรือใช้อีเมลอื่น',
+        'auth/weak-password': 'รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร',
+        'auth/invalid-email': 'รูปแบบอีเมลไม่ถูกต้อง',
+        'auth/invalid-credential': 'อีเมลหรือรหัสผ่านไม่ถูกต้อง',
+        'auth/user-not-found': 'ไม่พบบัญชีผู้ใช้ที่ใช้อีเมลนี้',
+        'auth/wrong-password': 'รหัสผ่านไม่ถูกต้อง',
+        'auth/operation-not-allowed': 'ยังไม่ได้เปิดใช้งานระบบสมัครสมาชิกด้วย Email/Password ใน Firebase Console',
+        'auth/too-many-requests': 'มีการทำรายการบ่อยเกินไป กรุณารอสักครู่แล้วลองใหม่',
+        'auth/network-request-failed': 'การเชื่อมต่ออินเทอร์เน็ตมีปัญหา กรุณาลองใหม่อีกครั้ง'
+      };
+      return map[code] || (err?.message ? `เกิดข้อผิดพลาด: ${err.message}` : 'ไม่สามารถทำรายการได้ กรุณาลองใหม่');
+    }
+
+    // ==================== 5. AVAILABILITY & PRICING LOGIC ====================
+    function getAvailableStock(equipId, startISO, endISO) {
+      const item = state.equipment.find(e => e.id === equipId);
+      if (!item || item.active === false) return 0;
+      const total = Number(item.totalStock) || 0;
+      const buffer = Math.max(0, Number(state.storeSettings.bufferDays) || 0);
+
+      let maxUsed = 0;
+      const reqStart = new Date(startISO + 'T00:00:00').getTime();
+      const reqEnd = new Date(endISO + 'T00:00:00').getTime();
+
+      for (let t = reqStart; t <= reqEnd; t += 86400000) {
+        let usedOnDay = 0;
+        for (const b of state.bookings) {
+          if (!BLOCKING_STATUSES.includes(b.status)) continue;
+          if (!b.startDate || !b.endDate) continue;
+          const bStart = new Date(b.startDate + 'T00:00:00').getTime();
+          const bEnd = new Date(b.endDate + 'T00:00:00').getTime() + (buffer * 86400000);
+          if (t >= bStart && t <= bEnd) {
+            const match = (b.items || []).find(i => (i.equipmentId || i.id) === equipId);
+            if (match) usedOnDay += Number(match.qty) || 1;
+          }
+        }
+        if (usedOnDay > maxUsed) maxUsed = usedOnDay;
+      }
+      return Math.max(0, total - maxUsed);
+    }
+
+    function calculateCartTotals() {
+      const days = diffDays(state.pickupDate, state.returnDate);
+      let subtotal = 0;
+      let totalDeposit = 0;
+      let totalQty = 0;
+
+      const items = state.cart.map(c => {
+        const eq = state.equipment.find(e => e.id === c.id);
+        if (!eq) return null;
+        const dailyPrice = Number(eq.dailyPrice) || 0;
+        const deposit = Number(eq.deposit) || 0;
+        const lineSubtotal = dailyPrice * c.qty * days;
+        const lineDeposit = deposit * c.qty;
+        subtotal += lineSubtotal;
+        totalDeposit += lineDeposit;
+        totalQty += c.qty;
+        return {
+          equipmentId: eq.id,
+          name: eq.name,
+          brand: eq.brand || '',
+          mount: eq.mount || '',
+          qty: c.qty,
+          dailyPrice,
+          deposit,
+          lineSubtotal,
+          lineDeposit
+        };
+      }).filter(Boolean);
+
+      let discount = 0;
+      let appliedPromo = null;
+      const code = (state.appliedPromoCode || '').trim().toUpperCase();
+      if (code) {
+        const promo = state.promotions.find(p => p.active !== false && String(p.code || '').trim().toUpperCase() === code);
+        if (promo && subtotal >= (Number(promo.minAmount) || 0)) {
+          appliedPromo = promo;
+          if (promo.discountType === 'percent') {
+            discount = Math.round(subtotal * ((Number(promo.discountValue) || 0) / 100));
+          } else {
+            discount = Math.min(subtotal, Number(promo.discountValue) || 0);
+          }
+        }
+      }
+
+      const totalPrice = Math.max(0, subtotal - discount);
+      return { days, items, totalQty, subtotal, discount, appliedPromo, totalPrice, totalDeposit };
+    }
+
+    // ==================== 6. DATE SELECTION & PRESETS ====================
+    function syncHomeDateInputs() {
+      const pEl = document.getElementById('home-pickup-date');
+      const rEl = document.getElementById('home-return-date');
+      if (pEl) {
+        pEl.min = TODAY;
+        pEl.value = state.pickupDate;
+      }
+      if (rEl) {
+        rEl.min = addDaysISO(state.pickupDate, 1);
+        rEl.value = state.returnDate;
+      }
+
+      const days = diffDays(state.pickupDate, state.returnDate);
+      const sumEl = document.getElementById('home-date-summary-text');
+      const badgeEl = document.getElementById('home-date-days-badge');
+      if (sumEl) sumEl.textContent = `${formatThaiDate(state.pickupDate)} → ${formatThaiDate(state.returnDate)} · รวม ${days} วัน`;
+      if (badgeEl) badgeEl.textContent = `${days} วัน`;
+
+      document.querySelectorAll('#home-date-presets .preset-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.preset === state.activePreset);
+      });
+    }
+
+    function applyDateRange(pickupISO, returnISO, presetName = '') {
+      let p = pickupISO || TODAY;
+      if (p < TODAY) p = TODAY;
+      let r = returnISO || addDaysISO(p, 1);
+      if (r <= p) {
+        r = addDaysISO(p, 1);
+        showToast('ปรับวันคืนเป็นวันถัดไปให้อัตโนมัติ', 'info');
+      }
+      state.pickupDate = p;
+      state.returnDate = r;
+      state.activePreset = presetName;
+      syncHomeDateInputs();
+      renderEquipment();
+      updateFloatingCart();
+    }
+
+    function handleDatePreset(preset) {
+      if (preset === 'today-1') {
+        applyDateRange(TODAY, addDaysISO(TODAY, 1), preset);
+      } else if (preset === 'weekend') {
+        const now = new Date();
+        const day = now.getDay(); // 0=Sun .. 6=Sat
+        const daysToSat = (6 - day + 7) % 7;
+        const sat = addDaysISO(TODAY, daysToSat === 0 && day !== 6 ? 7 : daysToSat);
+        const sun = addDaysISO(sat, 1);
+        applyDateRange(sat, sun, preset);
+      } else {
+        const n = Math.max(1, Number(preset) || 1);
+        applyDateRange(state.pickupDate, addDaysISO(state.pickupDate, n), preset);
+      }
+    }
+
+    // ==================== 7. GPS AUTO-UPDATE MODULE (EVERY 10 MIN) ====================
+    function loadGpsLocalState() {
+      try {
+        state.gpsAutoEnabled = localStorage.getItem(LS_GPS_ENABLED) === '1';
+        const lastTs = Number(localStorage.getItem(LS_GPS_LAST_TS)) || 0;
+        const hist = JSON.parse(localStorage.getItem(LS_GPS_HISTORY) || '[]');
+        state.gpsHistory = Array.isArray(hist) ? hist.slice(0, 5) : [];
+        if (state.gpsAutoEnabled) {
+          state.gpsNextUpdateAt = lastTs > 0 ? lastTs + GPS_INTERVAL_MS : Date.now();
+          state.gpsStatus = 'active';
+          startGpsTicker();
+        }
+      } catch {
+        state.gpsAutoEnabled = false;
+      }
+      updateHeaderGpsUI();
+    }
+
+    function saveGpsLocalState() {
+      try {
+        localStorage.setItem(LS_GPS_ENABLED, state.gpsAutoEnabled ? '1' : '0');
+        if (state.gpsLastData?.updatedAtMs) {
+          localStorage.setItem(LS_GPS_LAST_TS, String(state.gpsLastData.updatedAtMs));
+        }
+        localStorage.setItem(LS_GPS_HISTORY, JSON.stringify(state.gpsHistory.slice(0, 5)));
+      } catch (_) {}
+    }
+
+    function formatMMSS(ms) {
+      const s = Math.max(0, Math.floor(ms / 1000));
+      const mm = String(Math.floor(s / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      return `${mm}:${ss}`;
+    }
+
+    function startGpsTicker() {
+      if (state.gpsTickTimer) clearInterval(state.gpsTickTimer);
+      state.gpsTickTimer = setInterval(() => {
+        if (!state.gpsAutoEnabled) return;
+        const now = Date.now();
+        if (state.gpsNextUpdateAt > 0 && now >= state.gpsNextUpdateAt) {
+          // ครบ 10 นาที -> ยิงอัปเดตอัตโนมัติ
+          state.gpsNextUpdateAt = now + GPS_INTERVAL_MS;
+          requestAndSaveGps('auto_10min');
+        }
+        updateGpsCountdownUI();
+      }, 1000);
+    }
+
+    function stopGpsTicker() {
+      if (state.gpsTickTimer) {
+        clearInterval(state.gpsTickTimer);
+        state.gpsTickTimer = null;
+      }
+    }
+
+    function updateHeaderGpsUI() {
+      const btn = document.getElementById('header-gps-btn');
+      const dot = document.getElementById('header-gps-dot');
+      const txt = document.getElementById('header-gps-text');
+      const navDot = document.getElementById('nav-bookings-dot');
+      if (!btn || !dot || !txt) return;
+
+      if (state.gpsAutoEnabled && state.gpsStatus === 'active') {
+        btn.className = 'inline-flex items-center gap-1.5 h-9 px-2.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 cursor-pointer';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 pulse-dot';
+        txt.textContent = 'GPS 10 นาที';
+        if (navDot) navDot.classList.remove('hidden');
+      } else if (state.gpsStatus === 'locating' || state.gpsStatus === 'error') {
+        btn.className = 'inline-flex items-center gap-1.5 h-9 px-2.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 cursor-pointer';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+        txt.textContent = state.gpsStatus === 'locating' ? 'กำลังจับพิกัด' : 'GPS มีปัญหา';
+        if (navDot) navDot.classList.add('hidden');
+      } else {
+        btn.className = 'inline-flex items-center gap-1.5 h-9 px-2.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200 cursor-pointer';
+        dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+        txt.textContent = 'GPS ปิด';
+        if (navDot) navDot.classList.add('hidden');
+      }
+    }
+
+    function updateGpsCountdownUI() {
+      const cdEl = document.getElementById('gps-countdown-label');
+      const barEl = document.getElementById('gps-progress-bar');
+      if (!state.gpsAutoEnabled || !state.gpsNextUpdateAt) return;
+      const remain = Math.max(0, state.gpsNextUpdateAt - Date.now());
+      if (cdEl) cdEl.textContent = `อัปเดตครั้งถัดไปใน ${formatMMSS(remain)}`;
+      if (barEl) {
+        const pct = Math.min(100, Math.max(0, ((GPS_INTERVAL_MS - remain) / GPS_INTERVAL_MS) * 100));
+        barEl.style.width = `${pct}%`;
+      }
+    }
+
+    function mapGpsErrorMessage(err) {
+      if (!navigator.geolocation) {
+        return 'เบราว์เซอร์นี้ไม่รองรับการดึงพิกัด GPS (หากเปิดผ่าน file:// กรุณาเปิดผ่าน https:// หรือ localhost)';
+      }
+      if (!err) return 'ไม่สามารถระบุตำแหน่งได้ในขณะนี้';
+      if (err.code === 1) return 'คุณยังไม่ได้อนุญาตสิทธิ์ตำแหน่ง กรุณาเปิดสิทธิ์ Location ในการตั้งค่าเบราว์เซอร์';
+      if (err.code === 2) return 'ไม่พบสัญญาณตำแหน่ง กรุณาเปิด GPS/Location Services บนอุปกรณ์ของคุณ';
+      if (err.code === 3) return 'หมดเวลาค้นหาสัญญาณ GPS กรุณาลองกดอัปเดตอีกครั้ง';
+      return err.message || 'ไม่สามารถดึงพิกัด GPS ได้';
+    }
+
+    async function requestAndSaveGps(source = 'manual') {
+      if (!navigator.geolocation) {
+        state.gpsStatus = 'error';
+        state.gpsLastError = mapGpsErrorMessage(null);
+        updateHeaderGpsUI();
+        renderGpsCard();
+        if (source === 'manual') showToast(state.gpsLastError, 'error');
+        return null;
+      }
+
+      state.gpsStatus = 'locating';
+      state.gpsLastError = '';
+      updateHeaderGpsUI();
+      renderGpsCard();
+
+      return new Promise((resolve) => {
+        navigator.geolocation.getCurrentPosition(async (pos) => {
+          const nowMs = Date.now();
+          const gpsObj = {
+            lat: Number(pos.coords.latitude.toFixed(6)),
+            lng: Number(pos.coords.longitude.toFixed(6)),
+            accuracy: Math.round(pos.coords.accuracy || 0),
+            updatedAtMs: nowMs,
+            autoEnabled: state.gpsAutoEnabled,
+            source
+          };
+          state.gpsLastData = gpsObj;
+          state.gpsStatus = state.gpsAutoEnabled ? 'active' : 'off';
+          state.gpsNextUpdateAt = nowMs + GPS_INTERVAL_MS;
+          state.gpsHistory = [{ ...gpsObj }, ...state.gpsHistory].slice(0, 5);
+          saveGpsLocalState();
+          updateHeaderGpsUI();
+
+          // บันทึกลง Firestore เมื่อเข้าสู่ระบบแล้ว
+          if (state.user && db) {
+            try {
+              await setDoc(doc(db, 'users', state.user.uid), {
+                lastGps: {
+                  ...gpsObj,
+                  updatedAt: serverTimestamp()
+                },
+                updatedAt: serverTimestamp()
+              }, { merge: true });
+
+              const activeOrders = state.bookings.filter(b => b.userId === state.user.uid && BLOCKING_STATUSES.includes(b.status));
+              for (const ord of activeOrders) {
+                try {
+                  await updateDoc(doc(db, 'bookings', ord.id), {
+                    customerGps: gpsObj,
+                    gpsUpdatedAt: serverTimestamp()
+                  });
+                } catch (_) {}
+              }
+            } catch (err) {
+              console.warn('GPS Firestore write warning:', err);
+              showToast('ดึงพิกัดสำเร็จ แต่บันทึกขึ้นฐานข้อมูลไม่ได้', 'warning');
+            }
+          }
+
+          renderGpsCard();
+          if (source === 'manual') {
+            showToast(`อัปเดตพิกัดล่าสุดแล้ว (±${gpsObj.accuracy} ม.)`, 'success');
+          }
+          resolve(gpsObj);
+        }, (err) => {
+          state.gpsStatus = 'error';
+          state.gpsLastError = mapGpsErrorMessage(err);
+          state.gpsNextUpdateAt = Date.now() + GPS_INTERVAL_MS;
+          updateHeaderGpsUI();
+          renderGpsCard();
+          if (source === 'manual') showToast(state.gpsLastError, 'error');
+          resolve(null);
+        }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+      });
+    }
+
+    function toggleGpsAuto(enabled) {
+      state.gpsAutoEnabled = Boolean(enabled);
+      saveGpsLocalState();
+      if (state.gpsAutoEnabled) {
+        startGpsTicker();
+        state.gpsNextUpdateAt = Date.now() + GPS_INTERVAL_MS;
+        requestAndSaveGps('auto_10min');
+        showToast('เปิดแชร์พิกัด GPS อัตโนมัติทุก 10 นาทีแล้ว', 'success');
+      } else {
+        stopGpsTicker();
+        state.gpsStatus = 'off';
+        state.gpsNextUpdateAt = 0;
+        if (state.user && db) {
+          setDoc(doc(db, 'users', state.user.uid), {
+            lastGps: { ...(state.gpsLastData || {}), autoEnabled: false, updatedAt: serverTimestamp() }
+          }, { merge: true }).catch(() => {});
+        }
+        updateHeaderGpsUI();
+        renderGpsCard();
+        showToast('ปิดการแชร์พิกัดอัตโนมัติแล้ว', 'info');
+      }
+    }
+
+    function checkGpsCatchUp() {
+      if (state.gpsAutoEnabled && state.gpsNextUpdateAt > 0 && Date.now() >= state.gpsNextUpdateAt) {
+        state.gpsNextUpdateAt = Date.now() + GPS_INTERVAL_MS;
+        requestAndSaveGps('auto_10min');
+      }
+    }
+
+    function renderGpsCard() {
+      const container = document.getElementById('gps-control-card');
+      if (!container) return;
+
+      const dotCls = state.gpsAutoEnabled && state.gpsStatus === 'active'
+        ? 'bg-emerald-500 pulse-dot'
+        : (state.gpsStatus === 'locating' || state.gpsStatus === 'error')
+        ? 'bg-amber-500'
+        : 'bg-slate-400';
+
+      const statusLabel = state.gpsAutoEnabled && state.gpsStatus === 'active'
+        ? 'กำลังแชร์อัตโนมัติ (ทุก 10 นาที)'
+        : state.gpsStatus === 'locating'
+        ? 'กำลังจับสัญญาณ GPS...'
+        : state.gpsStatus === 'error'
+        ? 'พบปัญหาการดึงพิกัด'
+        : 'ปิดการแชร์อัตโนมัติ';
+
+      const g = state.gpsLastData || state.userProfile?.lastGps || null;
+      const remain = state.gpsAutoEnabled && state.gpsNextUpdateAt ? Math.max(0, state.gpsNextUpdateAt - Date.now()) : GPS_INTERVAL_MS;
+      const pct = state.gpsAutoEnabled ? Math.min(100, Math.max(0, ((GPS_INTERVAL_MS - remain) / GPS_INTERVAL_MS) * 100)) : 0;
+
+      container.innerHTML = `
+        <div class="card p-4 space-y-3 border ${state.gpsAutoEnabled ? 'border-blue-200' : 'border-slate-200'}">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl ${state.gpsAutoEnabled ? 'bg-blue-50 text-blue-700' : 'bg-slate-100 text-slate-500'} flex items-center justify-center shrink-0">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-slate-900">แชร์พิกัด GPS อัตโนมัติทุก 10 นาที</div>
+                <div class="text-xs text-slate-600 inline-flex items-center gap-1.5 mt-0.5">
+                  <span class="w-2 h-2 rounded-full ${dotCls}"></span>
+                  <span>${statusLabel}</span>
+                </div>
+              </div>
+            </div>
+            <label class="switch" aria-label="เปิดปิดแชร์พิกัด GPS อัตโนมัติ">
+              <input type="checkbox" id="gps-auto-switch" ${state.gpsAutoEnabled ? 'checked' : ''} />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          ${state.gpsAutoEnabled ? `
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span id="gps-countdown-label" class="font-semibold text-blue-700 font-num">อัปเดตครั้งถัดไปใน ${formatMMSS(remain)}</span>
+                <span class="text-slate-400">รอบละ 10 นาที</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div id="gps-progress-bar" class="h-full bg-blue-600 rounded-full transition-all duration-1000" style="width:${pct}%"></div>
+              </div>
+            </div>
+          ` : ''}
+
+          ${state.gpsLastError ? `
+            <div class="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-900">${escapeHtml(state.gpsLastError)}</div>
+          ` : ''}
+
+          ${!state.user ? `
+            <div class="rounded-xl bg-blue-50 border border-blue-200 px-3 py-2 text-xs text-blue-900">กรุณาเข้าสู่ระบบในแท็บ “บัญชี” เพื่อให้พิกัดถูกส่งไปที่ข้อมูลการจองของแอดมิน</div>
+          ` : ''}
+
+          ${g && g.lat != null ? `
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs space-y-1">
+              <div class="flex flex-wrap justify-between gap-1 text-slate-700">
+                <span>พิกัด: <strong class="font-num text-slate-900">${Number(g.lat).toFixed(6)}, ${Number(g.lng).toFixed(6)}</strong></span>
+                <span class="text-slate-500">±${g.accuracy || 0} ม.</span>
+              </div>
+              <div class="text-slate-500">อัปเดตล่าสุด: <span class="font-num font-medium text-slate-700">${formatTimeTH(g.updatedAtMs || toMillis(g.updatedAt))}</span></div>
+            </div>
+          ` : ''}
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button type="button" data-action="gps-update-now" class="btn btn-soft btn-sm w-full">
+              อัปเดตพิกัดตอนนี้
+            </button>
+            ${g && g.lat != null ? `
+              <a href="https://www.google.com/maps?q=${g.lat},${g.lng}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm w-full no-underline">
+                เปิดดูในแผนที่
+              </a>
+            ` : `
+              <button type="button" disabled class="btn btn-secondary btn-sm w-full">ยังไม่มีพิกัด</button>
+            `}
+          </div>
+
+          ${state.gpsHistory.length > 0 ? `
+            <div class="pt-2 border-t border-slate-100 space-y-1.5">
+              <div class="text-[11px] font-bold text-slate-500">ประวัติการอัปเดตล่าสุด</div>
+              <div class="space-y-1">
+                ${state.gpsHistory.slice(0, 5).map(h => `
+                  <div class="flex items-center justify-between text-[11px] text-slate-600 bg-slate-50 px-2.5 py-1.5 rounded-lg">
+                    <span class="font-num">${formatTimeTH(h.updatedAtMs)} · ±${h.accuracy || 0} ม.</span>
+                    <span class="px-2 py-0.5 rounded-full font-semibold ${h.source === 'auto_10min' ? 'bg-blue-100 text-blue-700' : 'bg-slate-200 text-slate-700'}">${h.source === 'auto_10min' ? 'อัตโนมัติ 10 นาที' : 'กดเอง'}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // ==================== 8. RENDERING: HOME ====================
+    function renderStoreSettings() {
+      const s = state.storeSettings || {};
+      const isOpen = s.bookingOpen !== false;
+      const nameEl = document.getElementById('header-store-name');
+      const statusEl = document.getElementById('header-store-status');
+      const closedBanner = document.getElementById('closed-banner');
+      const closedMsg = document.getElementById('closed-banner-msg');
+
+      if (nameEl) nameEl.textContent = s.storeName || 'MANA Rental';
+      if (statusEl) {
+        statusEl.className = isOpen
+          ? 'text-[11px] font-semibold text-emerald-700 inline-flex items-center gap-1 leading-tight'
+          : 'text-[11px] font-semibold text-rose-700 inline-flex items-center gap-1 leading-tight';
+        statusEl.innerHTML = isOpen
+          ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>เปิดรับจอง'
+          : '<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>ปิดรับจอง';
+      }
+      if (closedBanner) {
+        closedBanner.classList.toggle('hidden', isOpen);
+        if (closedMsg && s.closedMessage) closedMsg.textContent = s.closedMessage;
+      }
+    }
+
+    function renderAnnouncements() {
+      const wrap = document.getElementById('announcements-area');
+      if (!wrap) return;
+      const list = state.announcements.filter(a => a.active !== false);
+      if (list.length === 0) {
+        wrap.innerHTML = '';
+        return;
+      }
+      wrap.innerHTML = list.map(a => {
+        const cls = a.level === 'warning'
+          ? 'bg-amber-50 border-amber-200 text-amber-900'
+          : a.level === 'promo'
+          ? 'bg-blue-50 border-blue-200 text-blue-900'
+          : 'bg-white border-slate-200 text-slate-800';
+        const tag = a.level === 'warning' ? 'แจ้งเตือน' : a.level === 'promo' ? 'โปรโมชัน' : 'ประกาศ';
+        return `
+          <div class="rounded-2xl border px-4 py-3 ${cls} flex items-start gap-2.5">
+            <span class="px-2 py-0.5 rounded-md bg-white/80 border border-black/5 text-[10px] font-bold shrink-0 mt-0.5">${tag}</span>
+            <div class="min-w-0 text-xs">
+              <div class="font-bold">${escapeHtml(a.title || '')}</div>
+              ${a.message ? `<div class="mt-0.5 opacity-90">${escapeHtml(a.message)}</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCategoryPills() {
+      const wrap = document.getElementById('category-pills');
+      if (!wrap) return;
+      const cats = Array.from(new Set(state.equipment.filter(e => e.active !== false && e.category).map(e => e.category)));
+      const allCats = [{ key: 'all', label: 'ทั้งหมด' }, ...cats.map(c => ({ key: c, label: c }))];
+
+      wrap.innerHTML = allCats.map(c => `
+        <button type="button" class="preset-pill ${state.activeCategory === c.key ? 'active' : ''}" data-action="set-category" data-category="${escapeHtml(c.key)}">
+          ${escapeHtml(c.label)}
+        </button>
+      `).join('');
+    }
+
+    function renderEquipment() {
+      const grid = document.getElementById('equipment-grid');
+      if (!grid) return;
+
+      if (!state.loaded.equipment) return;
+
+      const search = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+      const availOnly = document.getElementById('avail-only-toggle')?.checked || false;
+      const isOpen = state.storeSettings.bookingOpen !== false;
+
+      const list = state.equipment.filter(eq => {
+        if (eq.active === false) return false;
+        if (state.activeCategory !== 'all' && eq.category !== state.activeCategory) return false;
+        if (search && !`${eq.name} ${eq.brand || ''} ${eq.mount || ''} ${eq.category || ''}`.toLowerCase().includes(search)) return false;
+        if (availOnly && getAvailableStock(eq.id, state.pickupDate, state.returnDate) <= 0) return false;
+        return true;
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full card p-10 text-center space-y-2">
+            <div class="text-sm font-bold text-slate-700">ยังไม่มีอุปกรณ์ที่ตรงกับเงื่อนไข</div>
+            <div class="text-xs text-slate-500">ลองเปลี่ยนช่วงวันเช่า ล้างคำค้นหา หรือรอทางร้านเพิ่มรายการอุปกรณ์</div>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(eq => {
+        const total = Number(eq.totalStock) || 0;
+        const avail = getAvailableStock(eq.id, state.pickupDate, state.returnDate);
+        const cartItem = state.cart.find(c => c.id === eq.id);
+        const qty = cartItem ? cartItem.qty : 0;
+        const fb = makeFallbackImg(eq.name);
+
+        const badge = avail > 0
+          ? `<span class="px-2.5 py-1 rounded-full bg-emerald-600/95 text-white text-[11px] font-bold font-num">ว่าง ${avail}/${total}</span>`
+          : `<span class="px-2.5 py-1 rounded-full bg-rose-600/95 text-white text-[11px] font-bold">คิวเต็ม</span>`;
+
+        const actionArea = qty > 0
+          ? `
+            <div class="flex items-center justify-between bg-blue-50 border border-blue-200 rounded-xl p-1 min-h-[46px]">
+              <button type="button" data-action="cart-qty" data-id="${escapeHtml(eq.id)}" data-delta="-1" class="w-9 h-9 rounded-lg bg-white border border-blue-200 text-blue-700 font-bold text-base cursor-pointer">−</button>
+              <span class="font-num font-bold text-sm text-blue-900">${qty}</span>
+              <button type="button" data-action="cart-qty" data-id="${escapeHtml(eq.id)}" data-delta="1" class="w-9 h-9 rounded-lg bg-blue-700 text-white font-bold text-base border-0 cursor-pointer">+</button>
+            </div>
+          `
+          : `
+            <button type="button" data-action="add-cart" data-id="${escapeHtml(eq.id)}" ${(!isOpen || avail <= 0) ? 'disabled' : ''} class="btn btn-primary w-full">
+              ${!isOpen ? 'ปิดรับจองชั่วคราว' : avail > 0 ? '+ เลือกเช่า' : 'ไม่ว่างในช่วงนี้'}
+            </button>
+          `;
+
+        return `
+          <div class="card overflow-hidden flex flex-col">
+            <div data-action="open-equip-detail" data-id="${escapeHtml(eq.id)}" class="relative h-44 bg-slate-100 cursor-pointer overflow-hidden">
+              <img src="${escapeHtml(eq.imageUrl || fb)}" data-fallback="${fb}" alt="${escapeHtml(eq.name)}" class="safe-img w-full h-full object-cover" />
+              <div class="absolute top-2.5 right-2.5">${badge}</div>
+              ${eq.mount ? `<span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-md bg-slate-900/75 text-white text-[10px] font-semibold">${escapeHtml(eq.mount)}</span>` : ''}
+            </div>
+            <div class="p-3.5 flex-1 flex flex-col">
+              <div class="text-[11px] font-bold text-blue-700 uppercase truncate">${escapeHtml(eq.brand || eq.category || 'CAMERA')}</div>
+              <h3 data-action="open-equip-detail" data-id="${escapeHtml(eq.id)}" class="text-sm font-bold text-slate-900 mt-0.5 mb-2 line-clamp-2 cursor-pointer">${escapeHtml(eq.name)}</h3>
+              <div class="mt-auto space-y-2.5">
+                <div class="flex items-baseline justify-between gap-2">
+                  <div>
+                    <span class="font-num font-bold text-base text-slate-900">${formatTHB(eq.dailyPrice)}</span>
+                    <span class="text-xs text-slate-500">/วัน</span>
+                  </div>
+                  <span class="text-[11px] text-slate-500 font-num">มัดจำ ${formatTHB(eq.deposit)}</span>
+                </div>
+                ${actionArea}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 9. RENDERING: PROMOTIONS ====================
+    function renderPromos() {
+      const wrap = document.getElementById('promos-list');
+      if (!wrap) return;
+      const list = state.promotions.filter(p => p.active !== false);
+
+      if (list.length === 0) {
+        wrap.innerHTML = `<div class="card p-8 text-center text-sm text-slate-500">ยังไม่มีโปรโมชันที่เปิดใช้งานในขณะนี้</div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map(p => {
+        const valText = p.discountType === 'percent' ? `ลด ${p.discountValue}%` : `ลด ${formatTHB(p.discountValue)}`;
+        return `
+          <div class="card p-4 space-y-3 border-l-4 border-l-blue-700">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-sm font-bold text-slate-900">${escapeHtml(p.title || p.code)}</div>
+                ${p.description ? `<div class="text-xs text-slate-600 mt-0.5">${escapeHtml(p.description)}</div>` : ''}
+                ${p.minAmount > 0 ? `<div class="text-[11px] text-slate-500 mt-1">ขั้นต่ำ ${formatTHB(p.minAmount)}</div>` : ''}
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold shrink-0">${valText}</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+              <div class="px-3 py-1.5 rounded-lg bg-slate-100 font-num font-bold text-sm text-slate-900 tracking-wide">${escapeHtml(p.code)}</div>
+              <div class="flex items-center gap-2">
+                <button type="button" data-action="copy-promo" data-code="${escapeHtml(p.code)}" class="btn btn-secondary btn-sm">คัดลอกโค้ด</button>
+                <button type="button" data-action="use-promo" data-code="${escapeHtml(p.code)}" class="btn btn-primary btn-sm">ใช้โค้ดนี้</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 10. RENDERING: BOOKINGS ====================
+    function renderBookings() {
+      renderGpsCard();
+      const wrap = document.getElementById('my-bookings-list');
+      if (!wrap) return;
+
+      if (!state.user) {
+        wrap.innerHTML = `
+          <div class="card p-8 text-center space-y-3">
+            <div class="text-sm font-bold text-slate-800">เข้าสู่ระบบเพื่อดูประวัติการจอง</div>
+            <div class="text-xs text-slate-500">ตรวจสอบสถานะคิว รหัสจอง และแชร์พิกัดให้แอดมินได้สะดวก</div>
+            <button type="button" data-action="nav-tab" data-tab="account" class="btn btn-primary btn-sm">ไปหน้าเข้าสู่ระบบ</button>
+          </div>
+        `;
+        return;
+      }
+
+      const mine = state.bookings
+        .filter(b => b.userId === state.user.uid)
+        .sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
+
+      if (mine.length === 0) {
+        wrap.innerHTML = `
+          <div class="card p-8 text-center space-y-2">
+            <div class="text-sm font-bold text-slate-700">ยังไม่มีรายการจอง</div>
+            <div class="text-xs text-slate-500">เลือกอุปกรณ์และวันใช้งานที่หน้าแรกเพื่อเริ่มจอง</div>
+          </div>
+        `;
+        return;
+      }
+
+      wrap.innerHTML = mine.map(b => {
+        const st = STATUS_MAP[b.status] || { label: b.status || 'รอยืนยัน', cls: 'bg-slate-100 text-slate-700 border-slate-200' };
+        const itemsText = (b.items || []).map(i => `${i.name} ×${i.qty}`).join(', ');
+        return `
+          <div class="card p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+              <div>
+                <div class="font-num font-bold text-sm text-slate-900">${escapeHtml(b.bookingCode || b.id)}</div>
+                <div class="text-[11px] text-slate-500">${formatThaiDate(b.startDate)} → ${formatThaiDate(b.endDate)} (${b.days || 1} วัน)</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full border text-[11px] font-bold ${st.cls}">${st.label}</span>
+            </div>
+            <div class="text-xs text-slate-700">${escapeHtml(itemsText)}</div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+              <span>นัดรับ: ${escapeHtml(b.pickupLocation || '-')} (${escapeHtml(b.pickupTime || '-')})</span>
+              <span class="font-num font-bold text-slate-900">${formatTHB(b.totalPrice)}</span>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" data-action="copy-booking-msg" data-id="${escapeHtml(b.id)}" class="btn btn-soft btn-sm flex-1">คัดลอกส่งแอดมิน</button>
+              <button type="button" data-action="open-contact-modal" class="btn btn-secondary btn-sm flex-1">ติดต่อร้าน</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 11. RENDERING: REVIEWS ====================
+    function renderReviews() {
+      const sumEl = document.getElementById('reviews-summary-card');
+      const formEl = document.getElementById('review-form-container');
+      const listEl = document.getElementById('reviews-list');
+      if (!sumEl || !formEl || !listEl) return;
+
+      const sorted = [...state.reviews].sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
+      const count = sorted.length;
+      const avg = count ? (sorted.reduce((s, r) => s + (Number(r.rating) || 0), 0) / count) : 0;
+
+      const bars = [5, 4, 3, 2, 1].map(star => {
+        const c = sorted.filter(r => Math.round(Number(r.rating)) === star).length;
+        const pct = count ? Math.round((c / count) * 100) : 0;
+        return `
+          <div class="flex items-center gap-2 text-xs">
+            <span class="w-8 font-num font-semibold text-slate-700">${star} ★</span>
+            <div class="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-blue-600 rounded-full" style="width:${pct}%"></div></div>
+            <span class="w-8 text-right font-num text-slate-500">${c}</span>
+          </div>
+        `;
+      }).join('');
+
+      sumEl.innerHTML = `
+        <div class="card p-4 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+          <div class="sm:col-span-4 text-center sm:border-r border-slate-100 sm:pr-4">
+            <div class="font-num font-extrabold text-4xl text-slate-900">${avg.toFixed(1)}</div>
+            <div class="text-amber-500 text-base my-1">${'★'.repeat(Math.round(avg))}${'☆'.repeat(5 - Math.round(avg))}</div>
+            <div class="text-xs text-slate-500">จากทั้งหมด ${count} รีวิว</div>
+          </div>
+          <div class="sm:col-span-8 space-y-1.5">${bars}</div>
+        </div>
+      `;
+
+      if (!state.user) {
+        formEl.innerHTML = `
+          <div class="text-center space-y-2 py-2">
+            <div class="text-sm font-bold text-slate-800">เข้าสู่ระบบเพื่อเขียนรีวิว</div>
+            <button type="button" data-action="nav-tab" data-tab="account" class="btn btn-soft btn-sm">เข้าสู่ระบบ / สมัครสมาชิก</button>
+          </div>
+        `;
+      } else {
+        formEl.innerHTML = `
+          <form id="review-form" class="space-y-3">
+            <div class="text-sm font-bold text-slate-900">เขียนรีวิวร้าน</div>
+            <div class="flex items-center gap-2">
+              ${[1, 2, 3, 4, 5].map(s => `
+                <button type="button" data-action="set-rating" data-rating="${s}" class="w-10 h-10 rounded-xl border font-bold text-lg cursor-pointer ${s <= state.reviewRating ? 'bg-amber-50 border-amber-300 text-amber-500' : 'bg-slate-50 border-slate-200 text-slate-300'}">★</button>
+              `).join('')}
+            </div>
+            <input type="text" id="rev-equipment" placeholder="อุปกรณ์ที่เช่า (ไม่บังคับ)" />
+            <textarea id="rev-comment" placeholder="แบ่งปันประสบการณ์การใช้งาน..." required></textarea>
+            <button type="submit" id="rev-submit-btn" class="btn btn-primary w-full">ส่งรีวิว</button>
+          </form>
+        `;
+      }
+
+      if (sorted.length === 0) {
+        listEl.innerHTML = `<div class="card p-8 text-center text-sm text-slate-500">ยังไม่มีรีวิวในขณะนี้</div>`;
+      } else {
+        listEl.innerHTML = sorted.map(r => `
+          <div class="card p-4 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-bold text-sm text-slate-900">${escapeHtml(r.userName || 'สมาชิก')}</div>
+              <div class="text-amber-500 text-sm">${'★'.repeat(Math.min(5, Math.max(1, Number(r.rating) || 5)))}</div>
+            </div>
+            ${r.equipmentName ? `<div class="text-[11px] text-blue-700 font-semibold">${escapeHtml(r.equipmentName)}</div>` : ''}
+            <div class="text-xs text-slate-700 leading-relaxed">${escapeHtml(r.comment || '')}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // ==================== 12. RENDERING: ACCOUNT (AUTH + PROFILE) ====================
+    function renderAccount() {
+      const container = document.getElementById('account-container');
+      if (!container) return;
+
+      if (!state.user) {
+        const mode = state.authMode;
+        container.innerHTML = `
+          <div class="card p-4 sm:p-6 space-y-4">
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100">
+              <button type="button" data-action="auth-mode" data-mode="login" class="btn btn-sm ${mode === 'login' ? 'bg-white text-blue-700 shadow-sm' : 'bg-transparent text-slate-600'}">เข้าสู่ระบบ</button>
+              <button type="button" data-action="auth-mode" data-mode="register" class="btn btn-sm ${mode === 'register' ? 'bg-white text-blue-700 shadow-sm' : 'bg-transparent text-slate-600'}">สมัครสมาชิก</button>
+            </div>
+
+            <div id="auth-error-box" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs font-semibold text-rose-800"></div>
+
+            ${mode === 'register' ? `
+              <form id="register-form" class="space-y-3" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div><label class="text-xs font-semibold text-slate-700 block mb-1">ชื่อจริง *</label><input type="text" id="reg-first" required placeholder="ชื่อจริง" /></div>
+                  <div><label class="text-xs font-semibold text-slate-700 block mb-1">นามสกุล *</label><input type="text" id="reg-last" required placeholder="นามสกุล" /></div>
+                </div>
+                <div><label class="text-xs font-semibold text-slate-700 block mb-1">เบอร์มือถือ *</label><input type="tel" id="reg-phone" required placeholder="08xxxxxxxx" /></div>
+                <div><label class="text-xs font-semibold text-slate-700 block mb-1">อีเมล *</label><input type="email" id="reg-email" required placeholder="name@example.com" /></div>
+                <div><label class="text-xs font-semibold text-slate-700 block mb-1">รหัสผ่าน (อย่างน้อย 6 ตัว) *</label><input type="password" id="reg-pass" required minlength="6" placeholder="••••••••" /></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div><label class="text-xs font-semibold text-slate-700 block mb-1">LINE ID (กรอกทีหลังได้)</label><input type="text" id="reg-line" placeholder="@lineid" /></div>
+                  <div><label class="text-xs font-semibold text-slate-700 block mb-1">Facebook (กรอกทีหลังได้)</label><input type="text" id="reg-fb" placeholder="ชื่อหรือลิงก์ FB" /></div>
+                </div>
+                <button type="submit" id="btn-reg-submit" class="btn btn-primary w-full">สมัครสมาชิก</button>
+              </form>
+            ` : mode === 'reset' ? `
+              <form id="reset-form" class="space-y-3" novalidate>
+                <div class="text-sm font-bold text-slate-900">รีเซ็ตรหัสผ่าน</div>
+                <input type="email" id="reset-email" required placeholder="กรอกอีเมลที่ใช้สมัคร" />
+                <button type="submit" id="btn-reset-submit" class="btn btn-primary w-full">ส่งลิงก์รีเซ็ตรหัสผ่าน</button>
+                <button type="button" data-action="auth-mode" data-mode="login" class="btn btn-secondary w-full">กลับหน้าเข้าสู่ระบบ</button>
+              </form>
+            ` : `
+              <form id="login-form" class="space-y-3" novalidate>
+                <div><label class="text-xs font-semibold text-slate-700 block mb-1">อีเมล</label><input type="email" id="login-email" required placeholder="name@example.com" /></div>
+                <div><label class="text-xs font-semibold text-slate-700 block mb-1">รหัสผ่าน</label><input type="password" id="login-pass" required placeholder="••••••••" /></div>
+                <div class="text-right">
+                  <button type="button" data-action="auth-mode" data-mode="reset" class="text-xs font-semibold text-blue-700 bg-transparent border-0 p-1 cursor-pointer">ลืมรหัสผ่าน?</button>
+                </div>
+                <button type="submit" id="btn-login-submit" class="btn btn-primary w-full">เข้าสู่ระบบ</button>
+              </form>
+            `}
+          </div>
+        `;
+        return;
+      }
+
+      const p = state.userProfile || {};
+      container.innerHTML = `
+        <div class="card p-4 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-100">
+            <div class="min-w-0">
+              <div class="font-bold text-base text-slate-900 truncate">${escapeHtml(p.fullName || state.user.email)}</div>
+              <div class="text-xs text-slate-500 truncate">${escapeHtml(state.user.email)}</div>
+            </div>
+            <button type="button" data-action="logout" class="btn btn-danger-soft btn-sm">ออกจากระบบ</button>
+          </div>
+
+          <form id="profile-form" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="text-xs font-semibold text-slate-700 block mb-1">ชื่อจริง</label><input type="text" id="prof-first" value="${escapeHtml(p.firstName || '')}" /></div>
+              <div><label class="text-xs font-semibold text-slate-700 block mb-1">นามสกุล</label><input type="text" id="prof-last" value="${escapeHtml(p.lastName || '')}" /></div>
+            </div>
+            <div><label class="text-xs font-semibold text-slate-700 block mb-1">เบอร์มือถือ</label><input type="tel" id="prof-phone" value="${escapeHtml(p.phone || '')}" /></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="text-xs font-semibold text-slate-700 block mb-1">LINE ID</label><input type="text" id="prof-line" value="${escapeHtml(p.lineId || '')}" /></div>
+              <div><label class="text-xs font-semibold text-slate-700 block mb-1">Facebook</label><input type="text" id="prof-fb" value="${escapeHtml(p.facebook || '')}" /></div>
+            </div>
+            <button type="submit" id="btn-prof-submit" class="btn btn-primary w-full">บันทึกข้อมูลโปรไฟล์</button>
+          </form>
+        </div>
+      `;
+    }
+
+    // ==================== 13. CART & CHECKOUT MODAL ====================
+    function updateFloatingCart() {
+      const bar = document.getElementById('floating-cart-bar');
+      const hBadge = document.getElementById('header-cart-badge');
+      const calc = calculateCartTotals();
+      if (hBadge) hBadge.textContent = String(calc.totalQty);
+
+      if (!bar) return;
+      if (calc.totalQty === 0) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+      document.getElementById('floating-cart-count').textContent = String(calc.totalQty);
+      document.getElementById('floating-cart-sub').textContent = `${formatThaiDate(state.pickupDate)} → ${formatThaiDate(state.returnDate)} (${calc.days} วัน)`;
+      document.getElementById('floating-cart-total').textContent = formatTHB(calc.totalPrice);
+    }
+
+    function openEquipDetailModal(equipId) {
+      const eq = state.equipment.find(e => e.id === equipId);
+      if (!eq) return;
+      const avail = getAvailableStock(eq.id, state.pickupDate, state.returnDate);
+      const isOpen = state.storeSettings.bookingOpen !== false;
+      const fb = makeFallbackImg(eq.name);
+
+      openModal(`
+        <div class="overflow-y-auto">
+          <div class="relative h-56 bg-slate-100">
+            <img src="${escapeHtml(eq.imageUrl || fb)}" data-fallback="${fb}" alt="${escapeHtml(eq.name)}" class="safe-img w-full h-full object-cover" />
+            <button type="button" data-action="close-modal" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-900/70 text-white border-0 flex items-center justify-center cursor-pointer">✕</button>
+          </div>
+          <div class="p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap gap-1.5">
+              ${eq.brand ? `<span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">${escapeHtml(eq.brand)}</span>` : ''}
+              ${eq.mount ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">${escapeHtml(eq.mount)}</span>` : ''}
+              <span class="px-2.5 py-0.5 rounded-full ${avail > 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'} text-xs font-bold">ว่าง ${avail}/${eq.totalStock || 0}</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 m-0">${escapeHtml(eq.name)}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 m-0 leading-relaxed">${escapeHtml(eq.description || 'พร้อมใช้งานและตรวจสภาพก่อนส่งมอบ')}</p>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 flex items-center justify-between">
+              <div>
+                <div class="text-xs text-slate-500">ราคาเช่า</div>
+                <div class="font-num font-bold text-lg text-slate-900">${formatTHB(eq.dailyPrice)} <span class="text-xs font-normal text-slate-500">/วัน</span></div>
+              </div>
+              <div class="text-right">
+                <div class="text-xs text-slate-500">เงินมัดจำ</div>
+                <div class="font-num font-bold text-base text-blue-700">${formatTHB(eq.deposit)}</div>
+              </div>
+            </div>
+            <button type="button" data-action="add-cart-close" data-id="${escapeHtml(eq.id)}" ${(!isOpen || avail <= 0) ? 'disabled' : ''} class="btn btn-primary w-full">
+              ${!isOpen ? 'ปิดรับจองชั่วคราว' : avail > 0 ? '+ เพิ่มลงตะกร้า' : 'ไม่ว่างในช่วงที่เลือก'}
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function openCheckoutModal() {
+      const calc = calculateCartTotals();
+      if (calc.items.length === 0) {
+        showToast('ยังไม่มีอุปกรณ์ในตะกร้า', 'info');
+        return;
+      }
+
+      const locs = state.pickupLocations.filter(l => l.active !== false);
+      const prof = state.userProfile || {};
+      const isOpen = state.storeSettings.bookingOpen !== false;
+
+      openModal(`
+        <div class="px-4 py-3.5 border-b border-slate-200 flex items-center justify-between shrink-0">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 m-0">ยืนยันรายการจอง</h3>
+            <div class="text-xs text-slate-500">กรอกรายละเอียดเพื่อรับรหัสจองส่งแอดมิน</div>
+          </div>
+          <button type="button" data-action="close-modal" class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 border-0 cursor-pointer font-bold">✕</button>
+        </div>
+
+        <div class="p-4 space-y-4 overflow-y-auto flex-1">
+          ${!isOpen ? `
+            <div class="rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs text-rose-800 font-semibold">
+              ปิดรับจองชั่วคราว: ${escapeHtml(state.storeSettings.closedMessage || 'กรุณาติดต่อแอดมิน')}
+            </div>
+          ` : ''}
+
+          <!-- Items -->
+          <div class="space-y-2">
+            ${calc.items.map(item => `
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHtml(item.name)}</div>
+                  <div class="text-[11px] text-slate-500 font-num">${formatTHB(item.dailyPrice)} × ${item.qty} ตัว × ${calc.days} วัน</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-action="checkout-qty" data-id="${escapeHtml(item.equipmentId)}" data-delta="-1" class="w-8 h-8 rounded-lg bg-white border border-slate-300 font-bold cursor-pointer">−</button>
+                  <span class="w-5 text-center font-num text-xs font-bold">${item.qty}</span>
+                  <button type="button" data-action="checkout-qty" data-id="${escapeHtml(item.equipmentId)}" data-delta="1" class="w-8 h-8 rounded-lg bg-blue-700 text-white border-0 font-bold cursor-pointer">+</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Date & Time Cards (ZERO OVERLAP) -->
+          <div class="date-grid date-grid-2">
+            <div class="date-field-card">
+              <label for="co-pickup-date" class="date-field-label">
+                <span class="date-field-label-left">วันรับกล้อง</span>
+                <span class="date-field-tag">เริ่มต้น</span>
+              </label>
+              <input type="date" id="co-pickup-date" min="${TODAY}" value="${state.pickupDate}" />
+            </div>
+            <div class="date-field-card">
+              <label for="co-return-date" class="date-field-label">
+                <span class="date-field-label-left">วันคืนกล้อง</span>
+                <span class="date-field-tag">สิ้นสุด</span>
+              </label>
+              <input type="date" id="co-return-date" min="${addDaysISO(state.pickupDate, 1)}" value="${state.returnDate}" />
+            </div>
+          </div>
+
+          <div class="date-field-card">
+            <label for="co-pickup-time" class="date-field-label">
+              <span class="date-field-label-left">เวลานัดรับ</span>
+              <span class="date-field-tag">${calc.days} วัน</span>
+            </label>
+            <select id="co-pickup-time">
+              ${PICKUP_TIMES.map(t => `<option value="${t}" ${state.pickupTime === t ? 'selected' : ''}>${t} น.</option>`).join('')}
+            </select>
+          </div>
+
+          <!-- Pickup Location -->
+          <div class="space-y-2">
+            <label for="co-pickup-loc" class="text-xs font-bold text-slate-800 block">สถานที่นัดรับอุปกรณ์</label>
+            <select id="co-pickup-loc">
+              ${locs.map(l => `<option value="${escapeHtml(l.name)}">${escapeHtml(l.name)}</option>`).join('')}
+              <option value="__custom__" ${locs.length === 0 ? 'selected' : ''}>ระบุสถานที่นัดรับเอง / จัดส่ง</option>
+            </select>
+            <input type="text" id="co-custom-addr" placeholder="ระบุสถานที่นัดรับเอง (ถ้าเลือกด้านบน)" value="${escapeHtml(state.checkoutCustomAddress)}" />
+            <button type="button" data-action="checkout-attach-gps" class="btn btn-soft btn-sm w-full">
+              ${state.checkoutGps ? `แนบพิกัดแล้ว (${state.checkoutGps.lat.toFixed(4)}, ${state.checkoutGps.lng.toFixed(4)})` : 'แนบพิกัด GPS ปัจจุบัน'}
+            </button>
+          </div>
+
+          <!-- Customer Contact -->
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5">
+            <div class="text-xs font-bold text-slate-800">ช่องทางติดต่อกลับ</div>
+            <input type="text" id="co-name" placeholder="ชื่อ-นามสกุล *" value="${escapeHtml(prof.fullName || '')}" />
+            <input type="tel" id="co-phone" placeholder="เบอร์มือถือ *" value="${escapeHtml(prof.phone || '')}" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input type="text" id="co-line" placeholder="LINE ID" value="${escapeHtml(prof.lineId || '')}" />
+              <input type="text" id="co-fb" placeholder="ชื่อ/ลิงก์ Facebook" value="${escapeHtml(prof.facebook || '')}" />
+            </div>
+            ${state.user ? `
+              <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+                <input type="checkbox" id="co-save-profile" checked class="w-4 h-4 accent-blue-700" style="min-height:0;width:16px;padding:0;" />
+                <span>บันทึกลงโปรไฟล์สมาชิก</span>
+              </label>
+            ` : ''}
+          </div>
+
+          <!-- Promo Code -->
+          <div class="flex gap-2">
+            <input type="text" id="co-promo-code" placeholder="โค้ดส่วนลด (ถ้ามี)" value="${escapeHtml(state.appliedPromoCode)}" class="flex-1 uppercase" />
+            <button type="button" data-action="apply-promo" class="btn btn-secondary shrink-0">ใช้โค้ด</button>
+          </div>
+
+          <!-- Totals -->
+          <div class="rounded-2xl bg-blue-50 border border-blue-200 p-3.5 text-xs space-y-1.5">
+            <div class="flex justify-between"><span>ค่าเช่ารวม (${calc.days} วัน)</span><span class="font-num font-semibold">${formatTHB(calc.subtotal)}</span></div>
+            ${calc.discount > 0 ? `<div class="flex justify-between text-emerald-700 font-semibold"><span>ส่วนลด (${escapeHtml(calc.appliedPromo?.code || '')})</span><span class="font-num">-${formatTHB(calc.discount)}</span></div>` : ''}
+            <div class="flex justify-between text-sm font-bold text-blue-900 pt-1.5 border-t border-blue-200"><span>ยอดสุทธิ</span><span class="font-num">${formatTHB(calc.totalPrice)}</span></div>
+            <div class="flex justify-between text-slate-600"><span>เงินมัดจำ (ได้คืนเมื่อส่งของ)</span><span class="font-num font-semibold">${formatTHB(calc.totalDeposit)}</span></div>
+          </div>
+
+          <div id="co-error-box" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-xs font-semibold text-rose-800"></div>
+        </div>
+
+        <div class="p-4 border-t border-slate-200 bg-white shrink-0">
+          <button type="button" id="btn-submit-booking" data-action="submit-booking" ${!isOpen ? 'disabled' : ''} class="btn btn-primary w-full">
+            ยืนยันการจองและรับรหัส
+          </button>
+        </div>
+      `);
+    }
+
+    function openContactModal() {
+      const channels = state.contactChannels.filter(c => c.active !== false).sort((a, b) => (a.order || 0) - (b.order || 0));
+      openModal(`
+        <div class="px-4 py-3.5 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="text-base font-bold text-slate-900 m-0">ช่องทางติดต่อร้าน</h3>
+          <button type="button" data-action="close-modal" class="w-9 h-9 rounded-xl bg-slate-100 border-0 cursor-pointer font-bold">✕</button>
+        </div>
+        <div class="p-4 space-y-2.5 overflow-y-auto">
+          ${channels.length === 0 ? `
+            <div class="text-center py-6 text-xs text-slate-500">ทางร้านยังไม่ได้เพิ่มช่องทางติดต่อในระบบหลังบ้าน</div>
+          ` : channels.map(ch => `
+            <a href="${escapeHtml(ch.url || (ch.type === 'phone' ? `tel:${ch.value}` : '#'))}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary w-full justify-between no-underline">
+              <span>${escapeHtml(ch.name || ch.type)}</span>
+              <span class="text-xs text-blue-700 font-semibold">${escapeHtml(ch.value || 'เปิดลิงก์')} →</span>
+            </a>
+          `).join('')}
+        </div>
+      `);
+    }
+
+    function openBookingSuccessModal(booking) {
+      const channels = state.contactChannels.filter(c => c.active !== false).sort((a, b) => (a.order || 0) - (b.order || 0));
+      const summary = buildBookingSummaryText(booking);
+
+      openModal(`
+        <div class="p-5 space-y-4 overflow-y-auto text-center">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto font-bold text-xl">✓</div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 m-0">บันทึกการจองเรียบร้อย</h3>
+            <p class="text-xs text-slate-500 mt-1">คัดลอกข้อความสรุปแล้วส่งให้แอดมินทางแชทเพื่อยืนยันคิว</p>
+          </div>
+          <div class="rounded-2xl bg-slate-900 text-white p-4">
+            <div class="text-[10px] uppercase tracking-widest text-slate-400">รหัสการจอง</div>
+            <div class="font-num font-extrabold text-2xl text-blue-300 mt-1">${escapeHtml(booking.bookingCode)}</div>
+          </div>
+          <button type="button" id="btn-copy-summary-modal" class="btn btn-primary w-full">คัดลอกข้อความสรุปส่งแอดมิน</button>
+          <textarea readonly rows="4" class="text-xs bg-slate-50">${escapeHtml(summary)}</textarea>
+          ${channels.length > 0 ? `
+            <div class="space-y-2 text-left pt-2 border-t border-slate-100">
+              <div class="text-xs font-bold text-slate-700">ส่งให้แอดมินทาง</div>
+              ${channels.map(ch => `
+                <a href="${escapeHtml(ch.url || (ch.type === 'phone' ? `tel:${ch.value}` : '#'))}" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm w-full justify-between no-underline">
+                  <span>${escapeHtml(ch.name || ch.type)}</span><span>${escapeHtml(ch.value || 'เปิด')} →</span>
+                </a>
+              `).join('')}
+            </div>
+          ` : ''}
+          <button type="button" data-action="close-modal" class="btn btn-secondary w-full">ปิดหน้าต่าง</button>
+        </div>
+      `);
+
+      document.getElementById('btn-copy-summary-modal')?.addEventListener('click', () => copyText(summary, 'คัดลอกข้อความสรุปการจองแล้ว'));
+    }
+
+    function buildBookingSummaryText(b) {
+      const items = (b.items || []).map(i => `- ${i.name} x${i.qty}`).join('\n');
+      return `สวัสดีครับ/ค่ะ ต้องการยืนยันการจองกล้อง\nรหัสจอง: ${b.bookingCode}\nชื่อ: ${b.customerName}\nโทร: ${b.customerPhone}\nวันเช่า: ${formatThaiDate(b.startDate)} - ${formatThaiDate(b.endDate)} (${b.days} วัน)\nนัดรับ: ${b.pickupLocation} เวลา ${b.pickupTime} น.\nอุปกรณ์:\n${items}\nยอดสุทธิ: ${formatTHB(b.totalPrice)} (มัดจำ ${formatTHB(b.totalDeposit)})`;
+    }
+
+    async function handleSubmitBooking() {
+      const errBox = document.getElementById('co-error-box');
+      const showErr = (m) => { if (errBox) { errBox.textContent = m; errBox.classList.remove('hidden'); } };
+
+      const name = (document.getElementById('co-name')?.value || '').trim();
+      const phone = (document.getElementById('co-phone')?.value || '').trim();
+      const lineId = (document.getElementById('co-line')?.value || '').trim();
+      const facebook = (document.getElementById('co-fb')?.value || '').trim();
+      const pickupTime = document.getElementById('co-pickup-time')?.value || '10:00';
+      const locSel = document.getElementById('co-pickup-loc')?.value || '';
+      const customAddr = (document.getElementById('co-custom-addr')?.value || '').trim();
+      const pickupLocation = locSel === '__custom__' ? (customAddr || 'ระบุภายหลัง') : locSel;
+
+      if (!state.user) return showErr('กรุณาเข้าสู่ระบบก่อนยืนยันการจอง');
+      if (!name || !phone) return showErr('กรุณากรอกชื่อ-นามสกุลและเบอร์มือถือให้ครบ');
+      if (state.storeSettings.bookingOpen === false) return showErr('ขณะนี้ปิดรับการจองชั่วคราว');
+
+      const calc = calculateCartTotals();
+      for (const item of calc.items) {
+        if (item.qty > getAvailableStock(item.equipmentId, state.pickupDate, state.returnDate)) {
+          return showErr(`${item.name} มีจำนวนว่างไม่เพียงพอในช่วงวันที่เลือก`);
+        }
+      }
+
+      const btn = document.getElementById('btn-submit-booking');
+      if (btn) { btn.disabled = true; btn.textContent = 'กำลังบันทึก...'; }
+
+      const now = new Date();
+      const yy = String(now.getFullYear()).slice(-2);
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const bookingCode = `MN-${yy}${mm}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      const payload = {
+        bookingCode,
+        userId: state.user.uid,
+        customerName: name,
+        customerPhone: phone,
+        customerEmail: state.user.email || '',
+        customerLine: lineId,
+        customerFacebook: facebook,
+        startDate: state.pickupDate,
+        endDate: state.returnDate,
+        days: calc.days,
+        pickupTime,
+        pickupLocation,
+        customAddress: customAddr,
+        items: calc.items,
+        subtotal: calc.subtotal,
+        discount: calc.discount,
+        promoCode: calc.appliedPromo?.code || '',
+        totalPrice: calc.totalPrice,
+        totalDeposit: calc.totalDeposit,
+        status: 'pending',
+        note: '',
+        customerGps: state.checkoutGps || state.gpsLastData || null,
+        gpsUpdatedAt: state.checkoutGps || state.gpsLastData ? serverTimestamp() : null,
+        createdAt: serverTimestamp()
+      };
+
+      try {
+        await addDoc(collection(db, 'bookings'), payload);
+        if (document.getElementById('co-save-profile')?.checked) {
+          setDoc(doc(db, 'users', state.user.uid), {
+            fullName: name, phone, lineId, facebook, updatedAt: serverTimestamp()
+          }, { merge: true }).catch(() => {});
+        }
+        state.cart = [];
+        state.appliedPromoCode = '';
+        state.checkoutGps = null;
+        updateFloatingCart();
+        renderEquipment();
+        openBookingSuccessModal(payload);
+      } catch (err) {
+        showErr(`บันทึกการจองไม่สำเร็จ: ${err.message || err.code}`);
+        if (btn) { btn.disabled = false; btn.textContent = 'ยืนยันการจองและรับรหัส'; }
+      }
+    }
+
+    // ==================== 14. NAVIGATION & GLOBAL EVENTS ====================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['home', 'promos', 'bookings', 'reviews', 'account'].forEach(t => {
+        document.getElementById(`tab-${t}`)?.classList.toggle('hidden', t !== tab);
+        document.getElementById(`nav-${t}`)?.classList.toggle('active', t === tab);
+      });
+      if (tab === 'promos') renderPromos();
+      if (tab === 'bookings') renderBookings();
+      if (tab === 'reviews') renderReviews();
+      if (tab === 'account') renderAccount();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function addToCart(equipId) {
+      const avail = getAvailableStock(equipId, state.pickupDate, state.returnDate);
+      const found = state.cart.find(c => c.id === equipId);
+      const cur = found ? found.qty : 0;
+      if (cur + 1 > avail) return showToast(`อุปกรณ์นี้ว่างสูงสุด ${avail} ตัว`, 'warning');
+      if (found) found.qty += 1;
+      else state.cart.push({ id: equipId, qty: 1 });
+      renderEquipment();
+      updateFloatingCart();
+      showToast('เพิ่มลงตะกร้าแล้ว', 'success');
+    }
+
+    function changeCartQty(equipId, delta) {
+      const idx = state.cart.findIndex(c => c.id === equipId);
+      if (idx === -1) return;
+      const avail = getAvailableStock(equipId, state.pickupDate, state.returnDate);
+      const next = state.cart[idx].qty + delta;
+      if (next <= 0) state.cart.splice(idx, 1);
+      else if (next > avail) return showToast(`ว่างสูงสุด ${avail} ตัว`, 'warning');
+      else state.cart[idx].qty = next;
+      renderEquipment();
+      updateFloatingCart();
+    }
+
+    function bindAllListeners() {
+      // Home Date Inputs
+      document.getElementById('home-pickup-date')?.addEventListener('change', (e) => {
+        applyDateRange(e.target.value, state.returnDate, '');
+      });
+      document.getElementById('home-return-date')?.addEventListener('change', (e) => {
+        applyDateRange(state.pickupDate, e.target.value, '');
+      });
+
+      // Search & Available Toggle
+      document.getElementById('search-input')?.addEventListener('input', renderEquipment);
+      document.getElementById('avail-only-toggle')?.addEventListener('change', renderEquipment);
+
+      // Modal backdrop close
+      document.getElementById('modal-backdrop')?.addEventListener('click', (e) => {
+        if (e.target.id === 'modal-backdrop') closeModal();
+      });
+
+      // GPS Catch-up on visibility / focus
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkGpsCatchUp();
+      });
+      window.addEventListener('focus', checkGpsCatchUp);
+
+      // Delegated image fallback
+      document.addEventListener('error', (e) => {
+        if (e.target && e.target.tagName === 'IMG' && e.target.dataset.fallback) {
+          const fb = e.target.dataset.fallback;
+          e.target.removeAttribute('data-fallback');
+          e.target.src = fb;
+        }
+      }, true);
+
+      // Delegated change events (GPS switch, Checkout date/time)
+      document.addEventListener('change', (e) => {
+        const id = e.target?.id;
+        if (id === 'gps-auto-switch') {
+          toggleGpsAuto(e.target.checked);
+        } else if (id === 'co-pickup-date') {
+          applyDateRange(e.target.value, state.returnDate, '');
+          openCheckoutModal();
+        } else if (id === 'co-return-date') {
+          applyDateRange(state.pickupDate, e.target.value, '');
+          openCheckoutModal();
+        } else if (id === 'co-pickup-time') {
+          state.pickupTime = e.target.value;
+        }
+      });
+
+      // Delegated click events (NO inline onclick)
+      document.addEventListener('click', (e) => {
+        const el = e.target.closest('[data-action]');
+        if (!el || el.disabled) return;
+        const act = el.dataset.action;
+
+        if (act === 'nav-tab') switchTab(el.dataset.tab);
+        else if (act === 'date-preset') handleDatePreset(el.dataset.preset);
+        else if (act === 'set-category') {
+          state.activeCategory = el.dataset.category;
+          renderCategoryPills();
+          renderEquipment();
+        }
+        else if (act === 'add-cart') addToCart(el.dataset.id);
+        else if (act === 'add-cart-close') { addToCart(el.dataset.id); closeModal(); }
+        else if (act === 'cart-qty') changeCartQty(el.dataset.id, Number(el.dataset.delta));
+        else if (act === 'checkout-qty') { changeCartQty(el.dataset.id, Number(el.dataset.delta)); openCheckoutModal(); }
+        else if (act === 'open-equip-detail') openEquipDetailModal(el.dataset.id);
+        else if (act === 'open-checkout') openCheckoutModal();
+        else if (act === 'open-contact-modal') openContactModal();
+        else if (act === 'close-modal') closeModal();
+        else if (act === 'gps-update-now') requestAndSaveGps('manual');
+        else if (act === 'checkout-attach-gps') {
+          requestAndSaveGps('manual').then(g => {
+            if (g) { state.checkoutGps = g; openCheckoutModal(); }
+          });
+        }
+        else if (act === 'apply-promo') {
+          state.appliedPromoCode = (document.getElementById('co-promo-code')?.value || '').trim().toUpperCase();
+          openCheckoutModal();
+        }
+        else if (act === 'copy-promo') copyText(el.dataset.code, `คัดลอกโค้ด ${el.dataset.code} แล้ว`);
+        else if (act === 'use-promo') {
+          state.appliedPromoCode = el.dataset.code;
+          showToast(`เลือกใช้โค้ด ${el.dataset.code} แล้ว`, 'success');
+          if (state.cart.length > 0) openCheckoutModal();
+          else switchTab('home');
+        }
+        else if (act === 'copy-booking-msg') {
+          const b = state.bookings.find(x => x.id === el.dataset.id);
+          if (b) copyText(buildBookingSummaryText(b), 'คัดลอกข้อความสรุปการจองแล้ว');
+        }
+        else if (act === 'set-rating') { state.reviewRating = Number(el.dataset.rating); renderReviews(); }
+        else if (act === 'auth-mode') { state.authMode = el.dataset.mode; renderAccount(); }
+        else if (act === 'submit-booking') handleSubmitBooking();
+        else if (act === 'logout') {
+          if (auth) signOut(auth).then(() => showToast('ออกจากระบบแล้ว', 'info')).catch(() => {});
+        }
+      });
+
+      // Delegated Form Submissions
+      document.addEventListener('submit', async (e) => {
+        const form = e.target;
+        if (!form) return;
+
+        // REGISTER
+        if (form.id === 'register-form') {
+          e.preventDefault();
+          const errBox = document.getElementById('auth-error-box');
+          const showErr = (m) => { if (errBox) { errBox.textContent = m; errBox.classList.remove('hidden'); } };
+
+          const first = document.getElementById('reg-first').value.trim();
+          const last = document.getElementById('reg-last').value.trim();
+          const phone = document.getElementById('reg-phone').value.trim();
+          const email = document.getElementById('reg-email').value.trim();
+          const pass = document.getElementById('reg-pass').value;
+          const lineId = document.getElementById('reg-line').value.trim();
+          const facebook = document.getElementById('reg-fb').value.trim();
+
+          if (!first || !last || !phone || !email || pass.length < 6) {
+            return showErr('กรุณากรอกข้อมูลที่มี * ให้ครบถ้วน (รหัสผ่านอย่างน้อย 6 ตัว)');
+          }
+
+          const btn = document.getElementById('btn-reg-submit');
+          if (btn) { btn.disabled = true; btn.textContent = 'กำลังสมัครสมาชิก...'; }
+
+          let cred = null;
+          try {
+            cred = await createUserWithEmailAndPassword(auth, email, pass);
+          } catch (err) {
+            showErr(translateAuthError(err));
+            if (btn) { btn.disabled = false; btn.textContent = 'สมัครสมาชิก'; }
+            return;
+          }
+
+          try {
+            await setDoc(doc(db, 'users', cred.user.uid), {
+              firstName: first,
+              lastName: last,
+              fullName: `${first} ${last}`.trim(),
+              phone,
+              email,
+              lineId,
+              facebook,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            }, { merge: true });
+          } catch (err) {
+            showToast('สมัครสำเร็จ แต่บันทึกโปรไฟล์ลงฐานข้อมูลติดสิทธิ์', 'warning');
+          }
+          showToast('สมัครสมาชิกเรียบร้อยแล้ว', 'success');
+        }
+
+        // LOGIN
+        else if (form.id === 'login-form') {
+          e.preventDefault();
+          const errBox = document.getElementById('auth-error-box');
+          const showErr = (m) => { if (errBox) { errBox.textContent = m; errBox.classList.remove('hidden'); } };
+          const email = document.getElementById('login-email').value.trim();
+          const pass = document.getElementById('login-pass').value;
+          if (!email || !pass) return showErr('กรุณากรอกอีเมลและรหัสผ่าน');
+
+          const btn = document.getElementById('btn-login-submit');
+          if (btn) { btn.disabled = true; btn.textContent = 'กำลังเข้าสู่ระบบ...'; }
+          try {
+            await signInWithEmailAndPassword(auth, email, pass);
+            showToast('เข้าสู่ระบบเรียบร้อยแล้ว', 'success');
+          } catch (err) {
+            showErr(translateAuthError(err));
+            if (btn) { btn.disabled = false; btn.textContent = 'เข้าสู่ระบบ'; }
+          }
+        }
+
+        // RESET PASSWORD
+        else if (form.id === 'reset-form') {
+          e.preventDefault();
+          const errBox = document.getElementById('auth-error-box');
+          const email = document.getElementById('reset-email').value.trim();
+          try {
+            await sendPasswordResetEmail(auth, email);
+            showToast('ส่งลิงก์รีเซ็ตรหัสผ่านไปที่อีเมลแล้ว', 'success');
+            state.authMode = 'login';
+            renderAccount();
+          } catch (err) {
+            if (errBox) { errBox.textContent = translateAuthError(err); errBox.classList.remove('hidden'); }
+          }
+        }
+
+        // UPDATE PROFILE
+        else if (form.id === 'profile-form') {
+          e.preventDefault();
+          if (!state.user) return;
+          const first = document.getElementById('prof-first').value.trim();
+          const last = document.getElementById('prof-last').value.trim();
+          const phone = document.getElementById('prof-phone').value.trim();
+          const lineId = document.getElementById('prof-line').value.trim();
+          const facebook = document.getElementById('prof-fb').value.trim();
+          try {
+            await setDoc(doc(db, 'users', state.user.uid), {
+              firstName: first,
+              lastName: last,
+              fullName: `${first} ${last}`.trim(),
+              phone, lineId, facebook,
+              updatedAt: serverTimestamp()
+            }, { merge: true });
+            showToast('บันทึกโปรไฟล์เรียบร้อยแล้ว', 'success');
+          } catch (err) {
+            showToast(`บันทึกไม่สำเร็จ: ${err.message}`, 'error');
+          }
+        }
+
+        // SUBMIT REVIEW
+        else if (form.id === 'review-form') {
+          e.preventDefault();
+          if (!state.user) return;
+          const comment = document.getElementById('rev-comment').value.trim();
+          const equipmentName = document.getElementById('rev-equipment').value.trim();
+          if (!comment) return showToast('กรุณากรอกข้อความรีวิว', 'warning');
+          try {
+            await addDoc(collection(db, 'reviews'), {
+              userId: state.user.uid,
+              userName: state.userProfile?.fullName || state.user.email,
+              rating: state.reviewRating,
+              comment,
+              equipmentName,
+              createdAt: serverTimestamp()
+            });
+            showToast('ส่งรีวิวเรียบร้อยแล้ว', 'success');
+            document.getElementById('rev-comment').value = '';
+            document.getElementById('rev-equipment').value = '';
+          } catch (err) {
+            showToast(`ส่งรีวิวไม่สำเร็จ: ${err.message}`, 'error');
+          }
+        }
+      });
+    }
+
+    // ==================== 15. INIT FIREBASE & SUBSCRIPTIONS ====================
+    function initFirebaseServices() {
+      try {
+        fbApp = initializeApp(firebaseConfig);
+        auth = getAuth(fbApp);
+        db = getFirestore(fbApp);
+      } catch (err) {
+        state.loaded.equipment = true;
+        renderEquipment();
+        showFbBanner('initFirebase', err);
+        return;
+      }
+
+      // Auth State
+      onAuthStateChanged(auth, async (user) => {
+        state.user = user;
+        if (user) {
+          try {
+            const snap = await getDoc(doc(db, 'users', user.uid));
+            if (snap.exists()) state.userProfile = snap.data();
+          } catch (_) {}
+          onSnapshot(doc(db, 'users', user.uid), (snap) => {
+            if (snap.exists()) state.userProfile = snap.data();
+            if (state.activeTab === 'account') renderAccount();
+            if (state.activeTab === 'bookings') renderBookings();
+          }, () => {});
+          if (state.gpsAutoEnabled) checkGpsCatchUp();
+        } else {
+          state.userProfile = null;
+        }
+        if (state.activeTab === 'account') renderAccount();
+        if (state.activeTab === 'bookings') renderBookings();
+        if (state.activeTab === 'reviews') renderReviews();
+      });
+
+      // Firestore Listeners (simple collection queries only)
+      onSnapshot(doc(db, 'settings', 'store'), (snap) => {
+        if (snap.exists()) {
+          state.storeSettings = { ...state.storeSettings, ...snap.data() };
+          renderStoreSettings();
+          renderEquipment();
+        }
+      }, (err) => showFbBanner('settings/store', err));
+
+      onSnapshot(collection(db, 'announcements'), (snap) => {
+        state.announcements = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
+        renderAnnouncements();
+      }, (err) => showFbBanner('announcements', err));
+
+      onSnapshot(collection(db, 'promotions'), (snap) => {
+        state.promotions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        state.loaded.promos = true;
+        if (state.activeTab === 'promos') renderPromos();
+      }, (err) => { state.loaded.promos = true; showFbBanner('promotions', err); });
+
+      onSnapshot(collection(db, 'contactChannels'), (snap) => {
+        state.contactChannels = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      }, (err) => showFbBanner('contactChannels', err));
+
+      onSnapshot(collection(db, 'pickupLocations'), (snap) => {
+        state.pickupLocations = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      }, (err) => showFbBanner('pickupLocations', err));
+
+      onSnapshot(collection(db, 'equipment'), (snap) => {
+        state.equipment = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        state.loaded.equipment = true;
+        renderCategoryPills();
+        renderEquipment();
+        updateFloatingCart();
+      }, (err) => {
+        state.loaded.equipment = true;
+        renderEquipment();
+        showFbBanner('equipment', err);
+      });
+
+      onSnapshot(collection(db, 'bookings'), (snap) => {
+        state.bookings = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        state.loaded.bookings = true;
+        renderEquipment();
+        if (state.activeTab === 'bookings') renderBookings();
+      }, (err) => {
+        state.loaded.bookings = true;
+        showFbBanner('bookings', err);
+      });
+
+      onSnapshot(collection(db, 'reviews'), (snap) => {
+        state.reviews = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        state.loaded.reviews = true;
+        if (state.activeTab === 'reviews') renderReviews();
+      }, (err) => {
+        state.loaded.reviews = true;
+        showFbBanner('reviews', err);
+      });
+    }
+
+    // ==================== 16. BOOTSTRAP ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      syncHomeDateInputs();
+      bindAllListeners();
+      loadGpsLocalState();
+      renderGpsCard();
+      initFirebaseServices();
+    });
+  </script>
+</body>
+</html>
