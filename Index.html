@@ -3,35 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>chaoklong kolok</title>
-  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d8cf8'/%3E%3Ccircle cx='32' cy='34' r='12' fill='none' stroke='%23ffffff' stroke-width='5'/%3E%3Cpath d='M20 20l4-6h16l4 6z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <title>choaklong | เช็คคิวว่างกล้องเช่า</title>
+  <meta name="description" content="เช็คคิวว่างกล้องเช่า ดูวันว่างได้ทันที " />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph & Twitter Card (Admin-Customizable) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="choaklong" />
+  <meta property="og:title" content="choaklong | เช็คคิวว่างกล้องเช่า" />
+  <meta property="og:description" content="เช็คคิวว่างกล้องเช่า ดูวันว่างได้ทันที พร้อมช่องทางติดต่อแอดมินโดยตรง" />
+  <meta property="og:image" content="" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="choaklong | เช็คคิวว่างกล้องเช่า" />
+  <meta name="twitter:description" content="เช็คคิวว่างกล้องเช่า ดูวันว่างได้ทันที พร้อมช่องทางติดต่อแอดมินโดยตรง" />
+  <meta name="twitter:image" content="" />
+
+  <!-- Default Inline SVG Favicon & Apple Touch Icon -->
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%2300d4ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23030712'/%3E%3Crect x='3' y='3' width='58' height='58' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M16 24h7l3-5h12l3 5h7a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V28a4 4 0 0 1 4-4z' fill='url(%23g)' opacity='0.22' stroke='%2300d4ff' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='36' r='8' fill='none' stroke='%2300d4ff' stroke-width='3'/%3E%3Ccircle cx='32' cy='36' r='3' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23030712'/%3E%3Ccircle cx='32' cy='35' r='11' fill='none' stroke='%2300d4ff' stroke-width='4'/%3E%3Cpath d='M16 24h7l3-5h12l3 5h7v22H16z' fill='none' stroke='%232563eb' stroke-width='3'/%3E%3C/svg%3E" />
+
+  <!-- LocalBusiness Structured Data for Google Search -->
+  <script id="ld-json" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "choaklong",
+    "description": "เช็คคิวว่างกล้องเช่า ดูวันว่างได้ทันที พร้อมช่องทางติดต่อแอดมินโดยตรง"
+  }
+  </script>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Chakra Petch & IBM Plex Sans Thai -->
+  <!-- Google Fonts: Anuphan, Kanit, Orbitron -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Leaflet Dark Map -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Kanit:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg-void: #050a14;
-      --bg-surface: #0a1222;
-      --bg-card: #0e192e;
-      --bg-elev: #13223e;
-      --border-cyan: rgba(56, 189, 248, 0.16);
-      --border-cyan-hover: rgba(29, 140, 248, 0.45);
-      --accent-blue: #1d8cf8;
-      --accent-cyan: #00d2ff;
-      --neon-cyan: #38bdf8;
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
+      --bg-obsidian: #030712;
+      --bg-panel: #0a1222;
+      --bg-elevated: #0e1a30;
+      --cyan-neon: #00d4ff;
+      --blue-racing: #2563eb;
+      --emerald: #10b981;
+      --rose: #ef4444;
+      --amber: #f59e0b;
+      --border-hair: rgba(56, 189, 248, 0.20);
+      --border-hot: rgba(0, 212, 255, 0.68);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -42,548 +62,513 @@
       width: 100%;
       min-height: 100vh;
       overflow-x: hidden;
-      background-color: var(--bg-void);
+      background-color: var(--bg-obsidian);
       background-image:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(29, 140, 248, 0.16), transparent 60%),
-        radial-gradient(ellipse 60% 45% at 100% 100%, rgba(0, 210, 255, 0.1), transparent 55%),
+        radial-gradient(ellipse 80% 40% at 50% -10%, rgba(37, 99, 235, 0.30), transparent 62%),
+        radial-gradient(ellipse 50% 45% at 100% 100%, rgba(0, 212, 255, 0.14), transparent 55%),
         linear-gradient(rgba(56, 189, 248, 0.025) 1px, transparent 1px),
         linear-gradient(90deg, rgba(56, 189, 248, 0.025) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
       background-attachment: fixed;
-      color: var(--text-primary);
-      font-family: 'IBM Plex Sans Thai', sans-serif;
+      color: #f8fafc;
+      font-family: 'Anuphan', sans-serif;
       -webkit-tap-highlight-color: transparent;
       -webkit-font-smoothing: antialiased;
     }
 
-    .font-display { font-family: 'Chakra Petch', 'IBM Plex Sans Thai', sans-serif; }
-    .tabular { font-variant-numeric: tabular-nums; }
+    .font-display { font-family: 'Kanit', 'Anuphan', sans-serif; }
+    .font-hud { font-family: 'Orbitron', 'Kanit', sans-serif; font-variant-numeric: tabular-nums; }
 
     .hidden, [hidden] {
       display: none !important;
       pointer-events: none !important;
-      visibility: hidden !important;
     }
 
     body.modal-open { overflow: hidden; }
-    button, a, input, select, textarea, label { touch-action: manipulation; }
+    button, a, input, select, label { touch-action: manipulation; }
 
-    /* Custom Dark Scrollbars */
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: #050a14; }
-    ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.25); border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.45); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #030712; }
+    ::-webkit-scrollbar-thumb { background: rgba(0, 212, 255, 0.32); border-radius: 999px; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Form Controls — Minimum 16px to prevent iOS auto-zoom */
+    /* Inputs: 16px min to prevent iOS Safari zoom */
     input[type="text"],
-    input[type="email"],
-    input[type="password"],
-    input[type="tel"],
-    input[type="number"],
     input[type="search"],
-    input[type="url"],
     input[type="date"],
-    input[type="time"],
-    select,
-    textarea {
+    select {
       display: block;
       width: 100%;
       max-width: 100%;
       min-width: 0;
-      min-height: 44px;
-      padding: 10px 13px;
-      font-family: inherit;
+      height: 44px;
+      padding: 0 14px;
+      font-family: 'Anuphan', sans-serif;
       font-size: 16px !important;
       line-height: 1.4;
       color: #f8fafc;
-      background-color: #070e1d;
-      border: 1px solid rgba(56, 189, 248, 0.22);
+      background-color: #071124;
+      border: 1px solid var(--border-hair);
       border-radius: 12px;
       outline: none;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
       color-scheme: dark;
     }
-    input::placeholder, textarea::placeholder { color: #64748b; }
-    input:focus, select:focus, textarea:focus {
-      border-color: #38bdf8;
-      box-shadow: 0 0 0 3px rgba(29, 140, 248, 0.22);
-    }
-    textarea { min-height: 82px; resize: vertical; }
-
-    /* Racing Dark Surfaces */
-    .r-card {
-      background: linear-gradient(180deg, rgba(16, 28, 52, 0.94) 0%, rgba(14, 25, 46, 0.96) 100%);
-      border: 1px solid var(--border-cyan);
-      border-radius: 16px;
-      box-shadow: 0 10px 28px -12px rgba(2, 6, 23, 0.85);
-    }
-    .r-card-hover {
-      transition: border-color 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
-    }
-    .r-card-hover:hover {
-      border-color: var(--border-cyan-hover);
-      box-shadow: 0 14px 34px -10px rgba(29, 140, 248, 0.22);
+    input::placeholder { color: #64748b; }
+    input:focus, select:focus {
+      border-color: var(--cyan-neon);
+      background-color: #0d1c38;
+      box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.20);
     }
 
-    /* Buttons */
+    /* Glass & Racing Surfaces */
+    .glass-bar {
+      background: rgba(3, 7, 18, 0.90);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .racing-card {
+      background: rgba(10, 18, 34, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-hair);
+      border-radius: 20px;
+      box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.08), 0 16px 38px -18px rgba(0, 0, 0, 0.88);
+    }
+    .racing-card-hover {
+      transition: transform 0.22s ease, border-color 0.2s ease, box-shadow 0.22s ease;
+    }
+    .racing-card-hover:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hot);
+      box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.16), 0 22px 46px -14px rgba(0, 212, 255, 0.26);
+    }
+
+    /* Animations */
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-150%) skewX(-24deg); }
+      100% { transform: translateX(260%) skewX(-24deg); }
+    }
+    @keyframes pulseEmerald {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.85); }
+      70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    @keyframes pulseRose {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.85); }
+      70% { box-shadow: 0 0 0 7px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes modalPopIn {
+      from { opacity: 0; transform: scale(0.96) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes skeletonPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.90; }
+    }
+
+    .pulse-emerald { animation: pulseEmerald 2s infinite; }
+    .pulse-rose { animation: pulseRose 2s infinite; }
+    .fade-up { animation: fadeUp 0.25s ease; }
+    .skeleton { background: linear-gradient(90deg, #0a1222, #122240, #0a1222); animation: skeletonPulse 1.4s ease-in-out infinite; }
+
+    /* Uniform Buttons */
     .btn {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      min-height: 42px;
-      padding: 8px 15px;
+      gap: 8px;
+      height: 44px;
+      padding: 0 16px;
       border-radius: 12px;
-      font-family: inherit;
-      font-size: 13px;
+      font-family: 'Kanit', 'Anuphan', sans-serif;
+      font-size: 13.5px;
       font-weight: 600;
-      line-height: 1.25;
+      line-height: 1;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: transform 0.1s ease, filter 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+      overflow: hidden;
+      transition: transform 0.14s ease, box-shadow 0.2s ease, filter 0.18s ease, border-color 0.18s ease, background 0.18s ease;
       user-select: none;
       white-space: nowrap;
       text-decoration: none;
     }
     .btn:active:not(:disabled) { transform: scale(0.97); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-sm { min-height: 36px; padding: 6px 11px; font-size: 12px; border-radius: 10px; }
+    .btn-compact { height: 40px; padding: 0 13px; font-size: 12.5px; }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #1d8cf8 0%, #00d2ff 100%);
+    .btn-neon {
+      background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 52%, #00d4ff 100%);
       color: #031124;
       font-weight: 700;
-      box-shadow: 0 0 24px rgba(29, 140, 248, 0.35);
+      border-color: rgba(186, 230, 253, 0.58);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48), 0 8px 22px -6px rgba(0, 212, 255, 0.52);
     }
-    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-neon::after {
+      content: "";
+      position: absolute; top: 0; left: 0; width: 45%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+      transform: translateX(-150%) skewX(-24deg);
+      pointer-events: none;
+    }
+    .btn-neon:hover:not(:disabled)::after { animation: shimmerSweep 0.78s ease; }
+    .btn-neon:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
 
-    .btn-ghost {
-      background: rgba(14, 25, 46, 0.9);
-      color: #e2e8f0;
-      border-color: rgba(56, 189, 248, 0.22);
+    .btn-glass {
+      background: rgba(14, 26, 48, 0.90);
+      color: #e0f2fe;
+      border-color: rgba(56, 189, 248, 0.30);
     }
-    .btn-ghost:hover:not(:disabled) { border-color: rgba(56, 189, 248, 0.5); background: rgba(29, 140, 248, 0.14); }
-
-    .btn-cyan {
-      background: rgba(56, 189, 248, 0.14);
-      color: #7dd3fc;
-      border-color: rgba(56, 189, 248, 0.38);
-    }
-    .btn-cyan:hover:not(:disabled) { background: rgba(56, 189, 248, 0.24); }
-
-    .btn-emerald {
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.4);
-    }
-    .btn-emerald:hover:not(:disabled) { background: rgba(16, 185, 129, 0.28); }
-
-    .btn-danger {
-      background: rgba(244, 63, 94, 0.15);
-      color: #fda4af;
-      border-color: rgba(244, 63, 94, 0.38);
-    }
-    .btn-danger:hover:not(:disabled) { background: rgba(244, 63, 94, 0.28); }
-
-    .btn-line {
-      background: linear-gradient(135deg, #06c755 0%, #059b43 100%);
-      color: #ffffff;
-    }
-    .btn-fb {
-      background: linear-gradient(135deg, #1877f2 0%, #0e5cc4 100%);
-      color: #ffffff;
+    .btn-glass:hover:not(:disabled) {
+      background: rgba(37, 99, 235, 0.28);
+      border-color: rgba(0, 212, 255, 0.72);
+      transform: translateY(-1px);
     }
 
-    /* Pills */
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-      min-height: 36px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      background: #0a1222;
-      color: #cbd5e1;
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-    .pill.active {
-      background: linear-gradient(135deg, #1d8cf8 0%, #00d2ff 100%);
-      color: #031124;
-      border-color: #38bdf8;
-      box-shadow: 0 0 18px -4px rgba(0, 210, 255, 0.6);
-    }
-
-    /* Sidebar Navigation */
-    .nav-item {
+    /* Top Rich Menu 4-Tile Command Hub */
+    .rich-tile {
+      position: relative;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
       gap: 10px;
-      width: 100%;
-      min-height: 42px;
-      padding: 9px 12px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 500;
-      color: #94a3b8;
-      background: transparent;
-      border: 1px solid transparent;
+      padding: 15px;
+      border-radius: 18px;
+      background: rgba(10, 18, 34, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.20);
       text-align: left;
       cursor: pointer;
-      transition: all 0.15s ease;
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease, background 0.18s ease;
     }
-    .nav-item:hover {
-      color: #f8fafc;
-      background: rgba(56, 189, 248, 0.08);
-      border-color: rgba(56, 189, 248, 0.18);
+    .rich-tile::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: transparent;
+      transition: background 0.2s ease;
     }
-    .nav-item.active {
+    .rich-tile:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 212, 255, 0.55);
+      background: rgba(14, 26, 48, 0.96);
+    }
+    .rich-tile.active {
+      background: linear-gradient(180deg, rgba(37, 99, 235, 0.24) 0%, rgba(10, 18, 34, 0.96) 100%);
+      border-color: rgba(0, 212, 255, 0.78);
+      box-shadow: 0 12px 30px -12px rgba(0, 212, 255, 0.45);
+    }
+    .rich-tile.active::before {
+      background: linear-gradient(90deg, #2563eb, #00d4ff);
+    }
+
+    /* Sticky Mini Rich Menu Bar */
+    .mini-rich-bar {
+      position: sticky;
+      top: 64px;
+      z-index: 35;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+    .mini-rich-bar.bar-hidden {
+      display: none;
+    }
+    .mini-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 10px;
+      font-family: 'Kanit', 'Anuphan', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #94a3b8;
+      background: rgba(10, 18, 34, 0.90);
+      border: 1px solid rgba(56, 189, 248, 0.20);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+    .mini-pill:hover { color: #fff; border-color: rgba(0, 212, 255, 0.55); }
+    .mini-pill.active {
+      background: linear-gradient(135deg, #2563eb 0%, #00d4ff 100%);
       color: #031124;
       font-weight: 700;
-      background: linear-gradient(135deg, #1d8cf8 0%, #00d2ff 100%);
-      border-color: rgba(125, 211, 252, 0.6);
-      box-shadow: 0 0 22px -4px rgba(29, 140, 248, 0.55);
+      border-color: rgba(186, 230, 253, 0.65);
+    }
+
+    /* Filter Chips */
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex-shrink: 0;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 11px;
+      font-family: 'Kanit', 'Anuphan', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #94a3b8;
+      background: #071124;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .filter-pill:hover { color: #fff; border-color: rgba(0, 212, 255, 0.55); }
+    .filter-pill.active {
+      background: linear-gradient(135deg, #2563eb 0%, #00d4ff 100%);
+      color: #031124;
+      font-weight: 700;
+      border-color: rgba(186, 230, 253, 0.65);
     }
 
     /* Toggle Switch */
-    .switch {
-      position: relative;
-      display: inline-block;
-      width: 50px;
-      height: 28px;
-      flex-shrink: 0;
-    }
-    .switch input { opacity: 0; width: 0; height: 0; min-height: 0; padding: 0; }
+    .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
     .slider {
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background-color: #1e293b;
       border: 1px solid rgba(148, 163, 184, 0.35);
       border-radius: 999px;
-      transition: 0.2s ease;
-      cursor: pointer;
+      transition: 0.2s ease; cursor: pointer;
     }
     .slider::before {
-      content: "";
-      position: absolute;
-      height: 20px;
-      width: 20px;
-      left: 3px;
-      top: 3px;
-      background-color: #e2e8f0;
-      border-radius: 50%;
-      transition: 0.2s ease;
+      content: ""; position: absolute; height: 16px; width: 16px; left: 3px; top: 3px;
+      background-color: #cbd5e1; border-radius: 50%; transition: 0.2s ease;
     }
     .switch input:checked + .slider {
       background: linear-gradient(135deg, #059669 0%, #10b981 100%);
       border-color: #34d399;
-      box-shadow: 0 0 14px -2px rgba(16, 185, 129, 0.6);
     }
-    .switch input:checked + .slider::before {
-      transform: translateX(22px);
-      background-color: #ffffff;
-    }
+    .switch input:checked + .slider::before { transform: translateX(20px); background-color: #ffffff; }
 
-    /* Modals & Drawers */
-    .overlay-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 17, 0.8);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      z-index: 80;
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-    }
-    @media (min-width: 640px) {
-      .overlay-bg.center { align-items: center; padding: 16px; }
-    }
-    .overlay-bg.right { justify-content: flex-end; align-items: stretch; }
-
-    .modal-box {
-      width: 100%;
-      max-width: 680px;
-      max-height: 92vh;
-      background: #0e192e;
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 22px 22px 0 0;
-      display: flex;
-      flex-direction: column;
+    /* Racing Viewfinder HUD Frame */
+    .hud-frame {
+      position: relative;
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+      background: radial-gradient(circle at 50% 45%, rgba(0, 212, 255, 0.15), #040915 74%);
+      border: 1px solid rgba(56, 189, 248, 0.22);
     }
-    @media (min-width: 640px) {
-      .modal-box { border-radius: 20px; max-height: 90vh; }
+    .hud-corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: #00d4ff;
+      pointer-events: none;
+      z-index: 5;
+      filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.85));
     }
-    .drawer-box {
-      width: 100%;
-      max-width: 560px;
-      height: 100%;
-      background: #0e192e;
-      border-left: 1px solid rgba(56, 189, 248, 0.28);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: -20px 0 50px rgba(0, 0, 0, 0.8);
-    }
+    .hud-tl { top: 8px; left: 8px; border-top: 2px solid; border-left: 2px solid; border-top-left-radius: 5px; }
+    .hud-tr { top: 8px; right: 8px; border-top: 2px solid; border-right: 2px solid; border-top-right-radius: 5px; }
+    .hud-bl { bottom: 8px; left: 8px; border-bottom: 2px solid; border-left: 2px solid; border-bottom-left-radius: 5px; }
+    .hud-br { bottom: 8px; right: 8px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: 5px; }
 
-    /* Zero-Jump Calendar Grid */
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 4px;
-      min-height: 268px;
-    }
+    /* Monthly Calendar Cells */
     .cal-cell {
-      aspect-ratio: 1 / 1;
-      max-height: 46px;
+      position: relative;
+      height: 54px;
+      padding: 4px 2px;
+      border-radius: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      border-radius: 10px;
+      gap: 2px;
+      font-family: 'Orbitron', 'Kanit', sans-serif;
       font-size: 13px;
-      font-weight: 600;
-      border: 1px solid transparent;
-      background: rgba(10, 18, 34, 0.8);
-      color: #f8fafc;
-      cursor: pointer;
-      position: relative;
-      transition: background-color 0.12s ease, border-color 0.12s ease;
-    }
-    .cal-cell:hover:not(:disabled) { border-color: #38bdf8; background: rgba(29, 140, 248, 0.2); }
-    .cal-cell:disabled { opacity: 0.32; cursor: not-allowed; }
-    .cal-cell.is-full { background: rgba(244, 63, 94, 0.14); color: #fda4af; text-decoration: line-through; }
-    .cal-cell.is-low { background: rgba(245, 158, 11, 0.15); color: #fde68a; border-color: rgba(245, 158, 11, 0.35); }
-    .cal-cell.is-buffer { background: rgba(100, 116, 139, 0.16); color: #94a3b8; }
-    .cal-cell.in-range { background: rgba(29, 140, 248, 0.28); color: #e0f2fe; border-color: rgba(56, 189, 248, 0.35); }
-    .cal-cell.is-selected {
-      background: linear-gradient(135deg, #1d8cf8 0%, #00d2ff 100%);
-      color: #031124;
       font-weight: 700;
-      box-shadow: 0 0 14px rgba(0, 210, 255, 0.5);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      background: #071022;
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+      user-select: none;
+    }
+    .cal-cell.cal-avail {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(52, 211, 153, 0.38);
+      color: #34d399;
+    }
+    .cal-cell.cal-avail:hover { background: rgba(16, 185, 129, 0.26); border-color: #34d399; }
+    .cal-cell.cal-unavail {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(248, 113, 113, 0.38);
+      color: #f87171;
+    }
+    .cal-cell.cal-unavail:hover { background: rgba(239, 68, 68, 0.24); }
+    .cal-cell.cal-closed {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(251, 191, 36, 0.40);
+      color: #fbbf24;
+    }
+    .cal-cell.cal-past {
+      background: rgba(15, 23, 42, 0.35);
+      border-color: transparent;
+      color: #475569;
+      cursor: not-allowed;
+    }
+    .cal-cell.cal-today {
+      box-shadow: inset 0 0 0 1.5px #00d4ff;
+    }
+    .cal-cell.cal-active-pick {
+      outline: 2px solid #00d4ff;
+      outline-offset: 1px;
+      transform: scale(1.03);
     }
 
-    /* Pulse */
-    @keyframes pulseDot {
-      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.75); }
-      70% { transform: scale(1); box-shadow: 0 0 0 9px rgba(56, 189, 248, 0); }
-      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    /* Platform Contact Cards & Compact Modal Buttons */
+    .plat-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.2s ease;
     }
-    .pulse-ring { animation: pulseDot 2s infinite; }
+    .plat-card:hover { transform: translateY(-2px); filter: brightness(1.07); }
+    .plat-ig { background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 55%, #cc2366 78%, #bc1888 100%); box-shadow: 0 10px 24px -8px rgba(220, 39, 67, 0.50); }
+    .plat-line { background: linear-gradient(135deg, #06c755 0%, #059b43 100%); box-shadow: 0 10px 24px -8px rgba(6, 199, 85, 0.45); }
+    .plat-fb { background: linear-gradient(135deg, #1877f2 0%, #0e5cc4 100%); box-shadow: 0 10px 24px -8px rgba(24, 119, 242, 0.50); }
+    .plat-tt { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border-color: rgba(0, 212, 255, 0.45); box-shadow: 0 10px 24px -8px rgba(0, 212, 255, 0.30); }
+    .plat-phone { background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%); box-shadow: 0 10px 24px -8px rgba(14, 165, 233, 0.48); }
+    .plat-other { background: linear-gradient(135deg, #0e1a30 0%, #172c52 100%); border-color: rgba(56, 189, 248, 0.45); }
 
-    /* Toast */
-    .toast-stack {
+    /* Modal */
+    .overlay-bg {
       position: fixed;
-      top: 72px;
-      right: 16px;
-      z-index: 120;
+      inset: 0;
+      background: rgba(2, 6, 17, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 70;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+    @media (min-width: 640px) { .overlay-bg { align-items: center; padding: 16px; } }
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      background: #071022;
+      border: 1px solid rgba(0, 212, 255, 0.42);
+      border-radius: 24px 24px 0 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      width: 340px;
-      max-width: calc(100% - 32px);
-      pointer-events: none;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.92), 0 0 38px -12px rgba(0, 212, 255, 0.32);
+      animation: modalPopIn 0.22s ease;
     }
-    .toast-card {
-      pointer-events: auto;
-      padding: 11px 14px;
-      border-radius: 14px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #f8fafc;
-      background: #0e192e;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.7);
-    }
-
-    .delivery-map {
-      width: 100%;
-      height: 220px;
-      border-radius: 14px;
-      background: #070e1d;
-      z-index: 1;
-    }
-    .leaflet-popup-content-wrapper, .leaflet-popup-tip {
-      background: #0e192e !important;
-      color: #f8fafc !important;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
+    @media (min-width: 640px) { .modal-box { border-radius: 22px; } }
   </style>
 </head>
-<body>
+<body class="flex flex-col">
 
-  <!-- Toast Stack -->
-  <div id="toastStack" class="toast-stack"></div>
-
-  <!-- ==================== APP SHELL ==================== -->
-  <div class="min-h-screen flex">
-
-    <!-- Desktop Fixed Left Sidebar (260px) -->
-    <aside class="hidden lg:flex flex-col w-[260px] shrink-0 sticky top-0 h-screen bg-[#0a1222]/95 backdrop-blur-xl border-r border-sky-400/15">
-      <!-- 1. Brand Block -->
-      <div class="p-4 border-b border-sky-400/15 space-y-3">
-        <div class="flex items-center gap-3 min-w-0 cursor-pointer" data-action="nav" data-tab="home">
-          <div id="sidebarLogo" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#1d8cf8] to-[#00d2ff] flex items-center justify-center overflow-hidden shrink-0 border border-sky-200/40 shadow-[0_0_20px_rgba(29,140,248,0.45)]"></div>
-          <div class="min-w-0">
-            <div id="sidebarStoreName" class="font-display text-base font-bold text-white truncate">Chaoklonk kolok</div>
-            <div id="sidebarTagline" class="text-[11px] text-slate-400 truncate">เช่ากล้องพร้อมส่ง</div>
-          </div>
-        </div>
-        <div id="sidebarOpenBadge" class="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold border bg-emerald-950/45 border-emerald-500/35 text-emerald-300">
-          <span id="sidebarOpenDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span id="sidebarOpenText">เปิดรับจองปกติ</span>
-        </div>
-      </div>
-
-      <!-- 2. Admin Mini-Card -->
-      <div class="p-3 pb-1">
-        <div class="p-2.5 rounded-2xl bg-[#0e192e] border border-sky-400/18 flex items-center gap-2.5">
-          <div id="sidebarAdminAvatar" class="w-10 h-10 rounded-full bg-sky-900 overflow-hidden shrink-0 border border-sky-300/40 flex items-center justify-center font-display font-bold text-sky-200 text-sm">M</div>
-          <div class="min-w-0 flex-1">
-            <div id="sidebarAdminName" class="text-xs font-bold text-white truncate">แอดมินร้าน</div>
-            <div class="text-[10px] text-emerald-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> พร้อมตอบแชต</div>
-          </div>
-          <button type="button" data-action="open-contacts" class="btn btn-cyan btn-sm px-2.5 shrink-0" title="ทักแอดมิน">ทัก</button>
-        </div>
-      </div>
-
-      <!-- 3. Navigation -->
-      <nav id="sidebarNav" class="flex-1 overflow-y-auto p-3 space-y-1 no-scrollbar"></nav>
-
-      <!-- 4. Live Status Footer -->
-      <div class="p-3 border-t border-sky-400/15 flex items-center justify-between text-[11px] text-slate-400">
-        <span class="flex items-center gap-1.5">
-          <span id="syncDotSidebar" class="w-2 h-2 rounded-full bg-sky-400 pulse-ring"></span>
-          <span id="syncLabelSidebar">ซิงก์ข้อมูลสด</span>
-        </span>
-        <button type="button" data-action="force-refresh" class="text-sky-400 hover:text-sky-300 bg-transparent border-0 cursor-pointer text-[11px] font-semibold">รีเฟรช</button>
-      </div>
-    </aside>
-
-    <!-- Right Content Column -->
-    <div class="flex-1 min-w-0 flex flex-col min-h-screen">
-
-      <!-- Sticky Top Bar -->
-      <header class="sticky top-0 z-30 h-16 bg-[#0a1222]/90 backdrop-blur-xl border-b border-sky-400/15 px-3 sm:px-5 flex items-center justify-between gap-2">
-        <!-- Mobile Brand -->
-        <div class="flex lg:hidden items-center gap-2.5 min-w-0" data-action="nav" data-tab="home">
-          <div id="mobileHeaderLogo" class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#1d8cf8] to-[#00d2ff] flex items-center justify-center overflow-hidden shrink-0 border border-sky-200/40"></div>
-          <div class="min-w-0">
-            <div id="mobileHeaderName" class="font-display text-sm font-bold text-white truncate">chaoklong kolok</div>
-            <div id="mobileHeaderStatus" class="text-[10px] text-emerald-400 truncate">● เปิดรับจอง</div>
-          </div>
-        </div>
-
-        <!-- Desktop Title & Quick Search -->
-        <div class="hidden lg:flex items-center gap-4 min-w-0 flex-1">
-          <h1 id="desktopPageTitle" class="font-display text-lg font-bold text-white m-0 truncate">หน้าแรก</h1>
-          <button type="button" data-action="open-search" class="max-w-xs w-full h-9 px-3 rounded-xl bg-[#070e1d] border border-sky-400/20 text-slate-400 text-xs flex items-center gap-2 cursor-pointer hover:border-sky-400/45 transition">
-            <span data-icon="search"></span>
-            <span>ค้นหากล้อง, เลนส์, ของแถม...</span>
-          </button>
-        </div>
-
-        <!-- Right Controls -->
-        <div class="flex items-center gap-2 shrink-0">
-          <button type="button" data-action="open-contacts" class="hidden sm:inline-flex btn btn-ghost btn-sm">
-            <span data-icon="message"></span> ติดต่อแอดมิน
-          </button>
-          <button type="button" data-action="nav" data-tab="account" id="headerAuthBtn" class="hidden md:inline-flex btn btn-cyan btn-sm">
-            <span data-icon="user"></span> <span id="headerAuthLabel">เข้าสู่ระบบ</span>
-          </button>
-          <button type="button" data-action="open-cart" class="relative btn btn-primary btn-sm px-3" aria-label="เปิดตะกร้า">
-            <span data-icon="bag"></span>
-            <span class="hidden sm:inline">ตะกร้า</span>
-            <span id="headerCartBadge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-[#031124] text-cyan-300 text-[10px] font-display font-bold flex items-center justify-center">0</span>
-          </button>
-          <button type="button" data-action="open-mobile-menu" class="lg:hidden w-9 h-9 rounded-xl bg-[#0e192e] border border-sky-400/25 text-slate-100 flex items-center justify-center cursor-pointer" aria-label="เมนู">
-            <span data-icon="menu"></span>
-          </button>
-        </div>
-      </header>
-
-      <!-- Store Closed Banner (Synced from Admin) -->
-      <div id="storeClosedBanner" class="hidden mx-3 sm:mx-5 mt-3 rounded-2xl bg-rose-950/60 border border-rose-500/45 px-4 py-3 text-xs text-rose-100 flex flex-wrap items-center justify-between gap-2">
-        <div class="font-semibold" id="storeClosedText">ขณะนี้ร้านปิดรับจองชั่วคราว</div>
-        <button type="button" data-action="open-contacts" class="btn btn-danger btn-sm">สอบถามแอดมิน</button>
-      </div>
-
-      <!-- Main Dynamic Content -->
-      <main id="mainContent" class="flex-1 w-full max-w-[1360px] mx-auto p-3 sm:p-5 pb-28 lg:pb-10 space-y-5"></main>
-
-      <!-- Footer -->
-      <footer class="hidden lg:block border-t border-sky-400/10 py-5 px-5 text-center text-xs text-slate-500">
-        <span id="footerStoreName">Chaoklong kolok</span> · ระบบจองออนไลน์
-      </footer>
+  <!-- Optional Dismissible Announcement Strip -->
+  <div id="annBanner" class="hidden bg-gradient-to-r from-blue-700/95 via-cyan-600/90 to-blue-700/95 text-white text-xs py-2 px-4 border-b border-cyan-300/35">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+      <div id="annText" class="font-medium truncate"></div>
+      <button type="button" data-action="dismiss-ann" class="w-6 h-6 rounded-lg bg-black/20 hover:bg-black/35 text-white border-0 cursor-pointer flex items-center justify-center shrink-0" aria-label="ปิดประกาศ">×</button>
     </div>
-
-    <!-- Mobile Fixed Bottom Navigation (5 Tabs) -->
-    <nav class="lg:hidden fixed left-0 right-0 bottom-0 z-40 bg-[#0a1222]/95 backdrop-blur-xl border-t border-sky-400/20 grid grid-cols-5 h-16 pb-[env(safe-area-inset-bottom,0px)]">
-      <button type="button" data-action="nav" data-tab="home" class="mob-nav flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold bg-transparent border-0 cursor-pointer text-sky-400">
-        <span data-icon="home"></span><span>หน้าแรก</span>
-      </button>
-      <button type="button" data-action="nav" data-tab="catalog" class="mob-nav flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold bg-transparent border-0 cursor-pointer text-slate-400">
-        <span data-icon="camera"></span><span>เช่ากล้อง</span>
-      </button>
-      <button type="button" data-action="nav" data-tab="calendar" class="mob-nav flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold bg-transparent border-0 cursor-pointer text-slate-400">
-        <span data-icon="calendar"></span><span>ปฏิทิน</span>
-      </button>
-      <button type="button" data-action="nav" data-tab="bookings" class="mob-nav relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold bg-transparent border-0 cursor-pointer text-slate-400">
-        <span data-icon="clipboard"></span><span>การจอง</span>
-        <span id="mobBookingsBadge" class="hidden absolute top-1.5 right-3 min-w-[16px] h-[16px] px-1 rounded-full bg-rose-500 text-white text-[9px] font-display font-bold flex items-center justify-center">0</span>
-      </button>
-      <button type="button" data-action="nav" data-tab="account" class="mob-nav flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold bg-transparent border-0 cursor-pointer text-slate-400">
-        <span data-icon="user"></span><span>บัญชี</span>
-      </button>
-    </nav>
   </div>
 
-  <!-- Floating Quick Contact Admin Button -->
-  <button type="button" data-action="open-contacts" id="fabContactAdmin" class="fixed right-4 bottom-20 lg:bottom-6 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-[#1d8cf8] to-[#00d2ff] p-0.5 border-0 cursor-pointer shadow-[0_0_26px_rgba(29,140,248,0.55)] transition hover:scale-105" aria-label="ติดต่อแอดมิน">
-    <div id="fabAdminInner" class="w-full h-full rounded-full bg-[#0a1222] overflow-hidden flex items-center justify-center text-sky-300"></div>
-    <span class="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-[#050a14] pulse-ring"></span>
-  </button>
+  <!-- Clean Sticky Top Bar (NO bottom tab bar) -->
+  <header class="sticky top-0 z-40 glass-bar border-b border-sky-400/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Left: Store Logo + Name + Subtitle -->
+      <button type="button" data-action="rich-nav" data-mode="all" class="flex items-center gap-3 min-w-0 bg-transparent border-0 p-0 text-left cursor-pointer">
+        <div id="headerLogo" class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2563eb] to-[#00d4ff] flex items-center justify-center overflow-hidden shrink-0 border border-sky-200/55 shadow-[0_0_18px_rgba(0,212,255,0.45)]"></div>
+        <div class="min-w-0">
+          <div id="headerStoreName" class="font-display text-base font-extrabold text-white truncate leading-tight">choaklong</div>
+          <div id="headerTagline" class="text-[11px] text-sky-300 truncate">เช็คคิวว่างกล้องเช่า</div>
+        </div>
+      </button>
 
-  <!-- Floating Compare Bar -->
-  <div id="compareBar" class="hidden fixed left-1/2 -translate-x-1/2 bottom-20 lg:bottom-6 z-40 px-4 py-2.5 rounded-2xl bg-[#0e192e]/95 border border-sky-400/40 shadow-[0_12px_36px_rgba(0,0,0,0.75)] flex items-center gap-3 text-xs">
-    <span class="text-white font-semibold">เปรียบเทียบ <span id="compareCount" class="text-cyan-300 font-display font-bold">0</span>/3</span>
-    <button type="button" data-action="open-compare" class="btn btn-primary btn-sm">เทียบเลย</button>
-    <button type="button" data-action="clear-compare" class="btn btn-ghost btn-sm">ล้าง</button>
+      <!-- Right: Status Pill + Contact Admin CTA -->
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="headerAvailPill" class="hidden sm:inline-flex items-center gap-1.5 h-10 px-3 rounded-xl bg-emerald-500/12 border border-emerald-400/35 text-emerald-300 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-emerald"></span>
+          <span id="headerAvailText">ว่างวันนี้ 0 รุ่น</span>
+        </span>
+        <button type="button" data-action="open-contact-modal" class="btn btn-neon btn-compact">
+          <span data-icon="chat"></span>
+          <span>ติดต่อแอดมิน</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Mini Rich Menu Switcher (Shown when scrolled past top Rich Menu) -->
+  <div id="stickyMiniRich" class="mini-rich-bar bar-hidden glass-bar border-b border-sky-400/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <button type="button" data-action="rich-nav" data-mode="all" class="mini-pill" data-mini-tab="all">รายการกล้องทั้งหมด</button>
+      <button type="button" data-action="rich-nav" data-mode="today" class="mini-pill" data-mini-tab="today">ว่างวันนี้พร้อมเช่า</button>
+      <button type="button" data-action="rich-nav" data-mode="daily" class="mini-pill" data-mini-tab="daily">เช็คคิวตามวันที่</button>
+      <button type="button" data-action="rich-nav" data-mode="contact" class="mini-pill" data-mini-tab="contact">ติดต่อแอดมิน</button>
+    </div>
   </div>
 
-  <!-- ==================== MODALS & DRAWERS ==================== -->
-  <div id="modalOverlay" class="overlay-bg center hidden" aria-hidden="true">
+  <!-- Main Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 pb-16 space-y-6">
+
+    <!-- Compact Hero + 4-Tile Top Rich Menu Command Hub -->
+    <section id="richMenuAnchor" class="space-y-4">
+      <div id="heroCard" class="racing-card p-5 sm:p-6 border-cyan-400/30 relative overflow-hidden">
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <h1 id="heroHeadline" class="font-display text-2xl sm:text-3xl font-extrabold text-white m-0 leading-tight">เช็คคิวว่างกล้องเช่า</h1>
+            <p id="heroSubtitle" class="text-xs sm:text-sm text-slate-300 m-0">เช็คคิวว่างกล้องเช่า</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/12 border border-emerald-400/35 text-emerald-300 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> ว่าง
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/12 border border-rose-400/35 text-rose-300 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-rose-400"></span> ไม่ว่าง
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/12 border border-amber-400/35 text-amber-300 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span> ร้านปิด
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Symmetrical 4-Tile Top Rich Menu Grid -->
+      <div id="topRichMenuGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    </section>
+
+    <!-- Dynamic Active View -->
+    <section id="viewContent"></section>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="border-t border-sky-400/15 bg-[#040915]/90 py-6 px-4 text-center text-xs text-slate-400">
+    <div id="footerStoreName" class="font-display text-sm font-bold text-white">choaklong</div>
+    <div id="footerTagline" class="mt-1">เช็คคิวว่างกล้องเช่า ดูวันว่างได้ทันที </div>
+  </footer>
+
+  <!-- Modal Overlay -->
+  <div id="modalOverlay" class="overlay-bg hidden" aria-hidden="true">
     <div class="modal-box" role="dialog" aria-modal="true">
       <div id="modalBody" class="flex flex-col max-h-full overflow-hidden"></div>
-    </div>
-  </div>
-
-  <div id="drawerOverlay" class="overlay-bg right hidden" aria-hidden="true">
-    <div class="drawer-box" role="dialog" aria-modal="true">
-      <div id="drawerBody" class="flex flex-col h-full overflow-hidden"></div>
-    </div>
-  </div>
-
-  <div id="mobileMenuOverlay" class="overlay-bg hidden" aria-hidden="true">
-    <div class="w-full max-w-md bg-[#0e192e] border-t border-sky-400/30 rounded-t-3xl p-5 pb-8 space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <div id="mobMenuStoreName" class="font-display text-base font-bold text-white">chaoklong kolok</div>
-          <div class="text-[11px] text-slate-400">เมนูทั้งหมด & ช่องทางลัด</div>
-        </div>
-        <button type="button" data-action="close-mobile-menu" class="w-9 h-9 rounded-xl bg-slate-800 text-white border-0 cursor-pointer flex items-center justify-center"><span data-icon="x"></span></button>
-      </div>
-      <div id="mobileMenuGrid" class="grid grid-cols-3 gap-2.5"></div>
     </div>
   </div>
 
@@ -591,33 +576,18 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
-      getAuth,
-      onAuthStateChanged,
-      signInWithEmailAndPassword,
-      createUserWithEmailAndPassword,
-      signOut,
-      updateProfile
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import {
       getFirestore,
       collection,
-      doc,
-      getDoc,
-      setDoc,
-      addDoc,
-      updateDoc,
-      deleteDoc,
-      increment,
-      onSnapshot,
-      serverTimestamp
+      onSnapshot
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // ==================== 1. FIREBASE CONFIG (EXACT) ====================
+    // ==================== 1. FIREBASE CONFIG (NO AUTH) ====================
+    const pid = "mana-44405";
     const firebaseConfig = {
       apiKey: "AIzaSyBu54SwXKHfo16JLyM5Z2yJ342aSN6ZFO0",
-      authDomain: "mana-44405.firebaseapp.com",
-      projectId: "mana-44405",
-      storageBucket: "mana-44405.firebasestorage.app",
+      authDomain: pid + ".firebaseapp.com",
+      projectId: pid,
+      storageBucket: pid + ".firebasestorage.app",
       messagingSenderId: "438656073649",
       appId: "1:438656073649:web:b50c20d0436cdda4694790",
       measurementId: "G-MKYRKGRS03"
@@ -625,54 +595,72 @@
 
     // ==================== 2. INLINE SVG ICONS ====================
     const ICONS = {
-      home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
       camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+      sparkle: '<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>',
       calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
-      tag: '<path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/>',
-      clipboard: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/>',
-      star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
-      heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
-      user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
-      bag: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+      chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
       search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
-      menu: '<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>',
       x: '<path d="M18 6 6 18M6 6l12 12"/>',
-      pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
-      message: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
-      phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
-      copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
-      check: '<path d="M20 6 9 17l-5-5"/>',
-      plus: '<path d="M12 5v14M5 12h14"/>',
-      minus: '<path d="M5 12h14"/>',
       chevronL: '<path d="m15 18-6-6 6-6"/>',
       chevronR: '<path d="m9 18 6-6-6-6"/>',
-      radar: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v9l6.36 6.36"/>',
-      trash: '<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
-      scale: '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
-      external: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/>'
+      external: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/>',
+      instagram: '<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>',
+      facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+      line: '<path d="M12 3C6.5 3 2 6.6 2 11c0 2.9 2 5.4 5 6.8-.2.8-.8 2.8-.9 3.2 0 .2.1.3.3.2.2-.1 2.7-1.8 3.8-2.6.6.1 1.2.1 1.8.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/>',
+      tiktok: '<path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>',
+      phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+      globe: '<circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>'
     };
 
     function svgIcon(name, cls = 'w-4 h-4') {
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${cls}">${ICONS[name] || ICONS.camera}</svg>`;
     }
 
-    function hydrateStaticIcons() {
-      document.querySelectorAll('[data-icon]').forEach(el => {
-        el.innerHTML = svgIcon(el.dataset.icon, el.className || 'w-4 h-4');
-      });
+    // ==================== 3. HELPERS (LOCAL BANGKOK YYYY-MM-DD, ZERO UTC SHIFT) ====================
+    function escapeHtml(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    // ==================== 3. HELPERS & SANITIZERS ====================
-    function esc(s) {
-      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    function toLocalISO(dateObj) {
+      return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
     }
 
-    function safeUrl(raw) {
-      const s = String(raw || '').trim();
-      if (!s) return '#';
-      if (/^(https?:|tel:|mailto:|line:)/i.test(s)) return s;
-      if (s.startsWith('www.') || /^(facebook|fb|line|lin\.ee|instagram|tiktok|maps\.app\.goo\.gl|goo\.gl)\.com/i.test(s)) return 'https://' + s;
-      return '#';
+    function todayISO() { return toLocalISO(new Date()); }
+
+    function addDaysISO(iso, delta) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return toLocalISO(new Date(y, m - 1, d + delta));
+    }
+
+    function thaiDateShort(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '-';
+      const [y, m, d] = iso.split('-').map(Number);
+      const M = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+      return `${d} ${M[m - 1]} ${y + 543}`;
+    }
+
+    function thaiDateFull(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '-';
+      const [y, m, d] = iso.split('-').map(Number);
+      const W = ['วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์'];
+      const M = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+      return `${W[new Date(y, m - 1, d).getDay()]}ที่ ${d} ${M[m - 1]} ${y + 543}`;
+    }
+
+    function thaiWeekdayShort(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'][new Date(y, m - 1, d).getDay()];
+    }
+
+    function thaiMonthYear(year, month0) {
+      const M = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+      return `${M[month0]} ${year + 543}`;
+    }
+
+    function thb(n) {
+      return '฿' + Math.round(Number(n) || 0).toLocaleString('th-TH');
     }
 
     function normalizeImageUrl(raw) {
@@ -687,226 +675,887 @@
       return '';
     }
 
-    function normalizeLineUrl(v) {
-      const s = String(v || '').trim();
-      if (!s) return '#';
-      if (/^(https?:|line:)/i.test(s)) return s;
-      if (/^(line\.me|lin\.ee)/i.test(s)) return 'https://' + s;
-      return `https://line.me/ti/p/~${encodeURIComponent(s.replace(/^@/, ''))}`;
-    }
-
-    function normalizeFbUrl(v) {
-      const s = String(v || '').trim();
-      if (!s) return '#';
-      if (/^https?:\/\//i.test(s)) return s;
-      if (/^(www\.)?(facebook|fb|m\.me)\.com/i.test(s)) return 'https://' + s;
-      return `https://www.facebook.com/search/top?q=${encodeURIComponent(s)}`;
-    }
-
-    function mapsLink(lat, lng) {
-      return `https://www.google.com/maps?q=${Number(lat)},${Number(lng)}`;
-    }
-
-    function thb(n) {
-      return '฿' + Math.round(Number(n) || 0).toLocaleString('th-TH');
-    }
-
-    function todayISO() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
-
-    function addDaysISO(iso, delta) {
-      const d = new Date(iso + 'T00:00:00');
-      d.setDate(d.getDate() + delta);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
-
-    function diffDays(s, e) {
-      if (!s || !e) return 1;
-      const n = Math.round((new Date(e + 'T00:00:00') - new Date(s + 'T00:00:00')) / 86400000);
-      return Math.max(1, isNaN(n) ? 1 : n);
-    }
-
-    function thaiDate(iso) {
-      if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return '-';
-      const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
-      const M = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
-      return `${d} ${M[m - 1] || ''} ${y + 543}`;
-    }
-
-    function thaiMonthYear(y, m0) {
-      const M = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
-      return `${M[m0]} ${y + 543}`;
-    }
-
-    function toMs(v) {
-      if (!v) return 0;
-      if (typeof v === 'number') return v;
-      if (typeof v.toMillis === 'function') return v.toMillis();
-      if (v.seconds) return v.seconds * 1000;
-      const p = Date.parse(v);
-      return isNaN(p) ? 0 : p;
-    }
-
-    function relTimeTH(ms) {
-      if (!ms) return 'เมื่อสักครู่';
-      const sec = Math.max(0, Math.floor((Date.now() - ms) / 1000));
-      if (sec < 15) return 'เมื่อสักครู่';
-      if (sec < 60) return `เมื่อ ${sec} วิที่แล้ว`;
-      const min = Math.floor(sec / 60);
-      if (min < 60) return `เมื่อ ${min} นาทีที่แล้ว`;
-      return `เมื่อ ${Math.floor(min / 60)} ชม. ที่แล้ว`;
-    }
-
-    function pickField(sources, aliases) {
-      for (const src of sources) {
-        if (!src || typeof src !== 'object') continue;
-        for (const path of aliases) {
-          const parts = path.split('.');
-          let cur = src;
-          for (const p of parts) {
-            if (cur == null || typeof cur !== 'object') { cur = undefined; break; }
-            cur = cur[p];
-          }
-          if (cur !== undefined && cur !== null && String(cur).trim() !== '') return cur;
-        }
-      }
-      return '';
-    }
-
-    function extractBool(val, fallback = true) {
-      if (val === undefined || val === null || val === '') return fallback;
-      if (typeof val === 'boolean') return val;
-      const s = String(val).toLowerCase().trim();
-      if (['false', '0', 'closed', 'close', 'no', 'off'].includes(s)) return false;
-      if (['true', '1', 'open', 'yes', 'on'].includes(s)) return true;
-      return fallback;
+    function normalizeIncludedItems(raw) {
+      if (!Array.isArray(raw)) return [];
+      return raw.map(item => {
+        if (typeof item === 'string') return { name: item.trim(), qty: 1, imageUrl: '' };
+        return {
+          name: String(item?.name || '').trim(),
+          qty: Number(item?.qty || 1),
+          imageUrl: normalizeImageUrl(item?.imageUrl || '')
+        };
+      }).filter(x => x.name);
     }
 
     const TODAY = todayISO();
-
-    const STATUS_MAP = {
-      pending: { label: 'รออนุมัติ', cls: 'bg-amber-500/15 text-amber-300 border-amber-400/35' },
-      confirmed: { label: 'ยืนยันแล้ว', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35' },
-      delivering: { label: 'กำลังจัดส่ง', cls: 'bg-cyan-500/20 text-cyan-200 border-cyan-400/45 pulse-ring' },
-      active: { label: 'กำลังใช้งาน', cls: 'bg-blue-500/20 text-blue-300 border-blue-400/40' },
-      returned: { label: 'คืนเรียบร้อย', cls: 'bg-slate-700/60 text-slate-300 border-slate-500/40' },
-      cancelled: { label: 'ยกเลิกแล้ว', cls: 'bg-rose-500/15 text-rose-300 border-rose-400/35' }
-    };
-
-    const NAV_ITEMS = [
-      { id: 'home', label: 'หน้าแรก', icon: 'home' },
-      { id: 'catalog', label: 'เช่ากล้อง', icon: 'camera' },
-      { id: 'calendar', label: 'ปฏิทินว่าง', icon: 'calendar' },
-      { id: 'promos', label: 'โปรโมชัน & จุดรับ', icon: 'tag' },
-      { id: 'bookings', label: 'การจองของฉัน', icon: 'clipboard', badge: 'bookings' },
-      { id: 'reviews', label: 'รีวิวร้าน', icon: 'star' },
-      { id: 'favorites', label: 'รายการโปรด', icon: 'heart', badge: 'favs' },
-      { id: 'account', label: 'บัญชีของฉัน', icon: 'user' }
-    ];
-
-    const PAGE_TITLES = {
-      home: 'หน้าแรก',
-      catalog: 'เช่ากล้อง & อุปกรณ์',
-      calendar: 'ปฏิทินเช็กคิวว่าง',
-      promos: 'โปรโมชัน & จุดนัดรับ',
-      bookings: 'การจองของฉัน & GPS สด',
-      reviews: 'รีวิวจากลูกค้าจริง',
-      favorites: 'รายการโปรด',
-      account: 'บัญชีของฉัน'
-    };
+    const TOMORROW = addDaysISO(TODAY, 1);
 
     // ==================== 4. GLOBAL STATE ====================
-    let app, auth, db;
-    let deliveryMaps = {};
-    let gpsTimer = null;
-    let gpsCountdownTimer = null;
-
     const state = {
-      tab: 'home',
-      user: null,
-      profile: { name: '', phone: '', email: '', line: '', facebook: '' },
-      connected: false,
+      loaded: false,
+      annDismissed: false,
+      activeRichMode: 'all', // 'all' | 'today' | 'daily' | 'contact'
 
-      // Raw Firestore docs
       settingsDocs: {},
-      adminsDocs: [],
-      rawEquip: {},
-      bookings: [],
       announcements: [],
-      promotions: [],
-      rawLocations: {},
-      rawContacts: {},
-      rawRichMenus: {},
-      banners: [],
-      reviews: [],
-
-      // Merged/Derived
-      config: {
-        storeName: 'MANA Camera Rental',
-        tagline: 'เช่ากล้อง & อุปกรณ์ถ่ายภาพพร้อมส่ง',
-        logoUrl: '',
-        heroImage: '',
-        adminName: 'แอดมินร้าน',
-        adminAvatar: '',
-        bookingOpen: true,
-        closedMessage: 'ขณะนี้ร้านปิดรับจองชั่วคราว',
-        bufferDays: 1,
-        discount3Days: 0,
-        discount7Days: 0
-      },
       equipment: [],
-      locations: [],
+      camerasFallback: [],
+      availabilityDocs: [],
       contacts: [],
-      richMenuItems: [],
+      contactChannels: [],
 
-      // Selection & Filters
+      config: {
+        storeName: 'choaklong',
+        subtitle: 'เช็คคิวว่างกล้องเช่า ดูวันว่างได้ทันที พร้อมช่องทางติดต่อแอดมินโดยตรง',
+        seoTitle: 'choaklong | เช็คคิวว่างกล้องเช่า',
+        seoDescription: 'เช็คคิวว่างกล้องเช่า ดูวันว่างได้ทันที พร้อมช่องทางติดต่อแอดมินโดยตรง',
+        logoUrl: '',
+        faviconUrl: '',
+        ogImageUrl: '',
+        heroBannerUrl: '',
+        heroHeadline: 'เช็คคิวว่างกล้องเช่า',
+        announcement: '',
+        announcementActive: false,
+        closedDates: [],
+        fallbackContacts: []
+      },
+
+      // Catalog Filters
       search: '',
       category: 'all',
-      sortBy: 'default',
-      selectedStart: addDaysISO(TODAY, 1),
-      selectedEnd: addDaysISO(TODAY, 2),
-      calView: { year: new Date().getFullYear(), month: new Date().getMonth() },
-      calPickingStep: 1,
-      promoCodeApplied: '',
-      revFilter: 'all',
+      quickDateMode: 'all', // 'all' | 'today' | 'tomorrow' | 'custom'
+      selectedDate: TODAY,
+      onlyAvailable: false,
 
-      // Persisted UX
-      cart: JSON.parse(localStorage.getItem('mana_cart_v2') || '[]'),
-      favorites: JSON.parse(localStorage.getItem('mana_favs_v2') || '[]'),
-      compare: [],
+      // Daily Checker View
+      dailyDate: TODAY,
+      dailyYear: new Date().getFullYear(),
+      dailyMonth: new Date().getMonth(),
 
-      // Customer GPS Sharing
-      gps: {
-        sharing: false,
-        lat: null,
-        lng: null,
-        updatedAtMs: 0,
-        nextSec: 60,
-        error: ''
+      // Camera Calendar Modal (Pure Availability View)
+      cal: {
+        cameraId: '',
+        year: new Date().getFullYear(),
+        month: new Date().getMonth(),
+        pickedDate: TODAY
       }
     };
 
-    // ==================== 5. TOAST, MODAL, DRAWER, CLIPBOARD ====================
-    function toast(msg, type = 'info') {
-      const wrap = document.getElementById('toastStack');
-      if (!wrap) return;
-      const el = document.createElement('div');
-      const tone = type === 'success' ? 'border-emerald-400/50 bg-emerald-950/90 text-emerald-100'
-        : type === 'error' ? 'border-rose-400/50 bg-rose-950/90 text-rose-100'
-        : type === 'warning' ? 'border-amber-400/50 bg-amber-950/90 text-amber-100'
-        : 'border-sky-400/45 bg-[#0e192e]/95 text-sky-100';
-      el.className = `toast-card ${tone}`;
-      el.textContent = msg;
-      wrap.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transition = 'opacity 0.2s ease';
-        setTimeout(() => el.remove(), 220);
-      }, 3000);
+    // ==================== 5. CONFIG, SEO & BRANDING ====================
+    function rebuildConfig() {
+      const all = Object.values(state.settingsDocs);
+      const merged = Object.assign({}, ...all, state.settingsDocs.store || {});
+      const storeName = merged.storeName || merged.siteName || merged.shopName || 'choaklong';
+      const subtitle = merged.subtitle || 'เช็คคิวว่างกล้องเช่า ดูวันว่างได้ทันที ';
+
+      state.config = {
+        storeName,
+        subtitle,
+        seoTitle: merged.seoTitle || `${storeName} | เช็คคิวว่างกล้องเช่า`,
+        seoDescription: merged.seoDescription || subtitle,
+        logoUrl: normalizeImageUrl(merged.logoUrl || merged.logo || ''),
+        faviconUrl: normalizeImageUrl(merged.faviconUrl || merged.logoUrl || merged.logo || ''),
+        ogImageUrl: normalizeImageUrl(merged.ogImageUrl || merged.heroBannerUrl || merged.logoUrl || ''),
+        heroBannerUrl: normalizeImageUrl(merged.heroBannerUrl || ''),
+        heroHeadline: merged.heroHeadline || `เช็คคิวว่างกล้องเช่า ${storeName}`,
+        announcement: merged.announcement || '',
+        announcementActive: Boolean(merged.announcementActive),
+        closedDates: Array.isArray(merged.closedDates) ? merged.closedDates : [],
+        fallbackContacts: Array.isArray(merged.contactChannels) ? merged.contactChannels : []
+      };
+
+      applySeoAndBranding();
     }
 
+    function applySeoAndBranding() {
+      const c = state.config;
+      document.title = c.seoTitle;
+
+      const setMeta = (sel, val) => {
+        const el = document.querySelector(sel);
+        if (el && val) el.setAttribute('content', val);
+      };
+      setMeta('meta[name="description"]', c.seoDescription);
+      setMeta('meta[property="og:site_name"]', c.storeName);
+      setMeta('meta[property="og:title"]', c.seoTitle);
+      setMeta('meta[property="og:description"]', c.seoDescription);
+      setMeta('meta[name="twitter:title"]', c.seoTitle);
+      setMeta('meta[name="twitter:description"]', c.seoDescription);
+      if (c.ogImageUrl) {
+        setMeta('meta[property="og:image"]', c.ogImageUrl);
+        setMeta('meta[name="twitter:image"]', c.ogImageUrl);
+      }
+      if (c.faviconUrl) {
+        const fav = document.getElementById('dynamic-favicon');
+        const appIcon = document.getElementById('dynamic-apple-icon');
+        if (fav) fav.href = c.faviconUrl;
+        if (appIcon) appIcon.href = c.faviconUrl;
+      }
+
+      const ld = document.getElementById('ld-json');
+      if (ld) {
+        const schema = { '@context': 'https://schema.org', '@type': 'LocalBusiness', name: c.storeName, description: c.seoDescription };
+        if (c.logoUrl) schema.image = c.logoUrl;
+        ld.textContent = JSON.stringify(schema);
+      }
+
+      const logoEl = document.getElementById('headerLogo');
+      if (logoEl) {
+        if (c.logoUrl) {
+          logoEl.innerHTML = `<img src="${escapeHtml(c.logoUrl)}" alt="${escapeHtml(c.storeName)}" class="w-full h-full object-cover" id="brandLogoImg" />`;
+          document.getElementById('brandLogoImg')?.addEventListener('error', () => {
+            logoEl.innerHTML = svgIcon('camera', 'w-5 h-5 text-[#031124]');
+          }, { once: true });
+        } else {
+          logoEl.innerHTML = svgIcon('camera', 'w-5 h-5 text-[#031124]');
+        }
+      }
+
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setTxt('headerStoreName', c.storeName);
+      setTxt('headerTagline', c.subtitle);
+      setTxt('heroHeadline', c.heroHeadline);
+      setTxt('heroSubtitle', c.subtitle);
+      setTxt('footerStoreName', c.storeName);
+      setTxt('footerTagline', c.subtitle);
+
+      const heroCard = document.getElementById('heroCard');
+      if (heroCard) {
+        heroCard.style.backgroundImage = c.heroBannerUrl
+          ? `linear-gradient(120deg, rgba(3,7,18,0.92), rgba(10,18,34,0.78)), url('${c.heroBannerUrl.replace(/'/g, "\\'")}')`
+          : '';
+        heroCard.style.backgroundSize = 'cover';
+        heroCard.style.backgroundPosition = 'center';
+      }
+
+      const annEl = document.getElementById('annBanner');
+      const annText = document.getElementById('annText');
+      const activeAnns = state.announcements.filter(a => a.active !== false && (a.title || a.message));
+      if (annEl && annText && !state.annDismissed) {
+        if (activeAnns.length > 0) {
+          const top = activeAnns[0];
+          annText.innerHTML = `📢 <strong>${escapeHtml(top.title || 'ประกาศ')}</strong>${top.message ? ` — ${escapeHtml(top.message)}` : ''}`;
+          annEl.classList.remove('hidden');
+        } else if (c.announcementActive && c.announcement) {
+          annText.textContent = `📢 ${c.announcement}`;
+          annEl.classList.remove('hidden');
+        } else {
+          annEl.classList.add('hidden');
+        }
+      }
+    }
+
+    // ==================== 6. MANUAL AVAILABILITY ENGINE ====================
+    function getActiveCameras() {
+      const raw = state.equipment.length > 0 ? state.equipment : state.camerasFallback;
+      return raw.filter(c => c && c.active !== false && String(c.status || '').toLowerCase() !== 'hidden');
+    }
+
+    function getGlobalClosedDatesSet() {
+      const set = new Set(state.config.closedDates || []);
+      state.availabilityDocs.forEach(d => {
+        if (d.id === 'global' || d.scope === 'global') {
+          if (Array.isArray(d.closedDates)) d.closedDates.forEach(dt => set.add(dt));
+        }
+      });
+      return set;
+    }
+
+    function getCameraAvailabilityOverlay(cameraId) {
+      const unavailableDates = new Set();
+      const dateStatus = {};
+      const dateNotes = {};
+      state.availabilityDocs.forEach(d => {
+        if (d.id === 'global' || d.scope === 'global') return;
+        if (d.id === cameraId || (d.cameraId === cameraId && !d.date)) {
+          if (Array.isArray(d.unavailableDates)) d.unavailableDates.forEach(dt => unavailableDates.add(dt));
+          if (Array.isArray(d.blockedDates)) d.blockedDates.forEach(dt => unavailableDates.add(dt));
+          if (d.dateStatus && typeof d.dateStatus === 'object') Object.assign(dateStatus, d.dateStatus);
+          if (d.dateNotes && typeof d.dateNotes === 'object') Object.assign(dateNotes, d.dateNotes);
+        }
+        if (d.cameraId === cameraId && typeof d.date === 'string') {
+          if (d.status) dateStatus[d.date] = d.status;
+          if (d.note) dateNotes[d.date] = d.note;
+        }
+      });
+      return { unavailableDates, dateStatus, dateNotes };
+    }
+
+    function getDateStatus(camera, dateStr) {
+      if (getGlobalClosedDatesSet().has(dateStr)) {
+        return { code: 'closed', label: 'ร้านปิด', note: 'วันหยุดร้าน' };
+      }
+      const camStatus = String(camera.status || '').toLowerCase();
+      if (camStatus === 'maintenance' || camStatus === 'unavailable') {
+        return { code: 'unavailable', label: 'ไม่ว่าง', note: camStatus === 'maintenance' ? 'อยู่ระหว่างดูแลอุปกรณ์' : '' };
+      }
+      const overlay = getCameraAvailabilityOverlay(camera.id);
+      const note = overlay.dateNotes[dateStr] || (camera.dateNotes && camera.dateNotes[dateStr]) || '';
+      const explicit = overlay.dateStatus[dateStr] || (camera.dateStatus && camera.dateStatus[dateStr]);
+      if (explicit) {
+        const s = String(explicit).toLowerCase();
+        if (s === 'available') return { code: 'available', label: 'ว่าง', note };
+        if (s === 'closed') return { code: 'closed', label: 'ร้านปิด', note };
+        return { code: 'unavailable', label: 'ไม่ว่าง', note };
+      }
+      const camBlocked = new Set([
+        ...(Array.isArray(camera.unavailableDates) ? camera.unavailableDates : []),
+        ...(Array.isArray(camera.blockedDates) ? camera.blockedDates : []),
+        ...overlay.unavailableDates
+      ]);
+      if (camBlocked.has(dateStr)) return { code: 'unavailable', label: 'ไม่ว่าง', note };
+      return { code: 'available', label: 'ว่าง', note };
+    }
+
+    // ==================== 7. ADMIN CONTACTS (EXACT ACTIVE LINKS, ZERO DUPLICATES) ====================
+    function getAdminContacts() {
+      const c1 = state.contacts.filter(x => x && x.active !== false);
+      const c2 = state.contactChannels.filter(x => x && x.active !== false);
+      const c3 = (state.config.fallbackContacts || []).filter(x => x && x.active !== false);
+      const src = c1.length > 0 ? c1 : (c2.length > 0 ? c2 : c3);
+      const seen = new Set();
+      const out = [];
+
+      src.forEach(item => {
+        const raw = String(item.url || item.handle || item.value || '').trim();
+        if (!raw) return;
+        const platRaw = String(item.platform || item.type || '').toLowerCase();
+        let href = raw, cls = 'plat-other', icon = 'globe', platName = 'ติดต่อ';
+
+        if (platRaw.includes('ig') || platRaw.includes('insta') || raw.toLowerCase().includes('instagram.com')) {
+          cls = 'plat-ig'; icon = 'instagram'; platName = 'Instagram';
+          href = /^https?:\/\//i.test(raw) ? raw : /^(www\.)?instagram\.com\//i.test(raw) ? 'https://' + raw : `https://instagram.com/${encodeURIComponent(raw.replace(/^@+/, ''))}`;
+        } else if (platRaw.includes('line') || raw.toLowerCase().includes('line.me') || raw.toLowerCase().includes('lin.ee')) {
+          cls = 'plat-line'; icon = 'line'; platName = 'LINE';
+          href = (/^https?:\/\//i.test(raw) || /^line:/i.test(raw)) ? raw : /^(line\.me|lin\.ee)\//i.test(raw) ? 'https://' + raw : raw.startsWith('@') ? `https://line.me/R/ti/p/${encodeURIComponent(raw)}` : `https://line.me/ti/p/~${encodeURIComponent(raw)}`;
+        } else if (platRaw.includes('fb') || platRaw.includes('face') || raw.toLowerCase().includes('facebook.com') || raw.toLowerCase().includes('fb.com') || raw.toLowerCase().includes('m.me')) {
+          cls = 'plat-fb'; icon = 'facebook'; platName = 'Facebook';
+          href = /^https?:\/\//i.test(raw) ? raw : /^(www\.)?(facebook\.com|fb\.com|m\.me)\//i.test(raw) ? 'https://' + raw : `https://facebook.com/${encodeURIComponent(raw.replace(/^@+/, ''))}`;
+        } else if (platRaw.includes('tiktok') || raw.toLowerCase().includes('tiktok.com')) {
+          cls = 'plat-tt'; icon = 'tiktok'; platName = 'TikTok';
+          href = /^https?:\/\//i.test(raw) ? raw : /^(www\.)?tiktok\.com\//i.test(raw) ? 'https://' + raw : `https://www.tiktok.com/@${encodeURIComponent(raw.replace(/^@+/, ''))}`;
+        } else if (platRaw.includes('phone') || platRaw.includes('tel') || /^[0-9+\-\s()]{8,}$/.test(raw)) {
+          cls = 'plat-phone'; icon = 'phone'; platName = 'โทรศัพท์';
+          href = `tel:${raw.replace(/[^0-9+]/g, '')}`;
+        } else {
+          href = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+        }
+
+        const key = href.toLowerCase().replace(/\/+$/, '');
+        if (seen.has(key)) return;
+        seen.add(key);
+
+        out.push({
+          platName,
+          label: item.label || item.title || platName,
+          sub: item.handle || raw,
+          href,
+          cls,
+          icon,
+          isTel: href.startsWith('tel:')
+        });
+      });
+      return out;
+    }
+
+    // ==================== 8. TOP RICH MENU & VIEW ROUTER ====================
+    function renderTopRichMenu() {
+      const cameras = getActiveCameras();
+      const availToday = cameras.filter(c => getDateStatus(c, TODAY).code === 'available').length;
+      const contactsCount = getAdminContacts().length;
+
+      const pillTxt = document.getElementById('headerAvailText');
+      if (pillTxt) pillTxt.textContent = `ว่างวันนี้ ${availToday} รุ่น`;
+
+      const tiles = [
+        {
+          mode: 'all',
+          icon: 'camera',
+          title: 'รายการกล้องทั้งหมด',
+          sub: 'ดูรุ่นกล้องและคิว 7 วัน',
+          badge: `${cameras.length} รุ่น`,
+          badgeCls: 'bg-sky-500/15 border-sky-400/35 text-sky-300'
+        },
+        {
+          mode: 'today',
+          icon: 'sparkle',
+          title: 'ว่างวันนี้พร้อมเช่า',
+          sub: 'กรองเฉพาะรุ่นที่ว่างวันนี้',
+          badge: `ว่าง ${availToday}`,
+          badgeCls: 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300'
+        },
+        {
+          mode: 'daily',
+          icon: 'calendar',
+          title: 'เช็คคิวตามวันที่',
+          sub: 'เลือกวันดูรุ่นที่ว่าง/ไม่ว่าง',
+          badge: 'รายวัน',
+          badgeCls: 'bg-cyan-500/15 border-cyan-400/40 text-cyan-300'
+        },
+        {
+          mode: 'contact',
+          icon: 'chat',
+          title: 'ติดต่อแอดมิน',
+          sub: 'ช่องทางทักสอบถามโดยตรง',
+          badge: `${contactsCount} ช่องทาง`,
+          badgeCls: 'bg-blue-500/20 border-blue-400/40 text-blue-200'
+        }
+      ];
+
+      const grid = document.getElementById('topRichMenuGrid');
+      if (grid) {
+        grid.innerHTML = tiles.map(t => {
+          const active = state.activeRichMode === t.mode;
+          return `
+            <button type="button" data-action="rich-nav" data-mode="${t.mode}" class="rich-tile ${active ? 'active' : ''}">
+              <div class="flex items-center justify-between gap-2 w-full">
+                <div class="w-10 h-10 rounded-xl ${active ? 'bg-cyan-400/20 text-cyan-300 border-cyan-400/45' : 'bg-sky-500/12 text-sky-300 border-sky-400/25'} border flex items-center justify-center shrink-0">
+                  ${svgIcon(t.icon, 'w-5 h-5')}
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-bold font-display ${t.badgeCls}">${t.badge}</span>
+              </div>
+              <div class="space-y-0.5">
+                <div class="font-display text-sm sm:text-base font-bold text-white leading-snug">${t.title}</div>
+                <div class="text-[11.5px] text-slate-400 truncate">${t.sub}</div>
+              </div>
+            </button>`;
+        }).join('');
+      }
+
+      document.querySelectorAll('[data-mini-tab]').forEach(el => {
+        el.classList.toggle('active', el.dataset.miniTab === state.activeRichMode);
+      });
+    }
+
+    function activateRichMode(mode) {
+      state.activeRichMode = mode;
+      if (mode === 'all') {
+        state.quickDateMode = 'all';
+        state.onlyAvailable = false;
+      } else if (mode === 'today') {
+        state.quickDateMode = 'today';
+        state.selectedDate = TODAY;
+        state.onlyAvailable = true;
+      }
+      renderTopRichMenu();
+      renderView();
+    }
+
+    function renderView() {
+      const el = document.getElementById('viewContent');
+      if (!el) return;
+
+      if (!state.loaded) {
+        el.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${[1, 2, 3].map(() => `
+              <div class="racing-card p-4 space-y-3">
+                <div class="aspect-[4/3] rounded-2xl skeleton"></div>
+                <div class="h-5 w-2/3 rounded skeleton"></div>
+                <div class="h-12 rounded-xl skeleton"></div>
+                <div class="grid grid-cols-7 gap-1.5">${Array(7).fill('<div class="h-11 rounded-lg skeleton"></div>').join('')}</div>
+                <div class="h-11 rounded-xl skeleton"></div>
+              </div>`).join('')}
+          </div>`;
+        return;
+      }
+
+      if (state.activeRichMode === 'daily') renderDailyView(el);
+      else if (state.activeRichMode === 'contact') renderContactView(el);
+      else renderCatalogView(el);
+    }
+
+    // ==================== 9. VIEW 1: CAMERAS SHOWCASE ====================
+    function renderCatalogView(el) {
+      const cameras = getActiveCameras();
+      const checkDate = state.quickDateMode === 'today' ? TODAY
+        : state.quickDateMode === 'tomorrow' ? TOMORROW
+        : state.quickDateMode === 'custom' ? (state.selectedDate || TODAY)
+        : TODAY;
+
+      const cats = ['all', ...new Set(cameras.map(c => c.category || 'กล้อง'))];
+      const q = state.search.trim().toLowerCase();
+
+      const filtered = cameras.filter(c => {
+        if (state.category !== 'all' && (c.category || 'กล้อง') !== state.category) return false;
+        if (q && !`${c.name || ''} ${c.brand || ''} ${c.category || ''} ${c.description || ''}`.toLowerCase().includes(q)) return false;
+        if (state.onlyAvailable || state.quickDateMode !== 'all') {
+          if (getDateStatus(c, checkDate).code !== 'available') return false;
+        }
+        return true;
+      });
+
+      const next7Days = Array.from({ length: 7 }, (_, i) => addDaysISO(TODAY, i));
+      const statusDateText = checkDate === TODAY ? 'วันนี้' : thaiDateShort(checkDate);
+
+      el.innerHTML = `
+        <div class="space-y-5 fade-up">
+          <!-- Unified Glass Filter Toolbar -->
+          <div class="racing-card p-4 space-y-3.5">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+              <!-- Search with Icon & Clear -->
+              <div class="md:col-span-5 relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">${svgIcon('search', 'w-4 h-4')}</span>
+                <input type="search" id="catalogSearch" value="${escapeHtml(state.search)}" placeholder="ค้นหารุ่นกล้อง..." style="padding-left:38px;padding-right:36px;" />
+                ${state.search ? `<button type="button" data-action="clear-search" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-slate-800 text-slate-300 border-0 cursor-pointer flex items-center justify-center" aria-label="ล้างคำค้นหา">×</button>` : ''}
+              </div>
+
+              <!-- Date Picker -->
+              <div class="md:col-span-3">
+                <input type="date" id="quickDateInput" value="${escapeHtml(state.selectedDate)}" min="${TODAY}" aria-label="เลือกวันที่ต้องการเช็ค" />
+              </div>
+
+              <!-- Quick Chips + Toggle -->
+              <div class="md:col-span-4 flex flex-wrap items-center justify-between md:justify-end gap-2">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-action="quick-date" data-mode="all" class="filter-pill ${state.quickDateMode === 'all' ? 'active' : ''}">ทุกวัน</button>
+                  <button type="button" data-action="quick-date" data-mode="today" class="filter-pill ${state.quickDateMode === 'today' ? 'active' : ''}">วันนี้</button>
+                  <button type="button" data-action="quick-date" data-mode="tomorrow" class="filter-pill ${state.quickDateMode === 'tomorrow' ? 'active' : ''}">พรุ่งนี้</button>
+                </div>
+                <label class="inline-flex items-center gap-2 text-xs text-slate-200 cursor-pointer shrink-0">
+                  <span class="switch">
+                    <input type="checkbox" id="onlyAvailToggle" ${state.onlyAvailable ? 'checked' : ''} />
+                    <span class="slider"></span>
+                  </span>
+                  <span>เฉพาะว่าง</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Category Pills Row -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2 border-t border-sky-400/15">
+              ${cats.map(c => `<button type="button" data-action="cat-filter" data-val="${escapeHtml(c)}" class="filter-pill ${state.category === c ? 'active' : ''}">${c === 'all' ? 'ทั้งหมด' : escapeHtml(c)}</button>`).join('')}
+            </div>
+          </div>
+
+          <!-- Equal-Height Camera Cards Grid -->
+          ${filtered.length === 0 ? `
+            <div class="racing-card p-12 text-center space-y-3">
+              <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-500/15 border border-sky-400/30 text-cyan-300 flex items-center justify-center">${svgIcon('camera', 'w-7 h-7')}</div>
+              <div class="font-display text-base font-bold text-white">ไม่พบรายการกล้องที่ตรงกับเงื่อนไข</div>
+              <p class="text-xs text-slate-400 m-0">ลองเปลี่ยนวันที่ หรือกดดูรายการกล้องทั้งหมด</p>
+              <button type="button" data-action="reset-filters" class="btn btn-glass btn-compact">แสดงกล้องทั้งหมด</button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+              ${filtered.map(cam => {
+                const img = normalizeImageUrl(cam.imageUrl || cam.image);
+                const price = Number(cam.pricePerDay ?? cam.price ?? 0);
+                const deposit = Number(cam.deposit ?? 0);
+                const inc = normalizeIncludedItems(cam.includedItems);
+                const st = getDateStatus(cam, checkDate);
+                const badgeCls = st.code === 'available'
+                  ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200'
+                  : st.code === 'closed'
+                  ? 'bg-amber-500/20 border-amber-400/60 text-amber-200'
+                  : 'bg-rose-500/20 border-rose-400/60 text-rose-200';
+                const dotCls = st.code === 'available' ? 'bg-emerald-400 pulse-emerald' : st.code === 'closed' ? 'bg-amber-400' : 'bg-rose-400 pulse-rose';
+                const statusLabel = st.code === 'available' ? `ว่าง${statusDateText === 'วันนี้' ? 'วันนี้' : ' ' + statusDateText}` : st.label;
+
+                return `
+                  <article class="racing-card racing-card-hover p-4 flex flex-col h-full gap-3.5">
+                    <!-- 4:3 Viewfinder HUD Frame -->
+                    <div class="hud-frame aspect-[4/3] relative cursor-pointer" data-action="open-calendar" data-id="${escapeHtml(cam.id)}">
+                      <span class="hud-corner hud-tl"></span>
+                      <span class="hud-corner hud-tr"></span>
+                      <span class="hud-corner hud-bl"></span>
+                      <span class="hud-corner hud-br"></span>
+                      ${img
+                        ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(cam.name)}" class="w-full h-full object-cover" loading="lazy" />`
+                        : `<div class="w-full h-full flex items-center justify-center text-slate-600">${svgIcon('camera', 'w-12 h-12')}</div>`}
+                      <div class="absolute top-3 left-3 z-10">
+                        <span class="px-2.5 py-0.5 rounded-lg bg-[#030712]/80 border border-cyan-400/40 text-cyan-200 text-[10.5px] font-bold">${escapeHtml(cam.category || 'กล้อง')}</span>
+                      </div>
+                      <div class="absolute top-3 right-3 z-10">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border text-[11px] font-bold backdrop-blur-md ${badgeCls}">
+                          <span class="w-2 h-2 rounded-full ${dotCls}"></span>
+                          ${escapeHtml(statusLabel)}
+                        </span>
+                      </div>
+                    </div>
+
+                    <!-- Title & Description -->
+                    <div class="space-y-1">
+                      <h2 class="font-display text-base font-bold text-white m-0 leading-snug line-clamp-2">${escapeHtml(cam.name || 'กล้องเช่า')}</h2>
+                      ${cam.description ? `<p class="text-xs text-slate-400 m-0 line-clamp-2">${escapeHtml(cam.description)}</p>` : ''}
+                    </div>
+
+                    <!-- Structured 2-Column Price & Deposit Bar -->
+                    <div class="grid grid-cols-2 gap-2 p-2.5 rounded-xl bg-[#050c1a] border border-sky-400/18">
+                      <div>
+                        <div class="text-[10.5px] text-slate-400">ค่าเช่า / วัน</div>
+                        <div class="font-hud text-sm font-extrabold text-cyan-300 mt-0.5">${price > 0 ? thb(price) : 'สอบถามแอดมิน'}</div>
+                      </div>
+                      <div class="border-l border-sky-400/15 pl-2.5">
+                        <div class="text-[10.5px] text-slate-400">มัดจำ</div>
+                        <div class="font-hud text-sm font-bold text-slate-200 mt-0.5">${deposit > 0 ? thb(deposit) : 'สอบถามแอดมิน'}</div>
+                      </div>
+                    </div>
+
+                    <!-- Optional Included Items Pills -->
+                    ${inc.length ? `
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        ${inc.slice(0, 3).map(a => `<span class="text-[10.5px] px-2 py-0.5 rounded-lg bg-cyan-500/10 border border-cyan-400/25 text-cyan-200 truncate max-w-[130px]">${escapeHtml(a.name)}</span>`).join('')}
+                        ${inc.length > 3 ? `<span class="text-[10.5px] text-slate-400">+${inc.length - 3}</span>` : ''}
+                      </div>` : ''}
+
+                    <!-- 7-Day Availability Mini-Grid -->
+                    <div class="space-y-1.5">
+                      <div class="text-[11px] text-slate-400 font-medium">คิวว่าง 7 วันข้างหน้า</div>
+                      <div class="grid grid-cols-7 gap-1.5">
+                        ${next7Days.map(d => {
+                          const ds = getDateStatus(cam, d);
+                          const tileCls = ds.code === 'available'
+                            ? 'bg-emerald-500/12 border-emerald-400/40 text-emerald-200 hover:bg-emerald-500/25'
+                            : ds.code === 'closed'
+                            ? 'bg-amber-500/12 border-amber-400/40 text-amber-200'
+                            : 'bg-rose-500/12 border-rose-400/40 text-rose-300';
+                          const dot = ds.code === 'available' ? 'bg-emerald-400' : ds.code === 'closed' ? 'bg-amber-400' : 'bg-rose-400';
+                          return `
+                            <button type="button" data-action="open-calendar" data-id="${escapeHtml(cam.id)}" data-date="${d}" class="py-1.5 px-0.5 rounded-lg border flex flex-col items-center justify-center gap-0.5 cursor-pointer transition ${tileCls}">
+                              <span class="text-[9px] opacity-80">${thaiWeekdayShort(d)}</span>
+                              <span class="font-hud text-[11px] font-bold">${Number(d.slice(8, 10))}</span>
+                              <span class="w-1.5 h-1.5 rounded-full ${dot}"></span>
+                            </button>`;
+                        }).join('')}
+                      </div>
+                    </div>
+
+                    <!-- Aligned 2-Button Footer -->
+                    <div class="mt-auto pt-3 border-t border-sky-400/15 grid grid-cols-5 gap-2.5">
+                      <button type="button" data-action="open-calendar" data-id="${escapeHtml(cam.id)}" class="btn btn-neon col-span-3 px-2">
+                        ${svgIcon('calendar', 'w-4 h-4')} ดูปฏิทินวันว่าง
+                      </button>
+                      <button type="button" data-action="open-contact-modal" class="btn btn-glass col-span-2 px-2">
+                        ติดต่อแอดมิน
+                      </button>
+                    </div>
+                  </article>`;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // ==================== 10. VIEW 2: GLOBAL DAILY AVAILABILITY CHECKER (12-COL) ====================
+    function renderDailyView(el) {
+      const cameras = getActiveCameras();
+      const d = state.dailyDate || TODAY;
+      const availList = [];
+      const unavailList = [];
+      cameras.forEach(c => {
+        const st = getDateStatus(c, d);
+        if (st.code === 'available') availList.push({ cam: c, st });
+        else unavailList.push({ cam: c, st });
+      });
+
+      const firstDay = new Date(state.dailyYear, state.dailyMonth, 1).getDay();
+      const daysInMonth = new Date(state.dailyYear, state.dailyMonth + 1, 0).getDate();
+      const closedSet = getGlobalClosedDatesSet();
+      let calCells = '';
+      for (let i = 0; i < firstDay; i++) calCells += `<div></div>`;
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${state.dailyYear}-${String(state.dailyMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const isPast = iso < TODAY;
+        const isClosed = closedSet.has(iso);
+        let cls = 'cal-cell';
+        if (isPast) cls += ' cal-past';
+        else if (isClosed) cls += ' cal-closed';
+        else cls += ' hover:border-cyan-400/60';
+        if (iso === TODAY) cls += ' cal-today';
+        if (iso === d) cls += ' cal-active-pick';
+
+        calCells += `
+          <button type="button" data-action="pick-daily-date" data-date="${iso}" ${isPast ? 'disabled' : ''} class="${cls}">
+            <span>${day}</span>
+            ${isClosed && !isPast ? `<span class="text-[9px] font-sans font-semibold">ปิด</span>` : ''}
+          </button>`;
+      }
+
+      el.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start fade-up">
+          <!-- Left: Monthly Date Picker Calendar -->
+          <div class="racing-card p-5 lg:col-span-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" data-action="daily-month" data-delta="-1" class="btn btn-glass btn-compact px-2.5">${svgIcon('chevronL')}</button>
+              <div class="font-display text-base font-bold text-white">${thaiMonthYear(state.dailyYear, state.dailyMonth)}</div>
+              <button type="button" data-action="daily-month" data-delta="1" class="btn btn-glass btn-compact px-2.5">${svgIcon('chevronR')}</button>
+            </div>
+            <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] text-slate-400 font-bold">
+              <div>อา</div><div>จ</div><div>อ</div><div>พ</div><div>พฤ</div><div>ศ</div><div>ส</div>
+            </div>
+            <div class="grid grid-cols-7 gap-1.5">${calCells}</div>
+          </div>
+
+          <!-- Right: Selected Date Results -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="racing-card p-5 flex flex-wrap items-center justify-between gap-3 border-cyan-400/35">
+              <div>
+                <div class="text-xs text-sky-300 font-semibold">วันที่เลือกตรวจสอบ</div>
+                <h2 class="font-display text-lg font-bold text-white m-0 mt-0.5">${thaiDateFull(d)}</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-bold">ว่าง ${availList.length} รุ่น</span>
+                <span class="px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-400/40 text-rose-300 text-xs font-bold">ไม่ว่าง ${unavailList.length} รุ่น</span>
+              </div>
+            </div>
+
+            <!-- Available List -->
+            <div class="space-y-3">
+              <h3 class="font-display text-sm font-bold text-emerald-300 m-0 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-emerald"></span> รุ่นที่ว่างในวันนี้ (${availList.length})
+              </h3>
+              ${availList.length === 0
+                ? `<div class="racing-card p-6 text-center text-xs text-slate-400">ไม่มีรุ่นที่ว่างในวันที่เลือก</div>`
+                : `<div class="space-y-2.5">${availList.map(({ cam }) => renderDailyRow(cam, true)).join('')}</div>`}
+            </div>
+
+            <!-- Unavailable List -->
+            <div class="space-y-3">
+              <h3 class="font-display text-sm font-bold text-rose-300 m-0 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-rose-400"></span> รุ่นที่ไม่ว่างในวันนี้ (${unavailList.length})
+              </h3>
+              ${unavailList.length === 0
+                ? `<div class="racing-card p-5 text-center text-xs text-slate-400">ทุกรุ่นว่างพร้อมให้เช่าในวันที่เลือก</div>`
+                : `<div class="space-y-2.5">${unavailList.map(({ cam, st }) => renderDailyRow(cam, false, st)).join('')}</div>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDailyRow(cam, isAvail, st = { label: 'ว่าง', note: '' }) {
+      const img = normalizeImageUrl(cam.imageUrl || cam.image);
+      const price = Number(cam.pricePerDay ?? cam.price ?? 0);
+      return `
+        <div class="racing-card p-3.5 flex items-center justify-between gap-3 ${isAvail ? 'border-emerald-400/30' : 'border-rose-400/20 opacity-80'}">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-14 h-14 rounded-xl overflow-hidden bg-[#040915] border border-sky-400/20 shrink-0">
+              ${img ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(cam.name)}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-slate-600">${svgIcon('camera', 'w-6 h-6')}</div>`}
+            </div>
+            <div class="min-w-0">
+              <div class="font-display text-sm font-bold text-white truncate">${escapeHtml(cam.name)}</div>
+              <div class="flex items-center gap-2 mt-0.5 text-xs">
+                ${price > 0 ? `<span class="font-hud text-cyan-300 font-bold">${thb(price)}/วัน</span>` : ''}
+                ${!isAvail && st.note ? `<span class="text-slate-400 truncate">· ${escapeHtml(st.note)}</span>` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            ${isAvail
+              ? `<button type="button" data-action="open-calendar" data-id="${escapeHtml(cam.id)}" class="btn btn-glass btn-compact">ปฏิทิน</button>
+                 <button type="button" data-action="open-contact-modal" class="btn btn-neon btn-compact">ทักแอดมิน</button>`
+              : `<button type="button" data-action="open-calendar" data-id="${escapeHtml(cam.id)}" class="btn btn-glass btn-compact">ดูวันว่างอื่น</button>`}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== 11. VIEW 3: CONTACT HUB & MODAL (NO COPY MESSAGE) ====================
+    function buildContactCardsHtml() {
+      const contacts = getAdminContacts();
+      if (contacts.length === 0) {
+        return `<div class="p-8 text-center text-xs text-slate-400 rounded-2xl bg-[#040915] border border-sky-400/15">แอดมินยังไม่ได้เพิ่มช่องทางติดต่อในระบบ</div>`;
+      }
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          ${contacts.map(c => `
+            <a href="${escapeHtml(c.href)}" target="${c.isTel ? '_self' : '_blank'}" rel="noopener noreferrer" class="plat-card ${c.cls}">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-black/20 flex items-center justify-center shrink-0">
+                  ${svgIcon(c.icon, 'w-5 h-5')}
+                </div>
+                <div class="min-w-0">
+                  <div class="font-display text-sm font-bold truncate">${escapeHtml(c.label)}</div>
+                  <div class="text-xs opacity-90 truncate">${escapeHtml(c.sub)}</div>
+                </div>
+              </div>
+              <span class="shrink-0 opacity-85">${svgIcon('external', 'w-4 h-4')}</span>
+            </a>`).join('')}
+        </div>
+      `;
+    }
+
+    function renderContactView(el) {
+      el.innerHTML = `
+        <div class="max-w-3xl mx-auto fade-up">
+          <div class="racing-card p-5 sm:p-6 space-y-5 border-cyan-400/35">
+            <div>
+              <h2 class="font-display text-xl font-bold text-white m-0">ติดต่อแอดมิน ${escapeHtml(state.config.storeName)}</h2>
+              <p class="text-xs sm:text-sm text-slate-400 m-0 mt-1">เลือกช่องทางที่สะดวกเพื่อสอบถามคิวว่างหรือจองกล้องกับแอดมินได้ทันที</p>
+            </div>
+            ${buildContactCardsHtml()}
+          </div>
+        </div>
+      `;
+    }
+
+    function openContactModal() {
+      openModal(`
+        <div class="px-5 py-4 border-b border-sky-400/20 flex items-center justify-between bg-[#050b18] shrink-0">
+          <div class="font-display text-base font-bold text-white flex items-center gap-2">
+            ${svgIcon('chat', 'w-5 h-5 text-cyan-300')} ติดต่อแอดมิน ${escapeHtml(state.config.storeName)}
+          </div>
+          <button type="button" data-action="close-modal" class="w-9 h-9 rounded-xl bg-slate-800 text-white border-0 cursor-pointer flex items-center justify-center">${svgIcon('x')}</button>
+        </div>
+        <div class="overflow-y-auto p-5 space-y-4">
+          <p class="text-xs text-slate-300 m-0">เลือกช่องทางด้านล่างเพื่อทักสอบถามแอดมินได้โดยตรง</p>
+          ${buildContactCardsHtml()}
+        </div>
+      `);
+    }
+
+    // ==================== 12. CAMERA CALENDAR MODAL (PURE AVAILABILITY VIEW — NO COPY) ====================
+    function openCalendarModal(cameraId, focusDate = TODAY) {
+      const cam = getActiveCameras().find(c => c.id === cameraId);
+      if (!cam) return;
+
+      const [fy, fm] = (focusDate || TODAY).split('-').map(Number);
+      state.cal = {
+        cameraId,
+        year: fy || new Date().getFullYear(),
+        month: (fm ? fm - 1 : new Date().getMonth()),
+        pickedDate: focusDate || TODAY
+      };
+
+      const img = normalizeImageUrl(cam.imageUrl || cam.image);
+      const price = Number(cam.pricePerDay ?? cam.price ?? 0);
+      const inc = normalizeIncludedItems(cam.includedItems);
+      const contacts = getAdminContacts();
+
+      openModal(`
+        <!-- Header -->
+        <div class="px-5 py-4 border-b border-sky-400/20 flex items-center justify-between gap-3 bg-[#050b18] shrink-0">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-14 h-14 rounded-xl overflow-hidden bg-[#0a1222] border border-sky-400/25 shrink-0">
+              ${img ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(cam.name)}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-slate-600">${svgIcon('camera', 'w-6 h-6')}</div>`}
+            </div>
+            <div class="min-w-0">
+              <div class="font-display text-base font-bold text-white truncate">${escapeHtml(cam.name)}</div>
+              ${price > 0 ? `<span class="inline-block mt-1 px-2.5 py-0.5 rounded-lg bg-cyan-500/15 border border-cyan-400/35 font-hud text-xs font-bold text-cyan-300">${thb(price)} / วัน</span>` : ''}
+            </div>
+          </div>
+          <button type="button" data-action="close-modal" class="w-9 h-9 rounded-xl bg-slate-800 text-white border-0 cursor-pointer flex items-center justify-center shrink-0">${svgIcon('x')}</button>
+        </div>
+
+        <div class="overflow-y-auto p-5 space-y-4 text-xs">
+          <!-- Included Items Strip (if present) -->
+          ${inc.length ? `
+            <div class="p-3 rounded-xl bg-[#040915] border border-sky-400/20 space-y-1.5">
+              <div class="text-[11px] text-sky-300 font-semibold">อุปกรณ์ในชุด</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${inc.map(a => `<span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-400/25 text-cyan-200 text-[11px]">${escapeHtml(a.name)}${a.qty > 1 ? ` ×${a.qty}` : ''}</span>`).join('')}
+              </div>
+            </div>` : ''}
+
+          <!-- Month Navigation -->
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" data-action="cal-month" data-delta="-1" class="btn btn-glass btn-compact px-2.5">${svgIcon('chevronL')}</button>
+            <div id="calMonthTitle" class="font-display text-base font-bold text-white"></div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-action="cal-today" class="btn btn-glass btn-compact">วันนี้</button>
+              <button type="button" data-action="cal-month" data-delta="1" class="btn btn-glass btn-compact px-2.5">${svgIcon('chevronR')}</button>
+            </div>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex items-center justify-center gap-4 text-[11px] text-slate-300">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>ว่าง</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>ไม่ว่าง</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>ร้านปิด</span>
+          </div>
+
+          <!-- 7-Column Calendar Grid -->
+          <div class="space-y-1.5">
+            <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] text-slate-400 font-bold">
+              <div>อา</div><div>จ</div><div>อ</div><div>พ</div><div>พฤ</div><div>ศ</div><div>ส</div>
+            </div>
+            <div id="calGrid" class="grid grid-cols-7 gap-1.5"></div>
+          </div>
+
+          <!-- Selected Date Status Banner (1-line status + optional admin note) -->
+          <div id="calStatusBanner" class="p-3.5 rounded-xl border text-center font-medium"></div>
+
+          <!-- Direct Contact Footer -->
+          <div class="pt-3 border-t border-sky-400/20 space-y-2.5">
+            <div class="text-center text-slate-300 font-medium">ต้องการสอบถามหรือจองคิว? ติดต่อแอดมินได้ทันที</div>
+            ${contacts.length === 0
+              ? `<div class="text-center text-slate-500 py-2">ยังไม่มีช่องทางติดต่อ</div>`
+              : `<div class="flex flex-wrap items-center justify-center gap-2">
+                  ${contacts.map(c => `
+                    <a href="${escapeHtml(c.href)}" target="${c.isTel ? '_self' : '_blank'}" rel="noopener noreferrer" class="btn btn-compact text-white ${c.cls}">
+                      ${svgIcon(c.icon, 'w-4 h-4')}
+                      <span>${escapeHtml(c.label)}</span>
+                    </a>`).join('')}
+                </div>`}
+          </div>
+        </div>
+      `);
+
+      renderCalendarGrid();
+    }
+
+    function renderCalendarGrid() {
+      const cam = getActiveCameras().find(c => c.id === state.cal.cameraId);
+      const grid = document.getElementById('calGrid');
+      const title = document.getElementById('calMonthTitle');
+      if (!cam || !grid || !title) return;
+
+      title.textContent = thaiMonthYear(state.cal.year, state.cal.month);
+      const firstDay = new Date(state.cal.year, state.cal.month, 1).getDay();
+      const daysInMonth = new Date(state.cal.year, state.cal.month + 1, 0).getDate();
+
+      let html = '';
+      for (let i = 0; i < firstDay; i++) html += `<div></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${state.cal.year}-${String(state.cal.month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const isPast = iso < TODAY;
+        const st = getDateStatus(cam, iso);
+        let cls = 'cal-cell';
+        let label = '';
+
+        if (isPast) cls += ' cal-past';
+        else if (st.code === 'closed') { cls += ' cal-closed'; label = 'ปิด'; }
+        else if (st.code === 'unavailable') { cls += ' cal-unavail'; label = 'ไม่ว่าง'; }
+        else { cls += ' cal-avail'; label = 'ว่าง'; }
+
+        if (iso === TODAY) cls += ' cal-today';
+        if (iso === state.cal.pickedDate) cls += ' cal-active-pick';
+
+        html += `
+          <button type="button" data-action="cal-inspect-day" data-date="${iso}" ${isPast ? 'disabled' : ''} class="${cls}">
+            ${st.note && !isPast ? `<span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-cyan-300"></span>` : ''}
+            <span>${d}</span>
+            ${label ? `<span class="text-[9.5px] font-sans font-semibold leading-none">${label}</span>` : ''}
+          </button>`;
+      }
+      grid.innerHTML = html;
+      updateCalendarStatusBanner();
+    }
+
+    function updateCalendarStatusBanner() {
+      const cam = getActiveCameras().find(c => c.id === state.cal.cameraId);
+      const banner = document.getElementById('calStatusBanner');
+      if (!cam || !banner) return;
+
+      const iso = state.cal.pickedDate || TODAY;
+      const st = getDateStatus(cam, iso);
+      const cls = st.code === 'available'
+        ? 'bg-emerald-500/12 border-emerald-400/45 text-emerald-200'
+        : st.code === 'closed'
+        ? 'bg-amber-500/12 border-amber-400/45 text-amber-200'
+        : 'bg-rose-500/12 border-rose-400/45 text-rose-200';
+      const statusText = st.code === 'available' ? 'ว่างพร้อมให้เช่า' : st.label;
+
+      banner.className = `p-3.5 rounded-xl border text-center font-medium ${cls}`;
+      banner.innerHTML = `
+        <div><strong>${thaiDateFull(iso)}</strong> — สถานะ: <strong>${statusText}</strong></div>
+        ${st.note ? `<div class="text-[11px] opacity-90 mt-1">หมายเหตุ: ${escapeHtml(st.note)}</div>` : ''}
+      `;
+    }
+
+    // ==================== 13. MODAL HELPERS ====================
     function openModal(html) {
       document.getElementById('modalBody').innerHTML = html;
       document.getElementById('modalOverlay').classList.remove('hidden');
@@ -915,1291 +1564,167 @@
 
     function closeModal() {
       document.getElementById('modalOverlay').classList.add('hidden');
-      if (document.getElementById('drawerOverlay').classList.contains('hidden')) document.body.classList.remove('modal-open');
+      document.body.classList.remove('modal-open');
     }
 
-    function openDrawer(html) {
-      document.getElementById('drawerBody').innerHTML = html;
-      document.getElementById('drawerOverlay').classList.remove('hidden');
-      document.body.classList.add('modal-open');
-    }
-
-    function closeDrawer() {
-      document.getElementById('drawerOverlay').classList.add('hidden');
-      if (document.getElementById('modalOverlay').classList.contains('hidden')) document.body.classList.remove('modal-open');
-    }
-
-    function copyText(text, label = 'คัดลอกเรียบร้อยแล้ว') {
-      const ta = document.createElement('textarea');
-      ta.value = String(text ?? '');
-      ta.style.position = 'fixed';
-      ta.style.left = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); toast(label, 'success'); }
-      catch { toast('คัดลอกไม่สำเร็จ', 'error'); }
-      ta.remove();
-    }
-
-    // ==================== 6. SMART CONFIG, BRANDING & DATA MERGERS ====================
-    function rebuildSettings() {
-      const priority = ['store', 'general', 'site', 'web', 'brand', 'branding', 'config', 'app', 'shop', 'admin', 'profile', 'theme'];
-      const keys = Object.keys(state.settingsDocs);
-      const ordered = [
-        ...priority.filter(k => state.settingsDocs[k]).map(k => state.settingsDocs[k]),
-        ...keys.filter(k => !priority.includes(k)).map(k => state.settingsDocs[k])
-      ];
-      const allSrc = [...ordered, ...state.adminsDocs];
-
-      const storeName = pickField(ordered, ['storeName', 'shopName', 'siteName', 'webName', 'brandName', 'appName', 'title', 'name', 'businessName', 'companyName']) || 'MANA Camera Rental';
-      const tagline = pickField(ordered, ['tagline', 'subtitle', 'slogan', 'description', 'heroSubtitle', 'webDesc', 'storeDesc']) || 'เช่ากล้อง & อุปกรณ์ถ่ายภาพพร้อมส่ง';
-      const logoRaw = pickField(ordered, ['logoUrl', 'logo', 'shopLogo', 'storeLogo', 'siteLogo', 'brandLogo', 'logoBase64', 'logoImage', 'shopImage', 'storeImage', 'iconUrl', 'brand.logo', 'store.logo', 'site.logo']);
-      const heroRaw = pickField(ordered, ['heroBanner', 'bannerUrl', 'banner', 'coverUrl', 'coverImage', 'heroImage', 'backgroundImage', 'bgImage', 'heroBg']);
-      const adminName = pickField(allSrc, ['adminName', 'ownerName', 'displayName', 'staffName', 'admin.name', 'profile.name']) || 'แอดมินร้าน';
-      const adminAvatarRaw = pickField(allSrc, ['adminAvatar', 'adminPhoto', 'adminPhotoUrl', 'adminImage', 'ownerAvatar', 'ownerPhoto', 'profilePhoto', 'profileImage', 'avatar', 'photoURL']) || logoRaw;
-
-      const openRaw = pickField(ordered, ['isBookingOpen', 'bookingOpen', 'openBooking', 'isOpen', 'storeOpen', 'acceptingBookings', 'bookingEnabled']);
-      const closedMsg = pickField(ordered, ['closedMessage', 'closeReason', 'closedNote']) || 'ขณะนี้ร้านปิดรับจองชั่วคราว';
-      const bufRaw = pickField(ordered, ['bufferDays', 'bufferDay', 'turnAroundDays', 'cleanupDays']);
-      const d3 = Number(pickField(ordered, ['discount3Days']) || 0);
-      const d7 = Number(pickField(ordered, ['discount7Days']) || 0);
-
-      state.config = {
-        storeName: String(storeName),
-        tagline: String(tagline),
-        logoUrl: normalizeImageUrl(logoRaw),
-        heroImage: normalizeImageUrl(heroRaw),
-        adminName: String(adminName),
-        adminAvatar: normalizeImageUrl(adminAvatarRaw),
-        bookingOpen: extractBool(openRaw, true),
-        closedMessage: String(closedMsg),
-        bufferDays: bufRaw !== '' ? Math.max(0, Number(bufRaw) || 0) : 1,
-        discount3Days: d3,
-        discount7Days: d7
-      };
-
-      applyBrandingToDom();
-      rebuildContacts();
-      rebuildRichMenu();
-    }
-
-    function applyBrandingToDom() {
-      const c = state.config;
-      document.title = c.storeName;
-      if (c.logoUrl) {
-        const fav = document.getElementById('dynamicFavicon');
-        if (fav) fav.href = c.logoUrl;
-      }
-
-      const logoHtml = c.logoUrl
-        ? `<img src="${esc(c.logoUrl)}" class="w-full h-full object-cover" alt="${esc(c.storeName)}" />`
-        : svgIcon('camera', 'w-6 h-6 text-[#031124]');
-      const adminHtml = c.adminAvatar
-        ? `<img src="${esc(c.adminAvatar)}" class="w-full h-full object-cover" alt="${esc(c.adminName)}" />`
-        : esc(c.adminName.charAt(0).toUpperCase());
-
-      ['sidebarLogo', 'mobileHeaderLogo'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = logoHtml;
-      });
-      const sa = document.getElementById('sidebarAdminAvatar');
-      if (sa) sa.innerHTML = adminHtml;
-      const fi = document.getElementById('fabAdminInner');
-      if (fi) fi.innerHTML = c.adminAvatar ? adminHtml : svgIcon('message', 'w-6 h-6 text-sky-300');
-
-      ['sidebarStoreName', 'mobileHeaderName', 'footerStoreName', 'mobMenuStoreName'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = c.storeName;
-      });
-      const st = document.getElementById('sidebarTagline');
-      if (st) st.textContent = c.tagline;
-      const sn = document.getElementById('sidebarAdminName');
-      if (sn) sn.textContent = c.adminName;
-
-      // Open/Closed Status
-      const ob = document.getElementById('sidebarOpenBadge');
-      const od = document.getElementById('sidebarOpenDot');
-      const ot = document.getElementById('sidebarOpenText');
-      const mhs = document.getElementById('mobileHeaderStatus');
-      const cb = document.getElementById('storeClosedBanner');
-      const ct = document.getElementById('storeClosedText');
-
-      if (c.bookingOpen) {
-        if (ob) ob.className = 'flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold border bg-emerald-950/45 border-emerald-500/35 text-emerald-300';
-        if (od) od.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        if (ot) ot.textContent = 'เปิดรับจองปกติ';
-        if (mhs) { mhs.textContent = '● เปิดรับจอง'; mhs.className = 'text-[10px] text-emerald-400 truncate'; }
-        if (cb) cb.classList.add('hidden');
-      } else {
-        if (ob) ob.className = 'flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold border bg-rose-950/50 border-rose-500/40 text-rose-300';
-        if (od) od.className = 'w-2 h-2 rounded-full bg-rose-400';
-        if (ot) ot.textContent = 'ปิดรับจองชั่วคราว';
-        if (mhs) { mhs.textContent = '● ปิดรับจอง'; mhs.className = 'text-[10px] text-rose-400 truncate'; }
-        if (ct) ct.textContent = c.closedMessage;
-        if (cb) cb.classList.remove('hidden');
-      }
-    }
-
-    function parseAccessories(d) {
-      const raw = d.includedItems || d.accessories || d.inBox || d.included || d.itemsIncluded || d.extras || d.bundleItems || [];
-      if (typeof raw === 'string') {
-        return raw.split(',').map(s => s.trim()).filter(Boolean).map(name => ({ name, qty: 1, image: '' }));
-      }
-      if (!Array.isArray(raw)) return [];
-      return raw.map(a => typeof a === 'string'
-        ? { name: a, qty: 1, image: '' }
-        : {
-          name: a.name || a.title || '',
-          qty: Number(a.qty || a.quantity || 1),
-          image: normalizeImageUrl(a.image || a.imageUrl || a.photo || '')
-        }).filter(a => a.name);
-    }
-
-    function rebuildEquipment() {
-      state.equipment = Object.entries(state.rawEquip)
-        .map(([id, d]) => ({
-          id,
-          name: d.name || d.title || d.model || 'อุปกรณ์กล้อง',
-          brand: d.brand || '',
-          category: d.category || d.type || d.group || 'กล้อง',
-          badge: d.badge || '',
-          pricePerDay: Number(d.pricePerDay ?? d.price ?? d.dailyPrice ?? d.rentPrice ?? 0),
-          deposit: Number(d.deposit ?? d.depositAmount ?? 0),
-          stock: Number(d.stock ?? d.qty ?? d.quantity ?? d.totalStock ?? d.units ?? 1),
-          sortOrder: Number(d.sortOrder ?? 0),
-          active: d.active !== false && d.isActive !== false && d.hidden !== true && d.status !== 'hidden',
-          description: d.description || d.detail || '',
-          image: normalizeImageUrl(d.imageUrl || d.image || d.photo || d.photoUrl || d.thumbnail || (Array.isArray(d.images) ? d.images[0] : '')),
-          accessories: parseAccessories(d)
-        }))
-        .filter(e => e.active)
-        .sort((a, b) => a.sortOrder - b.sortOrder);
-    }
-
-    function rebuildContacts() {
-      const list = [];
-      Object.values(state.rawContacts).forEach(d => {
-        if (d.active === false) return;
-        list.push({
-          platform: d.platform || d.type || 'Other',
-          label: d.label || d.name || d.platform || 'ติดต่อแอดมิน',
-          handle: d.handle || d.value || '',
-          url: d.url || d.link || ''
-        });
-      });
-
-      // Fallback from merged settings
-      Object.values(state.settingsDocs).forEach(d => {
-        const line = d.adminLine || d.lineUrl || d.lineId || d.line;
-        if (line) list.push({ platform: 'LINE', label: 'LINE แอดมิน', handle: line, url: normalizeLineUrl(line) });
-        const fb = d.adminFacebook || d.facebookUrl || d.messengerUrl;
-        if (fb) list.push({ platform: 'Facebook', label: 'Facebook ร้าน', handle: fb, url: normalizeFbUrl(fb) });
-        const ph = d.adminPhone || d.phone || d.tel;
-        if (ph) list.push({ platform: 'Phone', label: `โทร ${ph}`, handle: ph, url: `tel:${ph}` });
-      });
-
-      const seen = new Set();
-      state.contacts = list.filter(c => {
-        const k = `${c.platform}:${c.handle || c.url}`.toLowerCase();
-        if (seen.has(k)) return false;
-        seen.add(k);
-        return true;
-      });
-    }
-
-    function rebuildLocations() {
-      const list = Object.entries(state.rawLocations).map(([id, d]) => ({
-        id,
-        name: d.name || d.title || 'จุดนัดรับสินค้า',
-        address: d.address || d.detail || '',
-        hours: d.hours || d.openHours || '',
-        fee: Number(d.fee || d.deliveryFee || 0),
-        mapUrl: d.mapUrl || d.googleMapUrl || d.url || ''
-      }));
-      state.locations = list;
-    }
-
-    function rebuildRichMenu() {
-      const fromCols = Object.values(state.rawRichMenus).filter(m => m && m.active !== false);
-      const fromSettings = [];
-      Object.values(state.settingsDocs).forEach(d => {
-        ['richMenu', 'richMenus', 'menus', 'quickMenus', 'shortcuts', 'menuItems'].forEach(k => {
-          if (Array.isArray(d[k])) fromSettings.push(...d[k]);
-        });
-      });
-      const combined = [...fromCols, ...fromSettings].filter(x => x && (x.title || x.label || x.name));
-      state.richMenuItems = combined.map(m => ({
-        title: m.title || m.label || m.name || '',
-        subtitle: m.subtitle || m.desc || m.description || '',
-        badge: m.badge || '',
-        image: normalizeImageUrl(m.image || m.imageUrl || m.bgImage || ''),
-        icon: m.icon || 'camera',
-        action: m.action || m.tab || m.route || 'catalog',
-        url: m.url || m.link || ''
-      }));
-    }
-
-    // ==================== 7. REAL-TIME AVAILABILITY ENGINE ====================
-    function isBookingOccupying(b) {
-      return !['cancelled', 'canceled', 'rejected', 'returned', 'completed'].includes(String(b.status || '').toLowerCase());
-    }
-
-    function getOccupiedQtyOnDate(equipId, equipName, isoDate) {
-      const buf = state.config.bufferDays;
-      return state.bookings.reduce((sum, b) => {
-        if (!isBookingOccupying(b)) return sum;
-        const s = b.startDate || b.pickupDate || '';
-        const e = b.endDate || b.returnDate || '';
-        if (!s || !e) return sum;
-        const eBuf = addDaysISO(e, buf);
-        if (isoDate < s || isoDate > eBuf) return sum;
-        const items = Array.isArray(b.items) ? b.items : [];
-        return sum + items
-          .filter(i => i.id === equipId || i.equipmentId === equipId || i.name === equipName)
-          .reduce((x, i) => x + Number(i.qty || i.quantity || 1), 0);
-      }, 0);
-    }
-
-    function getMinAvailForRange(eq, startIso, endIso) {
-      if (!startIso || !endIso) return eq.stock;
-      const days = diffDays(startIso, endIso);
-      let minFree = eq.stock;
-      for (let i = 0; i <= days; i++) {
-        const d = addDaysISO(startIso, i);
-        const occ = getOccupiedQtyOnDate(eq.id, eq.name, d);
-        minFree = Math.min(minFree, Math.max(0, eq.stock - occ));
-      }
-      return minFree;
-    }
-
-    function myBookings() {
-      if (!state.user) return [];
-      const uid = state.user.uid;
-      const email = (state.user.email || '').toLowerCase();
-      return state.bookings
-        .filter(b => b.userId === uid || b.uid === uid || b.customerId === uid || (email && (b.customerEmail || '').toLowerCase() === email))
-        .sort((a, b) => toMs(b.createdAt || b.createdAtMs) - toMs(a.createdAt || a.createdAtMs));
-    }
-
-    // ==================== 8. NAVIGATION & BADGES ====================
-    function renderNav() {
-      const mbs = myBookings().filter(b => ['pending', 'confirmed', 'delivering', 'active'].includes(b.status)).length;
-      const nav = document.getElementById('sidebarNav');
-      if (nav) {
-        nav.innerHTML = NAV_ITEMS.map(it => {
-          const badgeVal = it.badge === 'bookings' ? mbs : it.badge === 'favs' ? state.favorites.length : 0;
-          const act = state.tab === it.id;
-          return `
-            <button type="button" data-action="nav" data-tab="${it.id}" class="nav-item ${act ? 'active' : ''}">
-              <span class="flex items-center gap-2.5 min-w-0">${svgIcon(it.icon, 'w-4 h-4 shrink-0')}<span class="truncate">${it.label}</span></span>
-              ${badgeVal > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-display font-bold ${act ? 'bg-[#031124] text-cyan-300' : 'bg-sky-500/20 text-sky-300'}">${badgeVal}</span>` : ''}
-            </button>
-          `;
-        }).join('');
-      }
-
-      document.querySelectorAll('.mob-nav').forEach(btn => {
-        const act = btn.dataset.tab === state.tab;
-        btn.classList.toggle('text-sky-400', act);
-        btn.classList.toggle('text-slate-400', !act);
-      });
-
-      const cartQty = state.cart.reduce((s, i) => s + i.qty, 0);
-      const hcb = document.getElementById('headerCartBadge');
-      if (hcb) hcb.textContent = cartQty;
-      const mbb = document.getElementById('mobBookingsBadge');
-      if (mbb) { mbb.textContent = mbs; mbb.classList.toggle('hidden', mbs === 0); }
-
-      const hAuth = document.getElementById('headerAuthLabel');
-      if (hAuth) hAuth.textContent = state.user ? (state.profile.name || state.user.displayName || 'บัญชีของฉัน') : 'เข้าสู่ระบบ';
-
-      const dt = document.getElementById('desktopPageTitle');
-      if (dt) dt.textContent = PAGE_TITLES[state.tab] || state.config.storeName;
-
-      // Mobile menu sheet grid
-      const mmg = document.getElementById('mobileMenuGrid');
-      if (mmg) {
-        mmg.innerHTML = NAV_ITEMS.map(it => `
-          <button type="button" data-action="nav" data-tab="${it.id}" class="p-3 rounded-2xl border ${state.tab === it.id ? 'bg-sky-500/20 border-sky-400 text-sky-300' : 'bg-[#0a1222] border-sky-400/15 text-slate-200'} flex flex-col items-center gap-1.5 cursor-pointer text-[11px] font-semibold">
-            ${svgIcon(it.icon, 'w-5 h-5')}
-            <span class="truncate max-w-full">${it.label}</span>
-          </button>
-        `).join('');
-      }
-
-      // Compare Bar
-      const cb = document.getElementById('compareBar');
-      const cc = document.getElementById('compareCount');
-      if (cb && cc) {
-        cc.textContent = state.compare.length;
-        cb.classList.toggle('hidden', state.compare.length === 0);
-      }
-    }
-
-    function switchTab(tab) {
-      state.tab = tab;
-      document.getElementById('mobileMenuOverlay').classList.add('hidden');
-      renderNav();
-      renderMain();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function renderMain() {
-      const el = document.getElementById('mainContent');
-      if (!el) return;
-      if (state.tab === 'home') renderHome(el);
-      else if (state.tab === 'catalog') renderCatalog(el);
-      else if (state.tab === 'calendar') renderCalendarTab(el);
-      else if (state.tab === 'promos') renderPromosAndLocs(el);
-      else if (state.tab === 'bookings') renderMyBookings(el);
-      else if (state.tab === 'reviews') renderReviews(el);
-      else if (state.tab === 'favorites') renderFavorites(el);
-      else if (state.tab === 'account') renderAccount(el);
-    }
-
-    // ==================== 9. TAB: HOME (HERO + RICH MENU + FEATURED) ====================
-    function renderHome(el) {
-      const c = state.config;
-      const activePromos = state.promotions.filter(p => p.active !== false);
-      const activeBk = myBookings().filter(b => ['pending', 'confirmed', 'delivering', 'active'].includes(b.status));
-      const avgRating = state.reviews.length ? (state.reviews.reduce((s, r) => s + Number(r.rating || 5), 0) / state.reviews.length).toFixed(1) : '-';
-
-      const defaultRichMenu = [
-        { title: 'เช่ากล้อง & อุปกรณ์', subtitle: `พร้อมเช่า ${state.equipment.length} รายการ`, icon: 'camera', action: 'catalog', badge: 'HOT' },
-        { title: 'ปฏิทินเช็กคิวว่าง', subtitle: 'เลือกวันง่าย ไม่เด้ง', icon: 'calendar', action: 'calendar' },
-        { title: 'โปรโมชัน & ส่วนลด', subtitle: `${activePromos.length} โค้ดที่ใช้ได้`, icon: 'tag', action: 'promos' },
-        { title: 'การจอง & GPS สด', subtitle: activeBk.length ? `${activeBk.length} รายการกำลังดำเนินการ` : 'เช็กสถานะคิวของคุณ', icon: 'radar', action: 'bookings' },
-        { title: 'รีวิวจากลูกค้าจริง', subtitle: `${avgRating} ★ (${state.reviews.length} รีวิว)`, icon: 'star', action: 'reviews' },
-        { title: 'ติดต่อแอดมินทันที', subtitle: c.adminName, icon: 'message', action: 'contacts' }
-      ];
-      const menuList = state.richMenuItems.length > 0 ? state.richMenuItems : defaultRichMenu;
-
-      const pinnedAnn = state.announcements.filter(a => a.active !== false);
-
-      el.innerHTML = `
-        <!-- Announcements Ticker -->
-        ${pinnedAnn.length > 0 ? `
-          <div class="r-card p-3 border-sky-400/35 bg-gradient-to-r from-blue-950/70 to-cyan-950/50 flex items-center gap-3">
-            <span class="px-2 py-0.5 rounded-lg bg-gradient-to-r from-[#1d8cf8] to-[#00d2ff] text-[#031124] text-[10px] font-display font-bold shrink-0">ประกาศ</span>
-            <div class="text-xs text-slate-100 truncate"><strong>${esc(pinnedAnn[0].title || '')}</strong> ${esc(pinnedAnn[0].message || '')}</div>
-          </div>
-        ` : ''}
-
-        <!-- Hero Banner -->
-        <section class="relative r-card overflow-hidden border-sky-400/30 min-h-[210px] flex items-center">
-          ${c.heroImage ? `<img src="${esc(c.heroImage)}" class="absolute inset-0 w-full h-full object-cover opacity-35" alt="hero"/>` : ''}
-          <div class="absolute inset-0 bg-gradient-to-r from-[#050a14] via-[#0a162d]/90 to-[#0d2247]/65"></div>
-          <div class="relative z-10 p-5 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 w-full">
-            <div class="flex items-center gap-4 min-w-0">
-              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-[#1d8cf8] to-[#00d2ff] p-0.5 shrink-0 shadow-[0_0_30px_rgba(29,140,248,0.5)]">
-                <div class="w-full h-full rounded-[14px] bg-[#0a1222] overflow-hidden flex items-center justify-center">
-                  ${c.logoUrl ? `<img src="${esc(c.logoUrl)}" class="w-full h-full object-cover" alt="logo"/>` : svgIcon('camera', 'w-9 h-9 text-sky-400')}
-                </div>
-              </div>
-              <div class="min-w-0">
-                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white m-0 tracking-wide truncate">${esc(c.storeName)}</h2>
-                <p class="text-xs sm:text-sm text-sky-200/90 mt-1 mb-0">${esc(c.tagline)}</p>
-                <div class="flex flex-wrap gap-2 mt-3">
-                  <button type="button" data-action="nav" data-tab="catalog" class="btn btn-primary btn-sm">${svgIcon('camera', 'w-4 h-4')} เลือกเช่ากล้อง</button>
-                  <button type="button" data-action="nav" data-tab="calendar" class="btn btn-cyan btn-sm">${svgIcon('calendar', 'w-4 h-4')} เช็กคิวว่าง</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Rich Menu Grid (Synced from Admin) -->
-        <section class="space-y-3">
-          <div class="flex items-center justify-between px-1">
-            <h3 class="font-display text-base font-bold text-white m-0 flex items-center gap-2">
-              <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-[#1d8cf8] to-[#00d2ff]"></span>
-              เมนูด่วน (Rich Menu)
-            </h3>
-            <span class="text-[11px] text-slate-400">ดึงข้อมูลสดจากแอดมิน</span>
-          </div>
-          <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
-            ${menuList.map(m => {
-              const isExt = m.url && /^https?:|^tel:|^line:/i.test(m.url);
-              return `
-                <button type="button" ${isExt ? `data-action="open-url" data-url="${esc(safeUrl(m.url))}"` : `data-action="rich-nav" data-target="${esc(m.action)}"`} class="relative r-card r-card-hover overflow-hidden p-4 text-left cursor-pointer min-h-[104px] flex flex-col justify-between group">
-                  ${m.image ? `<img src="${esc(m.image)}" class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:scale-105 transition" alt="${esc(m.title)}"/>` : ''}
-                  <div class="absolute inset-0 bg-gradient-to-t from-[#050a14]/90 via-[#0e192e]/70 to-transparent"></div>
-                  <div class="relative z-10 flex items-start justify-between gap-2">
-                    <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/35 text-cyan-300 flex items-center justify-center">
-                      ${svgIcon(m.icon || 'camera', 'w-5 h-5')}
-                    </div>
-                    ${m.badge ? `<span class="px-2 py-0.5 rounded-full bg-gradient-to-r from-[#1d8cf8] to-[#00d2ff] text-[#031124] text-[10px] font-display font-bold">${esc(m.badge)}</span>` : ''}
-                  </div>
-                  <div class="relative z-10 mt-3">
-                    <div class="text-sm font-bold text-white leading-tight">${esc(m.title)}</div>
-                    ${m.subtitle ? `<div class="text-[11px] text-slate-300 mt-0.5 truncate">${esc(m.subtitle)}</div>` : ''}
-                  </div>
-                </button>
-              `;
-            }).join('')}
-          </div>
-        </section>
-
-        <!-- Featured Equipment -->
-        <section class="space-y-3">
-          <div class="flex items-center justify-between px-1">
-            <h3 class="font-display text-base font-bold text-white m-0">อุปกรณ์แนะนำพร้อมเช่า</h3>
-            <button type="button" data-action="nav" data-tab="catalog" class="text-xs font-semibold text-sky-400 bg-transparent border-0 cursor-pointer">ดูทั้งหมด →</button>
-          </div>
-          ${state.equipment.length === 0
-            ? `<div class="r-card p-10 text-center text-sm text-slate-400">ยังไม่มีรายการอุปกรณ์ในระบบ</div>`
-            : `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${state.equipment.slice(0, 6).map(eq => renderEquipCard(eq)).join('')}</div>`}
-        </section>
-      `;
-    }
-
-    // ==================== 10. TAB: CATALOG & EQUIPMENT CARD ====================
-    function renderEquipCard(eq) {
-      const free = getMinAvailForRange(eq, state.selectedStart, state.selectedEnd);
-      const isFav = state.favorites.includes(eq.id);
-      const isCmp = state.compare.includes(eq.id);
-      const badgeCls = free === 0 ? 'bg-rose-500/20 text-rose-300 border-rose-400/40'
-        : free <= 1 ? 'bg-amber-500/20 text-amber-300 border-amber-400/40'
-        : 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40';
-      const badgeTxt = free === 0 ? 'เต็มช่วงวันนี้' : free <= 1 ? `เหลือ ${free} ตัว` : `ว่าง ${free} ตัว`;
-
-      return `
-        <article class="r-card r-card-hover overflow-hidden flex flex-col">
-          <div class="h-48 bg-[#070e1d] relative cursor-pointer" data-action="open-equip-detail" data-id="${esc(eq.id)}">
-            ${eq.image ? `<img src="${esc(eq.image)}" class="w-full h-full object-cover" alt="${esc(eq.name)}" />`
-              : `<div class="w-full h-full flex items-center justify-center text-slate-600">${svgIcon('camera', 'w-12 h-12')}</div>`}
-            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full border text-[11px] font-bold backdrop-blur-md ${badgeCls}">${badgeTxt}</span>
-            <button type="button" data-action="toggle-fav" data-id="${esc(eq.id)}" class="absolute top-2.5 right-2.5 w-9 h-9 rounded-full bg-[#050a14]/75 border border-sky-400/25 flex items-center justify-center cursor-pointer ${isFav ? 'text-rose-400' : 'text-slate-300'}" aria-label="บันทึกโปรด">
-              ${svgIcon('heart', 'w-4 h-4')}
-            </button>
-          </div>
-          <div class="p-4 flex-1 flex flex-col space-y-2.5">
-            <div>
-              <div class="text-[11px] text-sky-400 font-semibold">${esc(eq.category)}${eq.brand ? ` · ${esc(eq.brand)}` : ''}</div>
-              <h4 class="text-sm font-bold text-white m-0 mt-0.5 line-clamp-1 cursor-pointer" data-action="open-equip-detail" data-id="${esc(eq.id)}">${esc(eq.name)}</h4>
-            </div>
-            ${eq.accessories.length > 0 ? `<div class="text-[11px] text-cyan-300/90 truncate">ชุดแถม: ${eq.accessories.length} รายการ</div>` : ''}
-            <div class="flex items-end justify-between font-display pt-1">
-              <div>
-                <div class="text-lg font-bold text-cyan-300 tabular">${thb(eq.pricePerDay)}<span class="text-[11px] font-normal text-slate-400">/วัน</span></div>
-                <div class="text-[11px] text-slate-400">มัดจำ ${thb(eq.deposit)}</div>
-              </div>
-              <button type="button" data-action="toggle-compare" data-id="${esc(eq.id)}" class="px-2 py-1 rounded-lg text-[10px] font-semibold border cursor-pointer ${isCmp ? 'bg-sky-500/25 border-sky-400 text-sky-200' : 'bg-transparent border-slate-700 text-slate-400'}">เทียบ</button>
-            </div>
-            <div class="mt-auto flex gap-2 pt-2 border-t border-sky-400/12">
-              ${free > 0
-                ? `<button type="button" data-action="add-cart" data-id="${esc(eq.id)}" class="btn btn-primary btn-sm flex-1">${svgIcon('bag', 'w-3.5 h-3.5')} ใส่ตะกร้า</button>`
-                : `<button type="button" data-action="open-equip-cal" data-id="${esc(eq.id)}" class="btn btn-cyan btn-sm flex-1">เลือกวันอื่น</button>`}
-              <button type="button" data-action="open-equip-detail" data-id="${esc(eq.id)}" class="btn btn-ghost btn-sm">ดูชุด</button>
-            </div>
-          </div>
-        </article>
-      `;
-    }
-
-    function renderCatalog(el) {
-      const cats = ['all', ...new Set(state.equipment.map(e => e.category))];
-      const q = state.search.trim().toLowerCase();
-      let list = state.equipment.filter(e => {
-        if (state.category !== 'all' && e.category !== state.category) return false;
-        if (q && !`${e.name} ${e.brand} ${e.category} ${e.description} ${e.accessories.map(a => a.name).join(' ')}`.toLowerCase().includes(q)) return false;
-        return true;
-      });
-      if (state.sortBy === 'price_asc') list.sort((a, b) => a.pricePerDay - b.pricePerDay);
-      if (state.sortBy === 'price_desc') list.sort((a, b) => b.pricePerDay - a.pricePerDay);
-
-      el.innerHTML = `
-        <div class="r-card p-3.5 space-y-3">
-          <div class="flex flex-col sm:flex-row gap-2.5">
-            <input type="search" id="catSearch" value="${esc(state.search)}" placeholder="ค้นหาชื่อกล้อง, เลนส์, ยี่ห้อ..." class="flex-1" />
-            <select id="catSort" class="sm:w-44">
-              <option value="default" ${state.sortBy === 'default' ? 'selected' : ''}>เรียงแนะนำ</option>
-              <option value="price_asc" ${state.sortBy === 'price_asc' ? 'selected' : ''}>ราคาต่ำ → สูง</option>
-              <option value="price_desc" ${state.sortBy === 'price_desc' ? 'selected' : ''}>ราคาสูง → ต่ำ</option>
-            </select>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div class="flex flex-nowrap overflow-x-auto no-scrollbar gap-1.5">
-              ${cats.map(c => `<button type="button" data-action="cat-filter" data-val="${esc(c)}" class="pill ${state.category === c ? 'active' : ''}">${c === 'all' ? 'ทั้งหมด' : esc(c)}</button>`).join('')}
-            </div>
-            <button type="button" data-action="nav" data-tab="calendar" class="btn btn-cyan btn-sm shrink-0">
-              ${svgIcon('calendar', 'w-3.5 h-3.5')} ${thaiDate(state.selectedStart)} → ${thaiDate(state.selectedEnd)}
-            </button>
-          </div>
-        </div>
-        ${list.length === 0
-          ? `<div class="r-card p-10 text-center text-sm text-slate-400">ไม่พบอุปกรณ์ที่ตรงกับคำค้นหา</div>`
-          : `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${list.map(eq => renderEquipCard(eq)).join('')}</div>`}
-      `;
-    }
-
-    // ==================== 11. ZERO-JUMP INTERACTIVE CALENDAR ====================
-    function buildCalendarGridHtml(eqOrNull) {
-      const { year, month } = state.calView;
-      const firstDay = new Date(year, month, 1).getDay();
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
-      const headers = ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'];
-
-      let cells = '';
-      for (let i = 0; i < firstDay; i++) cells += `<div></div>`;
-      for (let d = 1; d <= daysInMonth; d++) {
-        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const isPast = iso < TODAY;
-        let cls = '';
-        let disabled = isPast;
-        if (eqOrNull) {
-          const occ = getOccupiedQtyOnDate(eqOrNull.id, eqOrNull.name, iso);
-          const free = eqOrNull.stock - occ;
-          if (free <= 0) { cls = 'is-full'; disabled = true; }
-          else if (free === 1) cls = 'is-low';
-        }
-        const isStart = iso === state.selectedStart;
-        const isEnd = iso === state.selectedEnd;
-        const inRange = state.selectedStart && state.selectedEnd && iso > state.selectedStart && iso < state.selectedEnd;
-        if (isStart || isEnd) cls = 'is-selected';
-        else if (inRange) cls = 'in-range';
-
-        cells += `<button type="button" data-action="cal-pick" data-date="${iso}" ${disabled ? 'disabled' : ''} class="cal-cell ${cls}">${d}</button>`;
-      }
-
-      return `
-        <div class="space-y-3">
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <div class="p-2 rounded-xl border ${state.calPickingStep === 1 ? 'border-sky-400 bg-sky-500/20 text-white font-bold' : 'border-slate-700 text-slate-400'}">ขั้นที่ 1: วันรับ (${thaiDate(state.selectedStart)})</div>
-            <div class="p-2 rounded-xl border ${state.calPickingStep === 2 ? 'border-cyan-400 bg-cyan-500/20 text-white font-bold' : 'border-slate-700 text-slate-400'}">ขั้นที่ 2: วันคืน (${thaiDate(state.selectedEnd)})</div>
-          </div>
-          <div class="flex items-center justify-between">
-            <button type="button" data-action="cal-month" data-delta="-1" class="btn btn-ghost btn-sm px-2.5">${svgIcon('chevronL')}</button>
-            <div class="font-display text-sm font-bold text-white">${thaiMonthYear(year, month)}</div>
-            <button type="button" data-action="cal-month" data-delta="1" class="btn btn-ghost btn-sm px-2.5">${svgIcon('chevronR')}</button>
-          </div>
-          <div class="grid grid-cols-7 gap-1 text-center text-[11px] text-slate-400 font-semibold">${headers.map(h => `<div>${h}</div>`).join('')}</div>
-          <div class="cal-grid">${cells}</div>
-        </div>
-      `;
-    }
-
-    function renderCalendarTab(el) {
-      el.innerHTML = `
-        <div class="r-card p-4 space-y-4">
-          <div class="flex flex-wrap gap-2">
-            <button type="button" data-action="cal-preset" data-preset="tomorrow" class="btn btn-ghost btn-sm">พรุ่งนี้ 1 วัน</button>
-            <button type="button" data-action="cal-preset" data-preset="3days" class="btn btn-ghost btn-sm">เช่า 3 วัน</button>
-          </div>
-          <div id="calGridContainer">${buildCalendarGridHtml(null)}</div>
-        </div>
-        <div class="space-y-2.5">
-          <h3 class="font-display text-base font-bold text-white m-0 px-1">สถานะอุปกรณ์ช่วง ${thaiDate(state.selectedStart)} → ${thaiDate(state.selectedEnd)}</h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            ${state.equipment.map(eq => {
-              const free = getMinAvailForRange(eq, state.selectedStart, state.selectedEnd);
-              return `
-                <div class="r-card p-3.5 flex items-center justify-between gap-3">
-                  <div class="min-w-0">
-                    <div class="text-sm font-bold text-white truncate">${esc(eq.name)}</div>
-                    <div class="text-xs text-slate-400 font-display">${thb(eq.pricePerDay)}/วัน · ${free > 0 ? `<span class="text-emerald-400 font-bold">ว่าง ${free} ตัว</span>` : `<span class="text-rose-400 font-bold">เต็มช่วงวันนี้</span>`}</div>
-                  </div>
-                  ${free > 0 ? `<button type="button" data-action="add-cart" data-id="${esc(eq.id)}" class="btn btn-primary btn-sm shrink-0">จองเลย</button>` : `<span class="text-xs text-rose-400 font-semibold shrink-0">เต็ม</span>`}
-                </div>
-              `;
-            }).join('') || `<div class="r-card p-8 text-center text-xs text-slate-400 md:col-span-2">ยังไม่มีอุปกรณ์</div>`}
-          </div>
-        </div>
-      `;
-    }
-
-    // ==================== 12. TAB: PROMOS & LOCATIONS ====================
-    function renderPromosAndLocs(el) {
-      const promos = state.promotions.filter(p => p.active !== false);
-      el.innerHTML = `
-        <section class="space-y-3">
-          <h3 class="font-display text-base font-bold text-white m-0 px-1">โค้ดส่วนลด & โปรโมชัน (${promos.length})</h3>
-          ${promos.length === 0 ? `<div class="r-card p-8 text-center text-xs text-slate-400">ยังไม่มีโค้ดส่วนลดในขณะนี้</div>`
-            : `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${promos.map(p => `
-              <div class="r-card p-4 flex items-center justify-between gap-3 border-sky-400/25">
-                <div class="min-w-0">
-                  <div class="font-display text-base font-bold text-cyan-300">${esc(p.code)}</div>
-                  <div class="text-xs font-semibold text-white">${esc(p.title || '')}</div>
-                  <div class="text-[11px] text-slate-400 mt-0.5">ลด ${p.value}${p.discountType === 'percent' ? '%' : ' บาท'} · ขั้นต่ำ ${thb(p.minAmount || 0)}</div>
-                </div>
-                <div class="flex flex-col gap-1.5 shrink-0">
-                  <button type="button" data-action="apply-promo" data-code="${esc(p.code)}" class="btn btn-primary btn-sm">ใช้โค้ด</button>
-                  <button type="button" data-action="copy-text" data-text="${esc(p.code)}" class="btn btn-ghost btn-sm">คัดลอก</button>
-                </div>
-              </div>`).join('')}</div>`}
-        </section>
-
-        <section class="space-y-3">
-          <h3 class="font-display text-base font-bold text-white m-0 px-1">จุดนัดรับสินค้า (${state.locations.length})</h3>
-          ${state.locations.length === 0 ? `<div class="r-card p-8 text-center text-xs text-slate-400">ยังไม่มีจุดนัดรับสินค้า</div>`
-            : `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${state.locations.map(l => `
-              <div class="r-card p-4 space-y-1.5">
-                <div class="text-sm font-bold text-white flex items-center justify-between">
-                  <span>${esc(l.name)}</span>
-                  <span class="text-xs ${l.fee ? 'text-sky-400' : 'text-emerald-400'}">${l.fee ? `+${thb(l.fee)}` : 'ฟรี'}</span>
-                </div>
-                <div class="text-xs text-slate-400">${esc(l.address)} ${l.hours ? `· ${esc(l.hours)}` : ''}</div>
-                ${l.mapUrl ? `<a href="${safeUrl(l.mapUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-cyan btn-sm mt-2">${svgIcon('pin', 'w-3.5 h-3.5')} เปิด Google Maps</a>` : ''}
-              </div>`).join('')}</div>`}
-        </section>
-      `;
-    }
-
-    // ==================== 13. TAB: MY BOOKINGS + GPS SHARING (1 MIN, NO LAT/LNG) + LIVE MAP ====================
-    function renderMyBookings(el) {
-      if (!state.user) {
-        el.innerHTML = `
-          <div class="r-card p-10 text-center space-y-4">
-            <div class="text-sm text-slate-300">กรุณาเข้าสู่ระบบเพื่อดูประวัติการจองและแชร์ตำแหน่ง GPS</div>
-            <button type="button" data-action="nav" data-tab="account" class="btn btn-primary">เข้าสู่ระบบ / สมัครสมาชิก</button>
-          </div>
-        `;
-        return;
-      }
-
-      const list = myBookings();
-      el.innerHTML = `
-        <!-- Customer GPS Sharing Panel (NO LAT/LNG, NO "พิกัดล่าสุด") -->
-        <div class="r-card p-4 border-cyan-400/35 space-y-3">
-          <div class="flex items-center justify-between gap-3">
-            <div>
-              <div class="font-display text-sm sm:text-base font-bold text-white flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full ${state.gps.sharing ? 'bg-emerald-400 pulse-ring' : 'bg-slate-600'}"></span>
-                เปิดแชร์ตำแหน่งให้ร้านค้า
-              </div>
-              <div class="text-xs text-slate-400 mt-0.5">
-                ${state.gps.sharing
-                  ? `กำลังส่งตำแหน่งให้ร้านค้า · อัปเดตถัดไปใน <span id="gpsCountdown" class="font-display text-cyan-300 font-bold">00:${String(state.gps.nextSec).padStart(2, '0')}</span>`
-                  : 'อัปเดตอัตโนมัติทุก 1 นาที เพื่อให้ผู้ส่งเดินทางมาถึงแม่นยำ'}
-              </div>
-            </div>
-            <label class="switch"><input type="checkbox" id="toggleCustomerGps" ${state.gps.sharing ? 'checked' : ''} /><span class="slider"></span></label>
-          </div>
-          ${state.gps.sharing && state.gps.lat != null ? `
-            <div class="flex flex-wrap gap-2">
-              <button type="button" data-action="gps-refresh-now" class="btn btn-cyan btn-sm">${svgIcon('radar', 'w-3.5 h-3.5')} อัปเดตตำแหน่งตอนนี้</button>
-              <a href="${mapsLink(state.gps.lat, state.gps.lng)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${svgIcon('pin', 'w-3.5 h-3.5')} เปิดดูใน Google Maps</a>
-            </div>
-          ` : ''}
-        </div>
-
-        <!-- Bookings List -->
-        ${list.length === 0
-          ? `<div class="r-card p-10 text-center text-sm text-slate-400">คุณยังไม่มีรายการจอง</div>`
-          : `<div class="space-y-3.5">${list.map(b => renderMyBookingCard(b)).join('')}</div>`}
-      `;
-
-      // Init Leaflet Dark Map for any booking where admin shares courier GPS
-      setTimeout(() => initDeliveryMaps(list), 100);
-    }
-
-    function renderMyBookingCard(b) {
-      const st = STATUS_MAP[String(b.status || 'pending').toLowerCase()] || STATUS_MAP.pending;
-      const cGps = b.courierGps || (b.courierLat != null ? { lat: Number(b.courierLat), lng: Number(b.courierLng) } : null);
-      const showCourierMap = Boolean(b.courierSharing && cGps && cGps.lat && cGps.lng);
-
-      return `
-        <div class="r-card p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-sky-400/12">
-            <div class="flex items-center gap-2">
-              <span class="font-display text-sm font-bold text-cyan-300">${esc(b.bookingCode || b.code || b.id.slice(0, 8))}</span>
-              <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${st.cls}">${st.label}</span>
-            </div>
-            <span class="font-display text-sm font-bold text-emerald-400 tabular">${thb(b.totalPrice || b.total || 0)}</span>
-          </div>
-
-          ${showCourierMap ? `
-            <div class="rounded-2xl bg-[#070e1d] border border-cyan-400/35 p-3 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <div class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-cyan-400 pulse-ring"></span>
-                  ติดตามผู้ส่งสินค้าสด ${b.courierName ? `(${esc(b.courierName)})` : ''}
-                </div>
-                <a href="${mapsLink(cGps.lat, cGps.lng)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">เปิดดูใน Google Maps</a>
-              </div>
-              <div id="map_${esc(b.id)}" class="delivery-map"></div>
-            </div>
-          ` : `<div class="text-[11px] text-slate-500">ร้านค้ายังไม่ได้เปิดแชร์ตำแหน่งผู้ส่ง</div>`}
-
-          <div class="text-xs text-slate-300 space-y-1">
-            <div>วันเช่า: <strong class="text-white">${thaiDate(b.startDate)} → ${thaiDate(b.endDate)}</strong> (${b.days || 1} วัน)</div>
-            <div>จุดนัดรับ: <strong class="text-white">${esc(b.pickupLocation || '-')}</strong></div>
-            <div>อุปกรณ์: ${(b.items || []).map(i => `${esc(i.name)} ×${i.qty || 1}`).join(', ')}</div>
-          </div>
-
-          <div class="flex flex-wrap gap-2 pt-1">
-            <button type="button" data-action="copy-booking-msg" data-id="${esc(b.id)}" class="btn btn-ghost btn-sm">${svgIcon('copy', 'w-3.5 h-3.5')} คัดลอกข้อความส่งแอดมิน</button>
-            <button type="button" data-action="open-contacts" class="btn btn-cyan btn-sm">ติดต่อแอดมิน</button>
-            ${b.status === 'pending' ? `<button type="button" data-action="cancel-booking" data-id="${esc(b.id)}" class="btn btn-danger btn-sm ml-auto">ยกเลิกคำขอ</button>` : ''}
-          </div>
-        </div>
-      `;
-    }
-
-    function initDeliveryMaps(list) {
-      if (typeof L === 'undefined') return;
-      Object.values(deliveryMaps).forEach(m => { try { m.remove(); } catch {} });
-      deliveryMaps = {};
-      list.forEach(b => {
-        const el = document.getElementById(`map_${b.id}`);
-        const cGps = b.courierGps || (b.courierLat != null ? { lat: Number(b.courierLat), lng: Number(b.courierLng) } : null);
-        if (!el || !b.courierSharing || !cGps) return;
-        const map = L.map(el).setView([cGps.lat, cGps.lng], 14);
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { attribution: '© CartoDB' }).addTo(map);
-        L.circleMarker([cGps.lat, cGps.lng], { radius: 10, fillColor: '#00d2ff', color: '#fff', weight: 2, fillOpacity: 1 }).addTo(map);
-        deliveryMaps[b.id] = map;
-      });
-    }
-
-    // ==================== 14. TAB: REVIEWS ====================
-    function renderReviews(el) {
-      const visible = state.reviews.filter(r => !r.hidden);
-      const avg = visible.length ? (visible.reduce((s, r) => s + Number(r.rating || 5), 0) / visible.length).toFixed(1) : '0.0';
-      el.innerHTML = `
-        <div class="r-card p-5 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <div class="font-display text-4xl font-bold text-amber-300">${avg} ★</div>
-            <div class="text-xs text-slate-400">จากรีวิวลูกค้าจริง ${visible.length} รายการ</div>
-          </div>
-          ${state.user ? `<button type="button" data-action="open-review-modal" class="btn btn-primary btn-sm">เขียนรีวิวร้าน</button>` : `<button type="button" data-action="nav" data-tab="account" class="btn btn-cyan btn-sm">เข้าสู่ระบบเพื่อรีวิว</button>`}
-        </div>
-        <div class="space-y-3">
-          ${visible.length === 0 ? `<div class="r-card p-8 text-center text-xs text-slate-400">ยังไม่มีรีวิว</div>`
-            : visible.map(r => `
-              <div class="r-card p-4 space-y-2 text-xs">
-                <div class="flex items-center justify-between">
-                  <span class="font-bold text-white text-sm">${esc(r.userName || r.customerName || 'ลูกค้า')}</span>
-                  <span class="text-amber-400">${'★'.repeat(Math.max(1, Math.min(5, Number(r.rating || 5))))}</span>
-                </div>
-                <p class="text-slate-200 m-0">${esc(r.comment || r.text || '')}</p>
-                ${r.adminReply ? `<div class="p-2.5 rounded-xl bg-sky-950/50 border border-sky-400/25 text-sky-200"><strong>ตอบกลับจากร้าน:</strong> ${esc(r.adminReply)}</div>` : ''}
-              </div>`).join('')}
-        </div>
-      `;
-    }
-
-    // ==================== 15. TAB: FAVORITES ====================
-    function renderFavorites(el) {
-      const favs = state.equipment.filter(e => state.favorites.includes(e.id));
-      el.innerHTML = favs.length === 0
-        ? `<div class="r-card p-10 text-center text-sm text-slate-400">ยังไม่มีรายการโปรด กดหัวใจที่อุปกรณ์ที่ถูกใจได้เลย</div>`
-        : `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${favs.map(eq => renderEquipCard(eq)).join('')}</div>`;
-    }
-
-    // ==================== 16. TAB: ACCOUNT & AUTH ====================
-    function renderAccount(el) {
-      if (!state.user) {
-        el.innerHTML = `
-          <div class="max-w-md mx-auto r-card overflow-hidden">
-            <div class="grid grid-cols-2 border-b border-sky-400/20">
-              <button type="button" data-action="auth-tab" data-mode="login" class="py-3 text-sm font-bold border-0 cursor-pointer bg-sky-500/20 text-cyan-300" id="authTabLogin">เข้าสู่ระบบ</button>
-              <button type="button" data-action="auth-tab" data-mode="signup" class="py-3 text-sm font-bold border-0 cursor-pointer bg-transparent text-slate-400" id="authTabSignup">สมัครสมาชิก</button>
-            </div>
-            <div class="p-5 space-y-4">
-              <div id="authErr" class="hidden rounded-xl bg-rose-950/70 border border-rose-500/40 px-3 py-2 text-xs text-rose-200 font-semibold"></div>
-              <form id="loginForm" class="space-y-3 text-xs">
-                <input type="email" id="liEmail" required placeholder="อีเมล" />
-                <input type="password" id="liPass" required placeholder="รหัสผ่าน" />
-                <button type="submit" class="btn btn-primary w-full">เข้าสู่ระบบ</button>
-              </form>
-              <form id="signupForm" class="hidden space-y-3 text-xs">
-                <input type="text" id="suName" required placeholder="ชื่อ-นามสกุล" />
-                <input type="tel" id="suPhone" required placeholder="เบอร์มือถือ" />
-                <input type="email" id="suEmail" required placeholder="อีเมล" />
-                <input type="password" id="suPass" required minlength="6" placeholder="รหัสผ่าน (6 ตัวขึ้นไป)" />
-                <input type="text" id="suFb" placeholder="ลิงก์ Facebook (ไม่บังคับ)" />
-                <input type="text" id="suLine" placeholder="LINE ID หรือลิงก์ (ไม่บังคับ)" />
-                <button type="submit" class="btn btn-primary w-full">สมัครสมาชิก</button>
-              </form>
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      const p = state.profile;
-      el.innerHTML = `
-        <div class="max-w-xl mx-auto r-card p-5 space-y-4 text-xs">
-          <div class="flex items-center justify-between border-b border-sky-400/15 pb-3">
-            <div>
-              <div class="font-display text-lg font-bold text-white">${esc(p.name || state.user.email)}</div>
-              <div class="text-slate-400">${esc(state.user.email)}</div>
-            </div>
-            <button type="button" data-action="logout" class="btn btn-danger btn-sm">ออกจากระบบ</button>
-          </div>
-          <form id="profileForm" class="space-y-3">
-            <div><label class="text-slate-300 font-semibold block mb-1">ชื่อ-นามสกุล</label><input type="text" id="pfName" value="${esc(p.name)}" /></div>
-            <div><label class="text-slate-300 font-semibold block mb-1">เบอร์มือถือ</label><input type="tel" id="pfPhone" value="${esc(p.phone)}" /></div>
-            <div><label class="text-slate-300 font-semibold block mb-1">ลิงก์ Facebook</label><input type="text" id="pfFb" value="${esc(p.facebook)}" /></div>
-            <div><label class="text-slate-300 font-semibold block mb-1">LINE ID / ลิงก์ LINE</label><input type="text" id="pfLine" value="${esc(p.line)}" /></div>
-            <button type="submit" class="btn btn-primary w-full">บันทึกโปรไฟล์</button>
-          </form>
-        </div>
-      `;
-    }
-
-    // ==================== 17. MODALS: DETAIL, CART CHECKOUT, CONTACTS, COMPARE ====================
-    function openEquipDetailModal(id) {
-      const eq = state.equipment.find(e => e.id === id);
-      if (!eq) return;
-      const free = getMinAvailForRange(eq, state.selectedStart, state.selectedEnd);
-      openModal(`
-        <div class="px-4 py-3 border-b border-sky-400/20 flex items-center justify-between bg-[#0a1222]">
-          <div class="font-display text-base font-bold text-white truncate">${esc(eq.name)}</div>
-          <button type="button" data-action="close-modal" class="w-9 h-9 rounded-xl bg-slate-800 text-white border-0 cursor-pointer flex items-center justify-center">${svgIcon('x')}</button>
-        </div>
-        <div class="overflow-y-auto p-4 space-y-4 text-xs">
-          ${eq.image ? `<img src="${esc(eq.image)}" class="w-full h-56 object-cover rounded-2xl border border-sky-400/20" alt="${esc(eq.name)}"/>` : ''}
-          <div class="flex items-center justify-between font-display">
-            <div class="text-2xl font-bold text-cyan-300">${thb(eq.pricePerDay)}<span class="text-xs text-slate-400">/วัน</span></div>
-            <div class="text-slate-300">มัดจำ ${thb(eq.deposit)} · คิวว่าง ${free} ตัว</div>
-          </div>
-          ${eq.description ? `<p class="text-slate-300 m-0 leading-relaxed">${esc(eq.description)}</p>` : ''}
-          ${eq.accessories.length > 0 ? `
-            <div class="rounded-2xl bg-[#070e1d] border border-cyan-400/25 p-3.5 space-y-2.5">
-              <div class="font-display text-sm font-bold text-cyan-300">ของที่ติดไปในชุด</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                ${eq.accessories.map(a => `
-                  <div class="flex items-center gap-2.5 p-2 rounded-xl bg-[#0e192e] border border-sky-400/15">
-                    <div class="w-10 h-10 rounded-lg bg-slate-900 overflow-hidden shrink-0 flex items-center justify-center">
-                      ${a.image ? `<img src="${esc(a.image)}" class="w-full h-full object-cover"/>` : svgIcon('check', 'w-4 h-4 text-emerald-400')}
-                    </div>
-                    <div class="min-w-0 flex-1 text-white font-semibold truncate">${esc(a.name)}</div>
-                    <span class="text-sky-400 font-display font-bold">×${a.qty || 1}</span>
-                  </div>`).join('')}
-              </div>
-            </div>
-          ` : ''}
-          <button type="button" data-action="add-cart" data-id="${esc(eq.id)}" class="btn btn-primary w-full min-h-[46px]" ${free <= 0 ? 'disabled' : ''}>${free > 0 ? 'เพิ่มลงตะกร้าจอง' : 'เต็มในช่วงวันที่เลือก'}</button>
-        </div>
-      `);
-    }
-
-    function openContactsModal() {
-      const c = state.config;
-      openModal(`
-        <div class="px-4 py-3.5 border-b border-sky-400/20 flex items-center justify-between bg-[#0a1222]">
-          <div class="flex items-center gap-2.5">
-            <div class="w-10 h-10 rounded-full bg-sky-900 overflow-hidden border border-sky-300/40 flex items-center justify-center">
-              ${c.adminAvatar ? `<img src="${esc(c.adminAvatar)}" class="w-full h-full object-cover"/>` : esc(c.adminName.charAt(0))}
-            </div>
-            <div>
-              <div class="font-display text-sm font-bold text-white">ติดต่อ ${esc(c.adminName)}</div>
-              <div class="text-[11px] text-emerald-400">${esc(c.storeName)}</div>
-            </div>
-          </div>
-          <button type="button" data-action="close-modal" class="w-9 h-9 rounded-xl bg-slate-800 text-white border-0 cursor-pointer flex items-center justify-center">${svgIcon('x')}</button>
-        </div>
-        <div class="p-4 space-y-2.5">
-          ${state.contacts.length === 0 ? `<div class="py-6 text-center text-xs text-slate-400">แอดมินยังไม่ได้ตั้งค่าช่องทางติดต่อ</div>`
-            : state.contacts.map(ch => {
-              const p = ch.platform.toLowerCase();
-              const cls = p.includes('line') ? 'btn-line' : p.includes('fb') || p.includes('facebook') ? 'btn-fb' : 'btn-primary';
-              return `<a href="${safeUrl(ch.url)}" target="_blank" rel="noopener noreferrer" class="btn ${cls} w-full justify-between"><span>${esc(ch.label)}</span>${svgIcon('external', 'w-4 h-4')}</a>`;
-            }).join('')}
-        </div>
-      `);
-    }
-
-    function openCartDrawer() {
-      const days = diffDays(state.selectedStart, state.selectedEnd);
-      const subtotal = state.cart.reduce((s, i) => s + i.pricePerDay * i.qty * days, 0);
-      const depTotal = state.cart.reduce((s, i) => s + i.deposit * i.qty, 0);
-      const promo = state.promotions.find(p => p.active !== false && String(p.code).toUpperCase() === state.promoCodeApplied.toUpperCase());
-      let discount = 0;
-      if (promo && subtotal >= Number(promo.minAmount || 0)) {
-        discount = promo.discountType === 'percent' ? Math.round(subtotal * (Number(promo.value) / 100)) : Number(promo.value || 0);
-      }
-      const total = Math.max(0, subtotal - discount);
-
-      openDrawer(`
-        <div class="px-4 py-3.5 border-b border-sky-400/20 flex items-center justify-between bg-[#0a1222]">
-          <div class="font-display text-base font-bold text-white">ตะกร้าจอง (${state.cart.reduce((s, i) => s + i.qty, 0)})</div>
-          <button type="button" data-action="close-drawer" class="w-9 h-9 rounded-xl bg-slate-800 text-white border-0 cursor-pointer flex items-center justify-center">${svgIcon('x')}</button>
-        </div>
-        <div class="flex-1 overflow-y-auto p-4 space-y-4 text-xs">
-          ${state.cart.length === 0 ? `<div class="py-12 text-center text-slate-400">ยังไม่มีอุปกรณ์ในตะกร้า</div>` : `
-            <div class="space-y-2.5">
-              ${state.cart.map(i => `
-                <div class="p-3 rounded-xl bg-[#070e1d] border border-sky-400/18 flex items-center justify-between gap-2">
-                  <div class="min-w-0">
-                    <div class="font-bold text-white truncate">${esc(i.name)}</div>
-                    <div class="text-slate-400 font-display">${thb(i.pricePerDay)} × ${i.qty} × ${days} วัน</div>
-                  </div>
-                  <div class="flex items-center gap-1.5 shrink-0">
-                    <button type="button" data-action="cart-qty" data-id="${esc(i.id)}" data-delta="-1" class="btn btn-ghost btn-sm px-2">${svgIcon('minus', 'w-3 h-3')}</button>
-                    <span class="font-display font-bold text-white w-5 text-center">${i.qty}</span>
-                    <button type="button" data-action="cart-qty" data-id="${esc(i.id)}" data-delta="1" class="btn btn-ghost btn-sm px-2">${svgIcon('plus', 'w-3 h-3')}</button>
-                  </div>
-                </div>`).join('')}
-            </div>
-
-            <form id="checkoutForm" class="space-y-3">
-              <div><label class="text-slate-300 font-semibold block mb-1">จุดนัดรับสินค้า</label><input type="text" id="coLoc" required value="${esc(state.locations[0]?.name || '')}" placeholder="ระบุจุดนัดรับ" /></div>
-              <div class="grid grid-cols-2 gap-2">
-                <div><label class="text-slate-300 font-semibold block mb-1">ชื่อผู้เช่า *</label><input type="text" id="coName" required value="${esc(state.profile.name)}" /></div>
-                <div><label class="text-slate-300 font-semibold block mb-1">เบอร์โทร *</label><input type="tel" id="coPhone" required value="${esc(state.profile.phone)}" /></div>
-              </div>
-              <div class="flex gap-2">
-                <input type="text" id="coPromo" value="${esc(state.promoCodeApplied)}" placeholder="โค้ดส่วนลด" class="flex-1 uppercase" />
-                <button type="button" data-action="co-apply-promo" class="btn btn-cyan btn-sm shrink-0">ใช้โค้ด</button>
-              </div>
-              <div class="p-3.5 rounded-2xl bg-[#070e1d] border border-sky-400/20 space-y-1.5 font-display">
-                <div class="flex justify-between text-slate-300"><span>ค่าเช่า (${days} วัน)</span><span>${thb(subtotal)}</span></div>
-                ${discount > 0 ? `<div class="flex justify-between text-emerald-400"><span>ส่วนลด</span><span>-${thb(discount)}</span></div>` : ''}
-                <div class="flex justify-between text-sky-300"><span>มัดจำประกัน</span><span>${thb(depTotal)}</span></div>
-                <div class="flex justify-between text-base font-bold text-white pt-1.5 border-t border-slate-800"><span>ยอดค่าเช่าสุทธิ</span><span class="text-cyan-300">${thb(total)}</span></div>
-              </div>
-              <button type="submit" class="btn btn-primary w-full min-h-[48px]" ${!state.config.bookingOpen ? 'disabled' : ''}>${state.config.bookingOpen ? 'ยืนยันการจอง' : 'ร้านปิดรับจองชั่วคราว'}</button>
-            </form>
-          `}
-        </div>
-      `);
-    }
-
-    // ==================== 18. GPS SHARING ENGINE (1-MIN AUTO REFRESH) ====================
-    async function pushCustomerGps() {
-      if (!state.user || !navigator.geolocation) return;
-      navigator.geolocation.getCurrentPosition(async (pos) => {
-        const lat = pos.coords.latitude;
-        const lng = pos.coords.longitude;
-        const nowMs = Date.now();
-        state.gps.lat = lat; state.gps.lng = lng; state.gps.updatedAtMs = nowMs; state.gps.nextSec = 60;
-        const gpsObj = { lat, lng, mapsUrl: mapsLink(lat, lng), updatedAtMs: nowMs };
-        try {
-          await setDoc(doc(db, 'users', state.user.uid), {
-            gps: gpsObj, location: gpsObj, lastLocation: gpsObj,
-            gpsSharing: true, isSharingGps: true, gpsLat: lat, gpsLng: lng, gpsUpdatedAt: serverTimestamp()
-          }, { merge: true });
-        } catch {}
-        for (const b of myBookings().filter(x => ['pending', 'confirmed', 'delivering', 'active'].includes(x.status))) {
-          try {
-            await updateDoc(doc(db, 'bookings', b.id), { gps: gpsObj, customerGps: gpsObj, gpsSharing: true, gpsLat: lat, gpsLng: lng, gpsUpdatedAt: serverTimestamp() });
-          } catch {}
-        }
-        if (state.tab === 'bookings') renderMyBookings(document.getElementById('mainContent'));
-      }, () => { toast('ไม่สามารถเข้าถึง GPS ได้ กรุณาอนุญาตสิทธิ์', 'warning'); }, { enableHighAccuracy: true });
-    }
-
-    function startCustomerGps() {
-      state.gps.sharing = true;
-      pushCustomerGps();
-      if (gpsTimer) clearInterval(gpsTimer);
-      gpsTimer = setInterval(pushCustomerGps, 60000);
-      if (gpsCountdownTimer) clearInterval(gpsCountdownTimer);
-      gpsCountdownTimer = setInterval(() => {
-        state.gps.nextSec = Math.max(0, state.gps.nextSec - 1);
-        const cd = document.getElementById('gpsCountdown');
-        if (cd) cd.textContent = `00:${String(state.gps.nextSec).padStart(2, '0')}`;
-      }, 1000);
-      toast('เปิดแชร์ตำแหน่งอัตโนมัติทุก 1 นาทีแล้ว', 'success');
-    }
-
-    function stopCustomerGps() {
-      state.gps.sharing = false;
-      if (gpsTimer) { clearInterval(gpsTimer); gpsTimer = null; }
-      if (gpsCountdownTimer) { clearInterval(gpsCountdownTimer); gpsCountdownTimer = null; }
-      if (state.user) {
-        setDoc(doc(db, 'users', state.user.uid), { gpsSharing: false, isSharingGps: false }, { merge: true }).catch(() => {});
-      }
-      toast('หยุดแชร์ตำแหน่งแล้ว', 'info');
-      if (state.tab === 'bookings') renderMyBookings(document.getElementById('mainContent'));
-    }
-
-    // ==================== 19. FIRESTORE LISTENERS ====================
-    function safeListen(colName, onSnap) {
-      try {
-        onSnapshot(collection(db, colName), (snap) => {
-          state.connected = true;
-          onSnap(snap);
-          renderNav();
-          const activeTag = document.activeElement?.tagName;
-          if (!['INPUT', 'TEXTAREA', 'SELECT'].includes(activeTag) && document.getElementById('modalOverlay').classList.contains('hidden')) {
-            renderMain();
-          }
-        }, () => {});
-      } catch {}
-    }
-
-    function startListeners() {
-      safeListen('settings', (snap) => {
-        state.settingsDocs = {};
-        snap.docs.forEach(d => { state.settingsDocs[d.id] = d.data(); });
-        rebuildSettings();
-      });
-      safeListen('admins', (snap) => {
-        state.adminsDocs = snap.docs.map(d => d.data());
-        rebuildSettings();
-      });
-      safeListen('equipment', (snap) => {
-        snap.docs.forEach(d => { state.rawEquip[d.id] = d.data(); });
-        rebuildEquipment();
-      });
-      safeListen('cameras', (snap) => {
-        snap.docs.forEach(d => { state.rawEquip[d.id] = d.data(); });
-        rebuildEquipment();
-      });
-      safeListen('bookings', (snap) => {
-        state.bookings = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      });
-      safeListen('announcements', (snap) => {
-        state.announcements = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt));
-      });
-      safeListen('promotions', (snap) => {
-        state.promotions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      });
-      ['locations', 'pickupLocations', 'branches'].forEach(col => {
-        safeListen(col, (snap) => {
-          snap.docs.forEach(d => { state.rawLocations[d.id] = d.data(); });
-          rebuildLocations();
-        });
-      });
-      ['contacts', 'contactChannels', 'socials'].forEach(col => {
-        safeListen(col, (snap) => {
-          snap.docs.forEach(d => { state.rawContacts[d.id] = d.data(); });
-          rebuildContacts();
-        });
-      });
-      ['richMenu', 'richMenus', 'menus', 'quickMenus'].forEach(col => {
-        safeListen(col, (snap) => {
-          snap.docs.forEach(d => { state.rawRichMenus[d.id] = d.data(); });
-          rebuildRichMenu();
-        });
-      });
-      safeListen('reviews', (snap) => {
-        state.reviews = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt));
-      });
-    }
-
-    // ==================== 20. EVENT DELEGATION ====================
-    function saveLocal() {
-      localStorage.setItem('mana_cart_v2', JSON.stringify(state.cart));
-      localStorage.setItem('mana_favs_v2', JSON.stringify(state.favorites));
-    }
-
+    // ==================== 14. EVENT DELEGATION & SCROLL OBSERVER ====================
     function bindEvents() {
-      document.addEventListener('click', async (e) => {
+      document.addEventListener('click', (e) => {
+        if (e.target === document.getElementById('modalOverlay')) { closeModal(); return; }
         const btn = e.target.closest('[data-action]');
         if (!btn) return;
         const a = btn.dataset.action;
 
-        if (a === 'nav') switchTab(btn.dataset.tab);
-        else if (a === 'rich-nav') {
-          const t = btn.dataset.target;
-          if (t === 'contacts') openContactsModal();
-          else if (t === 'cart') openCartDrawer();
-          else switchTab(PAGE_TITLES[t] ? t : 'catalog');
+        if (a === 'dismiss-ann') {
+          state.annDismissed = true;
+          document.getElementById('annBanner')?.classList.add('hidden');
         }
-        else if (a === 'open-url') window.open(btn.dataset.url, '_blank', 'noopener,noreferrer');
-        else if (a === 'open-contacts') openContactsModal();
-        else if (a === 'open-cart') openCartDrawer();
-        else if (a === 'open-mobile-menu') document.getElementById('mobileMenuOverlay').classList.remove('hidden');
-        else if (a === 'close-mobile-menu') document.getElementById('mobileMenuOverlay').classList.add('hidden');
+        else if (a === 'rich-nav') activateRichMode(btn.dataset.mode);
         else if (a === 'close-modal') closeModal();
-        else if (a === 'close-drawer') closeDrawer();
-        else if (a === 'open-search') { switchTab('catalog'); setTimeout(() => document.getElementById('catSearch')?.focus(), 100); }
-        else if (a === 'force-refresh') { renderMain(); toast('ซิงก์ข้อมูลสดแล้ว', 'success'); }
-        else if (a === 'copy-text') copyText(btn.dataset.text);
-        else if (a === 'cat-filter') { state.category = btn.dataset.val; renderCatalog(document.getElementById('mainContent')); }
-        else if (a === 'open-equip-detail') openEquipDetailModal(btn.dataset.id);
-        else if (a === 'open-equip-cal') { switchTab('calendar'); }
-        else if (a === 'toggle-fav') {
-          const id = btn.dataset.id;
-          state.favorites = state.favorites.includes(id) ? state.favorites.filter(x => x !== id) : [...state.favorites, id];
-          saveLocal(); renderNav(); renderMain();
-        }
-        else if (a === 'toggle-compare') {
-          const id = btn.dataset.id;
-          if (state.compare.includes(id)) state.compare = state.compare.filter(x => x !== id);
-          else if (state.compare.length < 3) state.compare.push(id);
-          else toast('เปรียบเทียบได้สูงสุด 3 รายการ', 'warning');
-          renderNav(); renderMain();
-        }
-        else if (a === 'clear-compare') { state.compare = []; renderNav(); renderMain(); }
-        else if (a === 'open-compare') {
-          const items = state.equipment.filter(e => state.compare.includes(e.id));
-          openModal(`<div class="p-4 space-y-3"><h3 class="font-display text-base font-bold text-white m-0">เปรียบเทียบอุปกรณ์</h3><div class="grid grid-cols-${items.length} gap-2 text-xs">${items.map(eq => `<div class="p-3 rounded-xl bg-[#070e1d] border border-sky-400/20 space-y-1.5"><div class="font-bold text-white">${esc(eq.name)}</div><div class="text-cyan-300 font-display">${thb(eq.pricePerDay)}/วัน</div><div class="text-slate-400">มัดจำ ${thb(eq.deposit)}</div><div class="text-slate-300">ของแถม ${eq.accessories.length} ชิ้น</div></div>`).join('')}</div><button type="button" data-action="close-modal" class="btn btn-ghost w-full">ปิด</button></div>`);
-        }
-        else if (a === 'add-cart') {
-          const eq = state.equipment.find(x => x.id === btn.dataset.id);
-          if (!eq) return;
-          const ex = state.cart.find(c => c.id === eq.id);
-          if (ex) ex.qty += 1;
-          else state.cart.push({ id: eq.id, name: eq.name, pricePerDay: eq.pricePerDay, deposit: eq.deposit, image: eq.image, accessories: eq.accessories, qty: 1 });
-          saveLocal(); renderNav(); toast(`เพิ่ม ${eq.name} ลงตะกร้าแล้ว`, 'success');
-        }
-        else if (a === 'cart-qty') {
-          const item = state.cart.find(c => c.id === btn.dataset.id);
-          if (item) {
-            item.qty += Number(btn.dataset.delta);
-            if (item.qty <= 0) state.cart = state.cart.filter(c => c.id !== item.id);
-            saveLocal(); renderNav(); openCartDrawer();
-          }
-        }
-        else if (a === 'cal-month') {
-          const d = new Date(state.calView.year, state.calView.month + Number(btn.dataset.delta), 1);
-          state.calView = { year: d.getFullYear(), month: d.getMonth() };
-          const c = document.getElementById('calGridContainer');
-          if (c) c.innerHTML = buildCalendarGridHtml(null);
-        }
-        else if (a === 'cal-pick') {
-          const dt = btn.dataset.date;
-          if (state.calPickingStep === 1 || dt < state.selectedStart) {
-            state.selectedStart = dt; state.selectedEnd = addDaysISO(dt, 1); state.calPickingStep = 2;
-          } else {
-            state.selectedEnd = dt; state.calPickingStep = 1;
-          }
-          renderCalendarTab(document.getElementById('mainContent'));
-        }
-        else if (a === 'cal-preset') {
-          if (btn.dataset.preset === 'tomorrow') { state.selectedStart = addDaysISO(TODAY, 1); state.selectedEnd = addDaysISO(TODAY, 2); }
-          else { state.selectedStart = addDaysISO(TODAY, 1); state.selectedEnd = addDaysISO(TODAY, 4); }
-          renderCalendarTab(document.getElementById('mainContent'));
-        }
-        else if (a === 'apply-promo') { state.promoCodeApplied = btn.dataset.code; toast(`ใช้โค้ด ${btn.dataset.code} แล้ว`, 'success'); openCartDrawer(); }
-        else if (a === 'co-apply-promo') { state.promoCodeApplied = (document.getElementById('coPromo')?.value || '').trim().toUpperCase(); openCartDrawer(); }
-        else if (a === 'auth-tab') {
-          const isSu = btn.dataset.mode === 'signup';
-          document.getElementById('loginForm').classList.toggle('hidden', isSu);
-          document.getElementById('signupForm').classList.toggle('hidden', !isSu);
-          document.getElementById('authTabLogin').className = `py-3 text-sm font-bold border-0 cursor-pointer ${!isSu ? 'bg-sky-500/20 text-cyan-300' : 'bg-transparent text-slate-400'}`;
-          document.getElementById('authTabSignup').className = `py-3 text-sm font-bold border-0 cursor-pointer ${isSu ? 'bg-sky-500/20 text-cyan-300' : 'bg-transparent text-slate-400'}`;
-        }
-        else if (a === 'logout') { await signOut(auth); toast('ออกจากระบบแล้ว', 'info'); }
-        else if (a === 'gps-refresh-now') pushCustomerGps();
-        else if (a === 'copy-booking-msg') {
-          const b = state.bookings.find(x => x.id === btn.dataset.id);
-          if (b) copyText(`สวัสดีครับ แจ้งจองกล้อง ${state.config.storeName}\nรหัส: ${b.bookingCode || b.id}\nวันเช่า: ${thaiDate(b.startDate)} - ${thaiDate(b.endDate)}\nยอดสุทธิ: ${thb(b.totalPrice || 0)}`);
-        }
-        else if (a === 'cancel-booking') {
-          await updateDoc(doc(db, 'bookings', btn.dataset.id), { status: 'cancelled', updatedAt: serverTimestamp() });
-          toast('ยกเลิกคำขอเรียบร้อย', 'info');
-        }
-        else if (a === 'open-review-modal') {
-          openModal(`<div class="p-4 space-y-3 text-xs"><h3 class="font-display text-base font-bold text-white m-0">เขียนรีวิวร้าน</h3><form id="reviewForm" class="space-y-3"><select id="rvRate"><option value="5">★★★★★ (5 ดาว)</option><option value="4">★★★★ (4 ดาว)</option><option value="3">★★★ (3 ดาว)</option></select><textarea id="rvText" required placeholder="แบ่งปันประสบการณ์เช่ากล้อง..."></textarea><button type="submit" class="btn btn-primary w-full">ส่งรีวิว</button></form></div>`);
-        }
-      });
+        else if (a === 'open-contact-modal') openContactModal();
 
-      document.addEventListener('change', (e) => {
-        if (e.target.id === 'toggleCustomerGps') {
-          if (e.target.checked) startCustomerGps();
-          else stopCustomerGps();
-        } else if (e.target.id === 'catSort') {
-          state.sortBy = e.target.value; renderCatalog(document.getElementById('mainContent'));
+        // Catalog Filters
+        else if (a === 'clear-search') { state.search = ''; renderView(); }
+        else if (a === 'quick-date') {
+          state.quickDateMode = btn.dataset.mode;
+          if (btn.dataset.mode === 'today') state.selectedDate = TODAY;
+          else if (btn.dataset.mode === 'tomorrow') state.selectedDate = TOMORROW;
+          renderView();
+        }
+        else if (a === 'cat-filter') { state.category = btn.dataset.val; renderView(); }
+        else if (a === 'reset-filters') {
+          state.search = '';
+          state.category = 'all';
+          state.quickDateMode = 'all';
+          state.onlyAvailable = false;
+          state.activeRichMode = 'all';
+          renderTopRichMenu();
+          renderView();
+        }
+
+        // Daily View
+        else if (a === 'daily-month') {
+          const dt = new Date(state.dailyYear, state.dailyMonth + Number(btn.dataset.delta), 1);
+          state.dailyYear = dt.getFullYear();
+          state.dailyMonth = dt.getMonth();
+          renderView();
+        }
+        else if (a === 'pick-daily-date') {
+          state.dailyDate = btn.dataset.date;
+          renderView();
+        }
+
+        // Camera Calendar Modal
+        else if (a === 'open-calendar') openCalendarModal(btn.dataset.id, btn.dataset.date || TODAY);
+        else if (a === 'cal-month') {
+          const dt = new Date(state.cal.year, state.cal.month + Number(btn.dataset.delta), 1);
+          state.cal.year = dt.getFullYear();
+          state.cal.month = dt.getMonth();
+          renderCalendarGrid();
+        }
+        else if (a === 'cal-today') {
+          const now = new Date();
+          state.cal.year = now.getFullYear();
+          state.cal.month = now.getMonth();
+          state.cal.pickedDate = TODAY;
+          renderCalendarGrid();
+        }
+        else if (a === 'cal-inspect-day') {
+          state.cal.pickedDate = btn.dataset.date;
+          document.querySelectorAll('#calGrid .cal-cell').forEach(c => {
+            c.classList.toggle('cal-active-pick', c.dataset.date === state.cal.pickedDate);
+          });
+          updateCalendarStatusBanner();
         }
       });
 
       document.addEventListener('input', (e) => {
-        if (e.target.id === 'catSearch') {
-          state.search = e.target.value; renderCatalog(document.getElementById('mainContent'));
+        if (e.target.id === 'catalogSearch') {
+          state.search = e.target.value;
+          renderView();
         }
       });
 
-      document.addEventListener('submit', async (e) => {
-        const f = e.target;
-        if (f.id === 'loginForm') {
-          e.preventDefault();
-          try { await signInWithEmailAndPassword(auth, document.getElementById('liEmail').value.trim(), document.getElementById('liPass').value); toast('เข้าสู่ระบบสำเร็จ', 'success'); }
-          catch { const er = document.getElementById('authErr'); er.textContent = 'อีเมลหรือรหัสผ่านไม่ถูกต้อง'; er.classList.remove('hidden'); }
-        }
-        else if (f.id === 'signupForm') {
-          e.preventDefault();
-          try {
-            const cred = await createUserWithEmailAndPassword(auth, document.getElementById('suEmail').value.trim(), document.getElementById('suPass').value);
-            const name = document.getElementById('suName').value.trim();
-            await updateProfile(cred.user, { displayName: name });
-            setDoc(doc(db, 'users', cred.user.uid), {
-              name, fullName: name, phone: document.getElementById('suPhone').value.trim(),
-              email: cred.user.email, facebook: document.getElementById('suFb').value.trim(),
-              line: document.getElementById('suLine').value.trim(), createdAt: serverTimestamp()
-            }, { merge: true }).catch(() => {});
-            toast('สมัครสมาชิกสำเร็จ', 'success');
-          } catch (err) {
-            const er = document.getElementById('authErr'); er.textContent = err.message || 'สมัครสมาชิกไม่สำเร็จ'; er.classList.remove('hidden');
-          }
-        }
-        else if (f.id === 'profileForm') {
-          e.preventDefault();
-          if (!state.user) return;
-          const upd = {
-            name: document.getElementById('pfName').value.trim(),
-            fullName: document.getElementById('pfName').value.trim(),
-            phone: document.getElementById('pfPhone').value.trim(),
-            facebook: document.getElementById('pfFb').value.trim(),
-            line: document.getElementById('pfLine').value.trim(),
-            updatedAt: serverTimestamp()
-          };
-          await setDoc(doc(db, 'users', state.user.uid), upd, { merge: true });
-          state.profile = { ...state.profile, ...upd };
-          toast('บันทึกโปรไฟล์เรียบร้อย', 'success');
-        }
-        else if (f.id === 'reviewForm') {
-          e.preventDefault();
-          await addDoc(collection(db, 'reviews'), {
-            userId: state.user.uid, userName: state.profile.name || state.user.email,
-            rating: Number(document.getElementById('rvRate').value),
-            comment: document.getElementById('rvText').value.trim(),
-            createdAt: serverTimestamp()
-          });
-          closeModal(); toast('ขอบคุณสำหรับรีวิวครับ!', 'success');
-        }
-        else if (f.id === 'checkoutForm') {
-          e.preventDefault();
-          if (!state.user) { closeDrawer(); switchTab('account'); return toast('กรุณาเข้าสู่ระบบก่อนยืนยันการจอง', 'warning'); }
-          const days = diffDays(state.selectedStart, state.selectedEnd);
-          const subtotal = state.cart.reduce((s, i) => s + i.pricePerDay * i.qty * days, 0);
-          const depTotal = state.cart.reduce((s, i) => s + i.deposit * i.qty, 0);
-          const code = `MN-${TODAY.slice(2, 4)}${TODAY.slice(5, 7)}-${Math.floor(1000 + Math.random() * 9000)}`;
-          await addDoc(collection(db, 'bookings'), {
-            bookingCode: code, code,
-            userId: state.user.uid, uid: state.user.uid, customerId: state.user.uid,
-            customerName: document.getElementById('coName').value.trim(),
-            customerPhone: document.getElementById('coPhone').value.trim(),
-            customerEmail: state.user.email,
-            customerLine: state.profile.line || '',
-            customerFacebook: state.profile.facebook || '',
-            items: state.cart.map(i => ({ ...i, imageUrl: i.image, includedItems: i.accessories })),
-            startDate: state.selectedStart, endDate: state.selectedEnd,
-            pickupDate: state.selectedStart, returnDate: state.selectedEnd,
-            days, totalDays: days,
-            pickupLocation: document.getElementById('coLoc').value.trim(),
-            subtotal, totalPrice: subtotal, total: subtotal, grandTotal: subtotal, depositTotal: depTotal,
-            status: 'pending', createdAt: serverTimestamp(), createdAtMs: Date.now()
-          });
-          state.cart = []; saveLocal(); closeDrawer(); renderNav();
-          openModal(`<div class="p-6 text-center space-y-4"><div class="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center">${svgIcon('check', 'w-8 h-8')}</div><h3 class="font-display text-xl font-bold text-white m-0">จองสำเร็จ!</h3><div class="font-display text-2xl font-bold text-cyan-300">${code}</div><div class="flex flex-wrap gap-2 justify-center"><button type="button" data-action="open-contacts" class="btn btn-primary btn-sm">ทักแอดมินนัดรับ</button><button type="button" data-action="nav" data-tab="bookings" class="btn btn-ghost btn-sm">ดูการจองของฉัน</button></div></div>`);
+      document.addEventListener('change', (e) => {
+        if (e.target.id === 'quickDateInput' && e.target.value) {
+          state.selectedDate = e.target.value;
+          state.quickDateMode = 'custom';
+          renderView();
+        } else if (e.target.id === 'onlyAvailToggle') {
+          state.onlyAvailable = e.target.checked;
+          renderView();
         }
       });
+
+      // Sticky Mini Rich Menu visibility on scroll
+      const anchor = document.getElementById('richMenuAnchor');
+      const miniBar = document.getElementById('stickyMiniRich');
+      if (anchor && miniBar && 'IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          miniBar.classList.toggle('bar-hidden', entries[0].isIntersecting);
+        }, { threshold: 0.05 }).observe(anchor);
+      }
     }
 
-    // ==================== 21. BOOT ====================
-    function boot() {
-      hydrateStaticIcons();
-      bindEvents();
-      renderNav();
-      renderMain();
-
-      app = initializeApp(firebaseConfig);
-      auth = getAuth(app);
-      db = getFirestore(app);
-      startListeners();
-
-      onAuthStateChanged(auth, async (u) => {
-        state.user = u;
-        if (u) {
-          try {
-            const snap = await getDoc(doc(db, 'users', u.uid));
-            if (snap.exists()) {
-              const d = snap.data();
-              state.profile = { name: d.name || d.fullName || u.displayName || '', phone: d.phone || '', email: u.email, line: d.line || '', facebook: d.facebook || '' };
-            } else {
-              state.profile = { name: u.displayName || '', phone: '', email: u.email, line: '', facebook: '' };
+    // ==================== 15. DATA LISTENERS ====================
+    function startListeners(db) {
+      const watch = (colName, handler) => {
+        try {
+          onSnapshot(collection(db, colName), (snap) => {
+            handler(snap);
+            state.loaded = true;
+            renderTopRichMenu();
+            if (document.getElementById('modalOverlay').classList.contains('hidden')) {
+              const activeTag = document.activeElement?.tagName;
+              if (!['INPUT', 'SELECT'].includes(activeTag)) renderView();
+            } else if (state.cal.cameraId) {
+              renderCalendarGrid();
             }
-          } catch {}
+          }, () => {
+            state.loaded = true;
+            renderTopRichMenu();
+            renderView();
+          });
+        } catch {
+          state.loaded = true;
         }
-        renderNav();
-        renderMain();
+      };
+
+      watch('settings', snap => {
+        state.settingsDocs = {};
+        snap.docs.forEach(d => { state.settingsDocs[d.id] = d.data(); });
+        rebuildConfig();
       });
+      watch('announcements', snap => {
+        state.announcements = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        applySeoAndBranding();
+      });
+      watch('equipment', snap => { state.equipment = snap.docs.map(d => ({ id: d.id, ...d.data() })); });
+      watch('cameras', snap => { state.camerasFallback = snap.docs.map(d => ({ id: d.id, ...d.data() })); });
+      watch('availability', snap => { state.availabilityDocs = snap.docs.map(d => ({ id: d.id, ...d.data() })); });
+      watch('contacts', snap => { state.contacts = snap.docs.map(d => ({ id: d.id, ...d.data() })); });
+      watch('contactChannels', snap => { state.contactChannels = snap.docs.map(d => ({ id: d.id, ...d.data() })); });
+    }
+
+    // ==================== 16. BOOT ====================
+    function boot() {
+      document.querySelectorAll('[data-icon]').forEach(el => {
+        el.innerHTML = svgIcon(el.dataset.icon, 'w-4 h-4');
+      });
+      applySeoAndBranding();
+      renderTopRichMenu();
+      bindEvents();
+      renderView();
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        startListeners(db);
+      } catch {
+        state.loaded = true;
+        renderTopRichMenu();
+        renderView();
+      }
     }
 
     window.addEventListener('DOMContentLoaded', boot);
